@@ -1,50 +1,68 @@
 [
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11058 H 7200",
+        "frequency": "10867 H 7200",
+        "id": "E399 MAIN",
+        "key": "C6 D1 A8 3F F3 E7 29 03"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12689 H 7200",
+        "id": "MediaPro B HOTBIRD 13F // UNILATERAL OKKO - EUROPA",
+        "key": "11 CD 79 57 53 EC A5 E4"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12680 H 7200",
+        "id": "PALMEIRAS BRA VS ESTUDIANTES DE LA PLATA ARG ENGLISH",
+        "key": "DE 32 B1 C1 D2 43 AF C4"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11187 V 9875",
+        "id": "GVA_Fi03",
+        "key": "2C C3 E7 D6 31 DA 09 14"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11608 H 7200",
+        "id": "Fi19_GNVE",
+        "key": "0F BD 43 0F 71 81 5C 4E"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11059 H 7200",
         "id": "IMG 1 EU",
         "key": "72 4C 9D 5B B4 35 19 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11695 H 7200",
-        "id": "MRC003-MAIN",
-        "key": "BC BC 11 89 55 DE DE 11"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11075 V 9875",
-        "id": "FIN-006 Feed A",
-        "key": "48 3A 7B FD 5F DB 5C 96"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11611 V 9875",
-        "id": "Fi10_GNVE",
-        "key": "05 A5 F6 A0 37 4D 93 17"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12689 H 7120",
-        "id": "Pitch EFL West Brom v Bristol City",
-        "key": "25 3A 21 80 53 4B 26 C4"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10867 H 7200",
-        "id": "E-73",
-        "key": "28 11 20 59 26 CC CC BE"
+        "frequency": "11630 H 9875",
+        "id": "Fi15_GNVE",
+        "key": "CE 11 23 02 ED 08 8C 81"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "10974 V 9600",
-        "id": "POL-110",
+        "id": "POL-78 ENC 2",
         "key": "AB BA 26 8B DC AE 11 9B"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "12537 H 7200",
-        "id": "Fi16_GNVE",
+        "frequency": "11190 H 7200",
+        "id": "MRC002-Backup",
         "key": "E7 D0 FC B3 23 85 1B C3"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12707 H 7200",
+        "id": "MRC006A Main",
+        "key": "BC BC 11 89 55 DE DE 11"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11590 H 7200",
+        "id": "UKI 1492 Cage Warriors BEC",
+        "key": "F2 34 AC D2 22 38 11 6B"
     }
 ]
