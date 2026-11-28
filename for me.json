@@ -1,5 +1,77 @@
 [
     {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10867 H 7200",
+        "id": "E-73",
+        "key": "28 11 20 59 26 CC CC BE"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 19 02"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11075 V 9875",
+        "id": "FIN-006 Feed A",
+        "key": "48 3A 7B FD 5F DB 5C 96"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11611 V 9875",
+        "id": "Fi10_GNVE",
+        "key": "05 A5 F6 A0 37 4D 93 17"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11695 H 7200",
+        "id": "MRC003-MAIN",
+        "key": "BC BC 11 89 55 DE DE 11"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12689 H 7120",
+        "id": "Pitch EFL West Brom v Bristol City",
+        "key": "25 3A 21 80 53 4B 26 C4"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10974 V 9600",
+        "id": "POL-110",
+        "key": "AB BA 26 8B DC AE 11 9B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10980 H 3600",
+        "id": "F5-2 9MHz",
+        "key": "20 25 AE F3 EA 52 02 3E"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11145 H 7200",
+        "id": "TVS UE1 HD Sendeweg1",
+        "key": "6A 66 4A 1A 7A 4A 84 48"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11154 H 7200",
+        "id": "TUN 009 MAIN",
+        "key": "E7 D0 FC B3 23 85 1B C3"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11163 H 7200",
+        "id": "Cleopatra",
+        "key": "E7 D0 FC B3 23 85 1B C3"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12537 H 7200",
+        "id": "Fi16_GNVE",
+        "key": "E7 D0 FC B3 23 85 1B C3"
+    },
+    {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
         "frequency": "10762 H 30000",
         "id": "NHL Service-1",
@@ -113,7 +185,7 @@
         "id": "Fal1 Enc1",
         "key": "20 25 AE F3 EA 52 02 3E"
     },
-   {
+    {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "11172 H 7500",
         "id": "EGY023_Main",
