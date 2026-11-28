@@ -113,6 +113,12 @@
         "id": "Fal1 Enc1",
         "key": "20 25 AE F3 EA 52 02 3E"
     },
+   {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11172 H 7500",
+        "id": "EGY023_Main",
+        "key": "E7 D0 FC B3 23 85 1B C3"
+    },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "11144 H 7200",
