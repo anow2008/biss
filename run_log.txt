@@ -1,7 +1,7 @@
-بدأ التشغيل: 2026-11-28 15:37:57 UTC
+بدأ التشغيل: 2026-11-28 18:25:36 UTC
 BOT_TOKEN: موجود | CHAT_ID: موجود | SAT_USER: موجود | SAT_PASS: موجود | SU_COOKIES: 2 كوكي
-last_keys_list.txt: 27 فيد قديم محفوظ
-من غير ضغط: 27 نتيجة
+last_keys_list.txt: 39 فيد قديم محفوظ
+من غير ضغط: 25 نتيجة
 لقيت 2 صف تابات، أزرار كل صف: [4, 7]
   كارت 0 تاب 1: +0
   كارت 0 تاب 2: +1
@@ -12,10 +12,7 @@ last_keys_list.txt: 27 فيد قديم محفوظ
   كارت 0 سهم 3: +0
   كارت 0 سهم 4: +0
   كارت 0 سهم 5: +0
-  كارت 1 تاب 1: فشل (Locator.evaluate: Timeout 5000ms exceeded.
-Call log:
-  - waiting for locator("[data-tabrow=\"1\"]")
-)
+  كارت 1 تاب 1: +0
   كارت 1 تاب 2: +0
   كارت 1 تاب 3: +0
   كارت 1 تاب 4: +0
@@ -27,10 +24,11 @@ Call log:
   كارت 1 سهم 3: +0
   كارت 1 سهم 4: +0
   كارت 1 سهم 5: +0
-  كارت 1 سهم 6: +0
-  كارت 1 سهم 7: +0
-  كارت 1 سهم 8: +0
-[live-feed] 30 فيد، الجديد: 12
+  كارت 1 سهم: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+[live-feed] 28 فيد، الجديد: 10
 [sat-universe] الدخول بالكوكيز (requests): فشل (الكوكيز منتهية أو غلط) (status=200)
 [sat-universe] صفحة الدخول: status=200, token=موجود
 [sat-universe] الدخول بـ requests: فشل (status=200)
@@ -39,4 +37,4 @@ Call log:
 [sat-universe] الدخول بالمتصفح: فشل (url=https://www.sat-universe.com/index.php?login/login)
 [sat-universe] إجمالي البوستات اللي اتقرت: 0
 [sat-universe] الجديد: 0
-إجمالي الشفرات الجديدة: 12
+إجمالي الشفرات الجديدة: 10
