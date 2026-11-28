@@ -1,62 +1,62 @@
 [
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10828 H 7200",
-        "id": "ISU FS GP6 Tokyo",
-        "key": "D1 12 8E 71 01 FF ED ED"
+        "frequency": "12679 H 7120",
+        "id": "Pitch - Preston V Norwich",
+        "key": "23 89 FE AA 12 EE 2A 2A"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10848 V 7200",
-        "id": "ISU ST WT4 Shanghai",
-        "key": "D1 12 8E 71 01 FF DA DA"
+        "frequency": "11063 V 9875",
+        "id": "Fi14_GNVE",
+        "key": "9D 0A 6D 14 17 BD C4 98"
+    },
+    {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "11305 V 7200",
+        "id": "E-228 Main",
+        "key": "CA CA 20 B4 20 CA CA B4"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10980 H 3600",
-        "id": "F6-2 4.5MH",
-        "key": "20 25 AE F3 EA 52 02 3E"
+        "frequency": "12528 H 4938",
+        "id": "MTVA SNG HUNGARY",
+        "key": "65 B5 6C 86 66 C7 40 6D"
     },
     {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11611 V 9875",
-        "id": "Fi10_GNVE",
-        "key": "EB F0 11 EC 5B E5 A6 E6"
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "A1 52 93 86 52 81 76 49"
     },
     {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11623 V 9875",
-        "id": "Fi09_ GNVE",
-        "key": "EE 4D B7 F2 BA 58 5B 6D"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11591 H 7120",
-        "id": "Pitch EFL Swansea v Cardiff",
-        "key": "29 90 29 E2 39 90 E3 AC"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11630 H 9875",
-        "id": "Fi15_GNVE",
-        "key": "CE 11 23 02 ED 08 8C 81"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11685 H 7200",
-        "id": "TEST - Batalla de los Gallos - Central America",
-        "key": "C9 75 C5 03 C8 2A E1 D3"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10810 H 7200",
-        "id": "OER/F34/1/INTER DIRTY FRANCE VENEZUELA",
-        "key": "DC BA 27 BD 11 AB CD 89"
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-5",
+        "key": "E3 57 95 CF 42 83 76 3B"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "12657 H 7200",
-        "id": "F511 PROD2 AGEN MAIN",
-        "key": "F5 11 44 4A 51 27 F1 69"
+        "id": "World Dirty Feed",
+        "key": "BA 31 51 3C CC A4 3E AE"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11153 H 7200",
+        "id": "TUN 009 MAIN",
+        "key": "E7 D0 FC B3 23 85 1B C3"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11144 H 7200",
+        "id": "TVS UE1 HD Sendeweg1",
+        "key": "6A 66 4A 1A 7A 4A 84 48"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10975 H 3600",
+        "id": "Fal1 Enc1",
+        "key": "20 25 AE F3 EA 52 02 3E"
     }
 ]
