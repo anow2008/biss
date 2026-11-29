@@ -1,15 +1,39 @@
 [
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-1",
         "key": "E3 57 95 CF 42 83 76 3B"
     },
     {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "10746 V 9700",
+        "id": "OTE 2",
+        "key": "CB 13 23 01 AB CA 21 96"
+    },
+    {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "11258 V 7120",
+        "id": "Nations Chamionships Final TX2 Back Up",
+        "key": "AB BA BF 24 77 29 11 B1"
+    },
+    {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10829 V 7200",
-        "id": "BWF WF-A C1 BISS-1",
-        "key": "D5 8A 2F 8E 73 91 BE C2"
+        "frequency": "10828 H 7200",
+        "id": "TANDBERG",
+        "key": "1F 19 C1 F9 5E A1 E7 E6"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10844 H 14240",
+        "id": "Nations Championship World TX2",
+        "key": "AB BA BF 24 77 29 11 B1"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10848 V 7200",
+        "id": "ARIS VS OLYMPIAkOS",
+        "key": "0E 06 18 2C AE 2B 4D 26"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
@@ -31,103 +55,133 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11058 H 7200",
-        "id": "IMG 1 EU",
-        "key": "72 4C 9D 5B B4 35 23 0C"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11063 V 9875",
-        "id": "Fi14_GNVE",
-        "key": "9D 0A 6D 14 17 BD C4 98"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11067 H 7200",
+        "frequency": "11068 H 7200",
         "id": "IMG 2 EU",
-        "key": "BA C2 34 B0 DA CE E1 89"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11075 V 9875",
-        "id": "FIN-006 Feed A",
-        "key": "A4 14 A7 5F 35 73 63 0B"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11082 H 7200",
-        "id": "E-285 MAIN",
-        "key": "BC 20 26 02 11 29 CB 05"
+        "key": "72 4C 9D 5B B4 35 24 0D"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11089 V 7200",
-        "id": "FIN-006 Feed B",
-        "key": "49 28 04 75 F8 2F 8A B1"
+        "id": "TUR-147B",
+        "key": "79 2E 60 07 1F D5 C3 B7"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11187 V 9875",
-        "id": "SLQ-008 Main",
-        "key": "C1 1B A9 85 4C 79 36 FB"
+        "frequency": "11186 V 7200",
+        "id": "POR 21",
+        "key": "6E A4 A0 B2 21 0F 27 57"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11654 H 9875",
-        "id": "Winterberg Main",
-        "key": "E5 E1 3B 01 2A 5E B3 3B"
+        "frequency": "11599 H 7200",
+        "id": "Fi11_GNVE",
+        "key": "82 25 C2 69 47 D8 24 43"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11667 H 7200",
-        "id": "E394 MAIN",
-        "key": "D8 B5 A9 36 E2 F6 13 EB"
+        "frequency": "11611 V 9875",
+        "id": "Fi10_GNVE",
+        "key": "C3 AE BA 2B E0 38 AB C3"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11686 H 7200",
-        "id": "G19 MAIN E-349",
-        "key": "58 55 83 30 76 AC 77 99"
+        "frequency": "11618 H 4938",
+        "id": "MTVA SNG HUNGARY",
+        "key": "C9 31 68 62 74 BB 07 36"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12527 H 9875",
+        "frequency": "11623 V 9875",
+        "id": "Fi09_ GNVE",
+        "key": "E3 B4 F8 8F 3B 1A 7E D3"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11628 H 7200",
+        "id": "Fi19_GNVE",
+        "key": "04 8F C7 5A A8 9A BE 00"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11637 H 7200",
+        "id": "Fi16_GNVE",
+        "key": "82 25 C2 69 47 D8 24 43"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11637 V 7200",
+        "id": "Fi20_GNVE",
+        "key": "82 25 C2 69 47 D8 24 43"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11694 H 7200",
+        "id": "YSM-021 m",
+        "key": "79 2E 60 07 1F D5 C3 B7"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12528 H 9875",
         "id": "IPF",
         "key": "30 DB 9B A6 99 07 A0 40"
     },
     {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "12509 H 4938",
-        "id": "HUN-013 Line 1",
-        "key": "65 B5 6C 86 66 C7 40 6D"
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12544 H 7200",
+        "id": "LAT-012 M",
+        "key": "79 2E 60 07 1F D5 C3 B7"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12553 H 7200",
+        "id": "LAT-001 B",
+        "key": "79 2E 60 07 1F D5 C3 B7"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12602 V 7200",
+        "id": "ENC-2 supertennis main",
+        "key": "52 CE 3C 5C 98 3A 78 4A"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12611 V 7200",
+        "id": "ENC-3 INT BKP",
+        "key": "A3 73 8F A5 EE 52 2B 6B"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12680 H 7200",
+        "id": "BIH007 M",
+        "key": "79 2E 60 07 1F D5 C3 B7"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "12648 H 7200",
-        "id": "World Clean Feed",
-        "key": "BA 31 51 3C CC A4 3E AE"
+        "frequency": "11163 H 7200",
+        "id": "EGY023_Main",
+        "key": "82 25 C2 69 47 D8 24 43"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "12657 H 7200",
-        "id": "World Dirty Feed",
-        "key": "BA 31 51 3C CC A4 3E AE"
+        "frequency": "12594 H 7200",
+        "id": "Live Broadcasting Line 1",
+        "key": "13 57 AB 15 CD 24 68 59"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-2",
         "key": "E3 57 95 CF 42 83 76 3B"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-5",
         "key": "E3 57 95 CF 42 83 76 3B"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "ESPN EMEA Service-6",
         "key": "A1 52 93 86 52 81 76 49"
     }
