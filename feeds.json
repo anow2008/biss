@@ -1,6 +1,42 @@
 [
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 26 0F"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 25 0E"
+    },
+    {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "10721 H 7500",
+        "id": "AFD",
+        "key": "D9 3A 2C 3F 11 7F B4 44"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10828 H 7200",
+        "id": "TANDBERG",
+        "key": "1F 19 C1 F9 5E A1 E7 E6"
+    },
+    {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "10746 V 9700",
+        "id": "OTE 2",
+        "key": "CB 13 23 01 AB CA 21 96"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11628 H 7200",
+        "id": "Fi19_GNVE",
+        "key": "04 8F C7 5A A8 9A BE 00"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11611 V 9875",
         "id": "Fi10_GNVE",
         "key": "C3 AE BA 2B E0 38 AB C3"
@@ -31,7 +67,7 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12679 H 7200",
+        "frequency": "12680 H 7200",
         "id": "BIH007 M",
         "key": "79 2E 60 07 1F D5 C3 B7"
     },
@@ -40,17 +76,5 @@
         "frequency": "10986 V 9600",
         "id": "POL-056 ENC 2",
         "key": "AB BA 26 8B DC AE 11 9B"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11005 V 7500",
-        "id": "POL022 E2 SAT",
-        "key": "77 93 52 5C 99 08 86 27"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11623 V 9875",
-        "id": "Fi09_ GNVE",
-        "key": "EE 4D B7 F2 BA 58 5B 6D"
     }
 ]
