@@ -36,24 +36,6 @@
         "key": "72 4C 9D 5B B4 35 27 10"
     },
     {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11628 H 7200",
-        "id": "E-285 MAIN",
-        "key": "30 11 AA EB BB 20 26 01"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12679 H 7200",
-        "id": "Medialink CRO-021/1",
-        "key": "60 80 19 F9 0F 52 E1 42"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12689 H 7200",
-        "id": "LAT-012 M",
-        "key": "60 80 19 F9 0F 52 E1 42"
-    },
-    {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
         "frequency": "10762 H 30000",
         "id": "NHL Service-2",
