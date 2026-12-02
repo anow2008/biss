@@ -1,104 +1,140 @@
 [
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-1",
         "key": "D8 94 67 D3 92 39 82 4D"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11039 H 4938",
+        "frequency": "11040 H 4938",
         "id": "EBU 1 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11045 H 4938",
+        "frequency": "11046 H 4938",
         "id": "EBU 2 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11051 H 4938",
+        "frequency": "11052 H 4938",
         "id": "EBU 3 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11058 H 7200",
+        "frequency": "11059 H 7200",
         "id": "IMG 1 EU",
-        "key": "12 3C AA F8 14 22 A3 D9"
+        "key": "E7 A2 9C 25 5F 4B 81 2B"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11067 H 7200",
+        "frequency": "11068 H 7200",
         "id": "IMG 2 EU",
         "key": "72 4C 9D 5B B4 35 27 10"
     },
     {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11686 H 7200",
-        "id": "Beijing2026",
-        "key": "CC 3B A1 A8 23 4C 3B AA"
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10996 V 7500",
+        "id": "POL071 TVN24 TOR",
+        "key": "77 93 52 5C 99 08 86 27"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11128 H 9875",
-        "id": "SLQ-008 BU",
-        "key": "2C F6 77 99 BF FC 8E 49"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11144 H 7200",
-        "id": "Fi02_NE2",
-        "key": "8B F9 87 0B CF 26 77 6C"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11153 H 7200",
-        "id": "FI03_NE3",
-        "key": "2C 24 BF 0F 91 7A FB 06"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11162 H 7200",
-        "id": "Pohang VS Shanghai_M",
-        "key": "70 5A B0 7A D0 BE EC 7A"
+        "frequency": "11163 H 7200",
+        "id": "VNMVTV-002",
+        "key": "95 1E A2 55 75 AA 96 B5"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "11171 H 7200",
-        "id": "MYASTRKL-M",
-        "key": "6C 00 9D 09 9C 8A E1 07"
+        "id": "Seoul VS Melbourne_M",
+        "key": "4B 8B D4 AA B1 12 FC BF"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "11180 H 7200",
-        "id": "CNBRTV-001M",
-        "key": "C6 4D 8E A1 8E B2 E8 28"
+        "id": "Jeonbuk VS Osaka_M",
+        "key": "42 28 BF 29 94 BB 1C 6B"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11189 H 7200",
-        "id": "TLCAT-002-1",
-        "key": "E7 B7 FF 9D 9A B1 A8 F3"
+        "frequency": "12607 H 30000",
+        "id": "TX-1 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-2 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-2",
         "key": "D8 94 67 D3 92 39 82 4D"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-5",
         "key": "D8 94 67 D3 92 39 82 4D"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "ESPN EMEA Service-6",
         "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-3 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-5 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-7 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-9 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-4 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-6 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-8 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-10 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
     }
 ]
