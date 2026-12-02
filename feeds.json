@@ -1,50 +1,68 @@
 [
     {
-        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "ESPN EMEA Service-6",
-        "key": "C7 26 18 05 93 84 81 98"
-    },
-    {
-        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "NHL Service-5",
-        "key": "D8 94 67 D3 92 39 82 4D"
-    },
-    {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11162 H 7200",
-        "id": "Pohang VS Shanghai_M",
-        "key": "70 5A B0 7A D0 BE EC 7A"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11153 H 7200",
-        "id": "FI03_NE3",
-        "key": "2C 24 BF 0F 91 7A FB 06"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11144 H 7200",
-        "id": "Fi02_NE2",
-        "key": "8B F9 87 0B CF 26 77 6C"
+        "frequency": "12630 V 7200",
+        "id": "Medialink CRO-025/1",
+        "key": "20 26 AB F1 CD 20 27 14"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11068 H 7200",
-        "id": "IMG 2 EU",
-        "key": "72 4C 9D 5B B4 35 27 10"
+        "frequency": "11200 V 9600",
+        "id": "E115- G65 VIA 2",
+        "key": "44 23 A2 09 13 23 32 68"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11059 H 7200",
-        "id": "IMG 1 EU",
-        "key": "12 3C AA F8 14 22 A3 D9"
+        "frequency": "11642 H 9600",
+        "id": "G21 Via1",
+        "key": "C1 34 11 06 5A 58 A1 53"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11051 H 4938",
-        "id": "EBU 3 ENC",
-        "key": "74 86 84 7E B1 7F D2 02"
+        "frequency": "12591 V 9600",
+        "id": "FI02 ACB",
+        "key": "54 C1 23 38 A1 64 1A 1F"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11075 V 9600",
+        "id": "FI01 ACB",
+        "key": "11 5A C1 2C 34 58 A1 2D"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10839 H 7200",
+        "id": "EHF ELM AGU HCB",
+        "key": "FE AF AB 58 8C 12 5D FB"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10848 V 7200",
+        "id": "EHF-ELM-IRU-CSM",
+        "key": "53 6D F2 B2 51 02 3C 8F"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12526 H 7200",
+        "id": "EHF-ELM-BHC-PRE",
+        "key": "4D E9 15 4B 5A 05 DF 3E"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10830 V 7200",
+        "id": "EHF-ELM-LIM-HAF",
+        "key": "6A CB 22 57 53 73 C7 8D"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10848 H 7200",
+        "id": "EHF-ELM-SLB-TTH",
+        "key": "58 EA 26 68 5C 72 7D 4B"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11089 V 7200",
+        "id": "Fi19_GNVE",
+        "key": "44 81 44 09 2B DD 3E 46"
     }
 ]
