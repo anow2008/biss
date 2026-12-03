@@ -7,57 +7,63 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11040 H 4938",
+        "frequency": "11039 H 4938",
         "id": "EBU 1 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11046 H 4938",
+        "frequency": "11045 H 4938",
         "id": "EBU 2 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11052 H 4938",
+        "frequency": "11051 H 4938",
         "id": "EBU 3 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11059 H 7200",
+        "frequency": "11058 H 7200",
         "id": "IMG 1 EU",
-        "key": "E7 A2 9C 25 5F 4B 81 2B"
+        "key": "98 CD 5D C2 ED 62 EF 3E"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11068 H 7200",
+        "frequency": "11067 H 7200",
         "id": "IMG 2 EU",
         "key": "72 4C 9D 5B B4 35 27 10"
     },
     {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11686 H 7200",
+        "id": "Beijing2026",
+        "key": "32 14 CA 10 DB 1C 5D 54"
+    },
+    {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10996 V 7500",
-        "id": "POL071 TVN24 TOR",
+        "frequency": "10965 V 4800",
+        "id": "POL-077 ENC-1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11005 V 7500",
+        "id": "POL047 TVN WAW",
         "key": "77 93 52 5C 99 08 86 27"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11163 H 7200",
-        "id": "VNMVTV-002",
-        "key": "95 1E A2 55 75 AA 96 B5"
+        "frequency": "11181 H 7200",
+        "id": "2026 AFC A",
+        "key": "81 E8 C8 31 DA B8 23 B5"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11171 H 7200",
-        "id": "Seoul VS Melbourne_M",
-        "key": "4B 8B D4 AA B1 12 FC BF"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11180 H 7200",
-        "id": "Jeonbuk VS Osaka_M",
-        "key": "42 28 BF 29 94 BB 1C 6B"
+        "frequency": "11190 H 7200",
+        "id": "DSNG1-1(Main)",
+        "key": "85 6B C7 B7 D4 8C 6F CF"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",

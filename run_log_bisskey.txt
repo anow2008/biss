@@ -1,18 +1,16 @@
-[debug] HTML الخام فيه 11 شفرة 16-hex مختلفة
-من غير ضغط: 12 نتيجة
+[debug] HTML الخام فيه 12 شفرة 16-hex مختلفة
+من غير ضغط: 13 نتيجة
 لقيت 3 صف تابات، أزرار كل صف: [4, 5, 5]
 اتحفظ debug_card.html
-  كارت 0 تاب 1: فشل (Locator.scroll_into_view_if_needed: Element is not attached to the DOM
-Call log:
-  - attempting scro)
+  كارت 0 تاب 1: +0
   كارت 0 تاب 2: +1
   كارت 0 تاب 3: +1
   كارت 0 تاب 4: +1
   كارت 0 سهم 1: +0
-  كارت 0 سهم: فشل (Locator.evaluate: Timeout 5000ms exceeded.
-Call log:
-  - waiting for locator("[data-tabrow=\"0\"]")
-)
+  كارت 0 سهم 2: +0
+  كارت 0 سهم 3: +0
+  كارت 0 سهم 4: +0
+  كارت 0 سهم 5: +0
   كارت 1 تاب 1: +0
   كارت 1 تاب 2: +1
   كارت 1 تاب 3: +1
@@ -28,15 +26,12 @@ Call log:
   كارت 2 تاب 2: +1
   كارت 2 تاب 3: +1
   كارت 2 تاب 4: +1
-  كارت 2 تاب 5: فشل (Locator.evaluate: Timeout 5000ms exceeded.
-Call log:
-  - waiting for locator("[data-tabrow=\"2\"]")
-)
+  كارت 2 تاب 5: +1
   كارت 2 سهم 1: +0
   كارت 2 سهم 2: +0
   كارت 2 سهم 3: +0
   كارت 2 سهم 4: +0
-  كارت 2 سهم 5: +1
+  كارت 2 سهم 5: +0
   كارت 2 سهم 6: +0
-اتحفظ debug_requests.txt (4 طلب)
-تم بنجاح! تم العثور على 23 تردد.
+اتحفظ debug_requests.txt (0 طلب)
+تم بنجاح! تم العثور على 24 تردد.
