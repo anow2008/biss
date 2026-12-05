@@ -1,44 +1,98 @@
 [
     {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "12521 H 4938",
-        "id": "MTVA SNG HUNGARY",
-        "key": "48 B5 7C 79 66 63 42 0B"
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10848 H 7200",
+        "id": "ROU-015 - EHF Oradea",
+        "key": "E7 9F FB 81 FD 12 05 14"
+    },
+    {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "11247 H 7200",
+        "id": "URC",
+        "key": "1E 83 F2 93 CA 53 9D BA"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10974 V 9600",
-        "id": "POL 48 ENC1",
+        "frequency": "11191 H 4938",
+        "id": "Medialink CRO-025/1",
+        "key": "20 10 20 50 25 20 26 6B"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10820 V 7200",
+        "id": "POL-142 Main",
+        "key": "E7 9F FB 81 DD 12 05 F4"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12602 V 7200",
+        "id": "Adhoc Enc 2.2",
+        "key": "EE 55 AB EE DD 05 12 F4"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10857 H 7200",
+        "id": "ENC 7",
+        "key": "28 31 BB 14 AA 16 46 06"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 31 1A"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10986 V 9600",
+        "id": "POL-033 out1",
         "key": "AB BA 26 8B DC AE 12 9C"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11153 H 7200",
-        "id": "TUN 009 MAIN",
+        "frequency": "12519 H 7200",
+        "id": "Service-1",
         "key": "E6 C6 96 42 5A 5F D7 90"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11629 H 7120",
-        "id": "Pitch - Bolton v Blackburn",
-        "key": "EE FA D3 BB 3A 32 99 05"
+        "frequency": "10839 H 7200",
+        "id": "SNG MEDYA / MAIN",
+        "key": "E7 9F FA 80 BD 12 05 D4"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11082 H 7200",
-        "id": "TENNIS",
-        "key": "3A 27 CB 2C EE 1E E5 F1"
+        "frequency": "11667 H 7120",
+        "id": "Pitch Saracens V Northampton",
+        "key": "99 00 AA 43 CC 44 55 65"
     },
     {
-        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "ESPN EMEA Service-6",
-        "key": "C7 26 18 05 93 84 81 98"
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11603 H 9875",
+        "id": "D-462",
+        "key": "B1 3C 18 05 BC 3A A0 96"
     },
     {
-        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "NHL Service-5",
-        "key": "D8 94 67 D3 92 39 82 4D"
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12719 H 5000",
+        "id": "Live Broadcasting Line 1",
+        "key": "13 57 AB 15 CD 24 68 59"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12510 H 7200",
+        "id": "",
+        "key": "B4 54 BC C4 A1 1C 23 E0"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11609 V 7500",
+        "id": "UKI-1852 C1",
+        "key": "16 27 FE 3B ED 20 26 33"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11656 H 7200",
+        "id": "E 095 MAIN",
+        "key": "BC 20 26 02 12 05 CB E2"
     }
 ]
