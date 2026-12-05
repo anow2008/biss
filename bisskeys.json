@@ -1,1 +1,224 @@
-[]
+[
+    {
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "11276 V 7200",
+        "id": "Unname",
+        "key": "6C AE BE D8 E3 9D BF 3F"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10820 V 7200",
+        "id": "POL-142 Main",
+        "key": "E7 9F FB 81 BD 12 05 D4"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10839 H 7200",
+        "id": "SNG MEDYA / MAIN",
+        "key": "E7 9F FA 80 ED 12 05 04"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10848 H 7200",
+        "id": "ROU-015 - EHF Oradea",
+        "key": "E7 9F FA 80 CD 12 05 E4"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10857 H 7120",
+        "id": "Pitch Sweden v Scotland",
+        "key": "05 12 AB C2 DD EE 55 20"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11039 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11045 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11051 H 4938",
+        "id": "EBU 3 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 29 12"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11062 V 7200",
+        "id": "WSHT ENC 53",
+        "key": "33 CA BC B9 76 A9 34 53"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11067 H 7200",
+        "id": "IMG 2 EU",
+        "key": "33 CA BC B9 76 A9 34 53"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11082 H 7200",
+        "id": "TENNIS",
+        "key": "3A 27 CB 2C EE 1E E5 F1"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11592 H 9875",
+        "id": "SLQ-008 Main",
+        "key": "12 26 AC E4 BD 53 41 51"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11677 H 7120",
+        "id": "Harlequins v Leicester",
+        "key": "7C 12 01 8F 02 7B AA 27"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12526 H 7120",
+        "id": "Pitch-Stoke v QPR",
+        "key": "09 9E 4A F1 44 B2 56 4C"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12583 V 7200",
+        "id": "ENC 3",
+        "key": "28 31 1D 76 43 16 46 9F"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10974 V 9600",
+        "id": "POL 48 ENC1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10980 H 3600",
+        "id": "FVI - 1860",
+        "key": "20 25 AE F3 EA 52 02 3E"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10986 V 9600",
+        "id": "POL-141 ENC1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11154 H 7200",
+        "id": "TUN 009 MAIN",
+        "key": "E6 C6 96 42 5A 5F D7 90"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11162 H 7200",
+        "id": "LK ENC11",
+        "key": "E6 C6 96 42 5A 5F D7 90"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "11171 H 7200",
+        "id": "LK ENC 10",
+        "key": "E6 C6 96 42 5A 5F D7 90"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12546 H 7200",
+        "id": "E-228 Main",
+        "key": "05 12 AA C1 BB 20 26 01"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-1 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-2 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-5",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-3 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-5 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-7 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12607 H 30000",
+        "id": "TX-9 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-4 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-6 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-8 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12644 H 30000",
+        "id": "TX-10 SAT",
+        "key": "62 98 A7 A1 BB 5E 32 4B"
+    }
+]
