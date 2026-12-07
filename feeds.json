@@ -1,5 +1,29 @@
 [
     {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "11247 H 7500",
+        "id": "Tottenham Hotspur vs Ipswich Town",
+        "key": "C9 A5 33 A1 B5 C4 3D B6"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10839 H 7200",
+        "id": "ITA-415 Main",
+        "key": "D1 20 6E 5F 79 FF BB 33"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10848 H 7200",
+        "id": "EHF BRNO",
+        "key": "D1 20 6E 5F 79 FF AC 24"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12638 V 4938",
+        "id": "YSM-021",
+        "key": "20 10 20 50 25 20 26 6B"
+    },
+    {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "12679 H 7200",
         "id": "ENC 7",
@@ -13,7 +37,7 @@
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11153 H 7200",
+        "frequency": "11154 H 7200",
         "id": "E-73",
         "key": "AA AA 06 5A 12 BB BB 88"
     },
@@ -37,7 +61,7 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10829 H 7500",
+        "frequency": "10828 H 7500",
         "id": "UKI-1852 C1",
         "key": "16 27 FE 3B ED 20 26 33"
     },
@@ -64,23 +88,5 @@
         "frequency": "10848 H 7200",
         "id": "EHF BRNO",
         "key": "D1 20 6E 5F 79 FF EB 63"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10811 H 7200",
-        "id": "PAO VS ARIS",
-        "key": "07 6C C9 3C 3D 5B FF 97"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11676 H 7200",
-        "id": "E394 main",
-        "key": "F1 E7 A3 7B B9 D6 25 B4"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11062 V 7120",
-        "id": "Pitch Sale V Exeter",
-        "key": "AB BA 34 99 43 76 67 20"
     }
 ]
