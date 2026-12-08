@@ -1,92 +1,80 @@
 [
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11058 H 7200",
-        "id": "IMG 1 EU",
-        "key": "12 3C AA F8 14 22 A3 D9"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10820 H 7200",
-        "id": "GCUK ENC09",
-        "key": "DD EE FA C5 FA 07 12 13"
+        "frequency": "11059 H 7200",
+        "id": "E-458 FEED 1",
+        "key": "76 13 71 FA 71 99 18 22"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "10820 V 7200",
-        "id": "POL-142 Main",
-        "key": "FF AC D1 7C 20 7E 79 17"
+        "id": "PR - BRA SRB SWE",
+        "key": "E7 9F FD 83 AD 12 08 C7"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "10848 V 7200",
-        "id": "ROU-015 - EHF Oradea",
-        "key": "FF CE D1 9E 20 7E 79 17"
+        "id": "ITA-415 Main",
+        "key": "E7 9F FB 81 CD 12 08 E7"
     },
     {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10820 H 7200",
-        "id": "GCUK ENC09",
-        "key": "BC BC DA 52 DA 07 12 F3"
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12546 H 7200",
+        "id": "E2290via 1",
+        "key": "AB 11 DC 98 57 EF 19 5F"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "12553 H 7200",
-        "id": "CRO-024/2",
-        "key": "20 26 AB F1 CD 20 27 14"
+        "id": "Unname",
+        "key": "08 12 CA E4 DA 20 26 20"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12707 H 7200",
-        "id": "ENC 5",
-        "key": "46 48 85 13 23 63 52 D8"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10839 V 7200",
-        "id": "SNG MEDYA / MAIN",
-        "key": "FF CA D1 9A 20 7E 79 17"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11615 H 7200",
-        "id": "E-285 MAIN",
-        "key": "07 12 20 39 26 FA CA EA"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11058 H 7200",
-        "id": "IMG 1 EU",
-        "key": "72 4C 9D 5B B4 35 38 21"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10820 V 7200",
-        "id": "POL-142 Main",
-        "key": "FF DF D1 AF 20 7E 79 17"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10848 V 7200",
-        "id": "ROU-015 - EHF Oradea",
-        "key": "FF AF D1 7F 20 7E 79 17"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11190 H 7200",
-        "id": "QAT_039 M_",
-        "key": "8F 47 53 29 2C 1E E4 2E"
+        "frequency": "11080 H 7200",
+        "id": "MP One",
+        "key": "DE DE 20 DC 26 DA DA DA"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
         "frequency": "11181 H 7200",
-        "id": "SAU-033-Main",
-        "key": "1B 3A B6 0B 36 62 FD 95"
+        "id": "SAU-031M",
+        "key": "5E 25 48 CB 85 86 13 1E"
     },
     {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11172 H 7200",
-        "id": "IRQ014-M",
-        "key": "2D 01 AE DC C5 91 2E 84"
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10810 H 7200",
+        "id": "AVP_OU_A",
+        "key": "20 26 12 58 12 DA BC A8"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10867 H 7200",
+        "id": "Fi01_ACB",
+        "key": "FE F2 1F 0F 07 30 D3 0A"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11087 V 9875",
+        "id": "UCL_IHL_GVA_Fi01",
+        "key": "0B AB AC 62 FE 24 9C BE"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10839 H 7200",
+        "id": "Arsenal.",
+        "key": "B9 E6 D3 72 A8 F2 14 AE"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11091 H 7200",
+        "id": "ITA 478 Main",
+        "key": "E0 2F FF 0E DD 12 08 F7"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12583 V 7200",
+        "id": "2Sat HOL307 M22 MAIN",
+        "key": "F4 C7 A1 5C E9 D6 32 F1"
     }
 ]
