@@ -27,37 +27,13 @@
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11058 H 7200",
         "id": "IMG 1 EU",
-        "key": "72 4C 9D 5B B4 35 37 20"
+        "key": "12 3C AA F8 14 22 A3 D9"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11067 H 7200",
         "id": "IMG 2 EU",
         "key": "72 4C 9D 5B B4 35 35 1E"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10974 V 9600",
-        "id": "POL 030",
-        "key": "AB BA 26 8B DC AE 12 9C"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10974 V 9600",
-        "id": "AB BA 26 8B DC AE 12 9C",
-        "key": "AB BA 26 8B DC AE 12 9C"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11153 H 7200",
-        "id": "UAE074-M",
-        "key": "CF A4 E0 53 32 EC A3 C1"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11162 H 7200",
-        "id": "E-296 MAIN",
-        "key": "AB E0 51 DC 0E BB E6 AF"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
