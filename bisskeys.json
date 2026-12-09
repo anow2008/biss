@@ -7,6 +7,12 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10829 V 7200",
+        "id": "BWF WF-A C2 BISS-1",
+        "key": "C4 BA 52 D0 F2 FB A4 91"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11039 H 4938",
         "id": "EBU 1 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
@@ -31,15 +37,27 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11068 H 7200",
+        "frequency": "11067 H 7200",
         "id": "IMG 2 EU",
         "key": "72 4C 9D 5B B4 35 35 1E"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11087 V 9875",
-        "id": "UCL_IHL_GVA_Fi01",
-        "key": "33 18 EF 3A 08 ED C7 BC"
+        "id": "Fi13_GNVE",
+        "key": "07 4F 5F B5 F6 EC 61 43"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11592 H 9875",
+        "id": "Fi14_GNVE",
+        "key": "5A 23 E3 60 DC 92 E9 57"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10985 V 9600",
+        "id": "POL138_A",
+        "key": "AB BA 26 8B DC AE 12 9C"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
@@ -50,13 +68,13 @@
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
         "frequency": "10762 H 30000",
-        "id": "NHL Service-5",
-        "key": "D8 94 67 D3 92 39 82 4D"
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
     },
     {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
         "frequency": "10762 H 30000",
-        "id": "ESPN EMEA Service-6",
-        "key": "C7 26 18 05 93 84 81 98"
+        "id": "NHL Service-5",
+        "key": "D8 94 67 D3 92 39 82 4D"
     }
 ]
