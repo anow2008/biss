@@ -1,6 +1,18 @@
 [
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11087 V 9875",
+        "id": "UCL_IHL_GVA_Fi01",
+        "key": "33 18 EF 3A 08 ED C7 BC"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12680 H 7120",
+        "id": "EFL - West Ham v Middlesbrough",
+        "key": "34 20 99 ED D3 55 2C 54"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11059 H 7200",
         "id": "E-458 FEED 1",
         "key": "76 13 71 FA 71 99 18 22"
@@ -43,7 +55,7 @@
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10810 H 7200",
+        "frequency": "10811 H 7200",
         "id": "AVP_OU_A",
         "key": "20 26 12 58 12 DA BC A8"
     },
@@ -64,17 +76,5 @@
         "frequency": "10839 H 7200",
         "id": "Arsenal.",
         "key": "B9 E6 D3 72 A8 F2 14 AE"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11091 H 7200",
-        "id": "ITA 478 Main",
-        "key": "E0 2F FF 0E DD 12 08 F7"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12583 V 7200",
-        "id": "2Sat HOL307 M22 MAIN",
-        "key": "F4 C7 A1 5C E9 D6 32 F1"
     }
 ]
