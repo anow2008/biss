@@ -3,6 +3,42 @@
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
         "frequency": "11086 V 9875",
         "id": "UCL_IHL_GVA_Fi01",
+        "key": "71 B7 71 99 88 9E FF 25"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12630 H 7200",
+        "id": "REYER VE-CL.NAPOCA",
+        "key": "09 12 20 3B 26 BA BE 9E"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11694 H 7120",
+        "id": "EFL - Southampton v Burnley",
+        "key": "32 98 27 F1 7A 34 52 00"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10839 V 7200",
+        "id": "POL-142 Main",
+        "key": "D1 20 9E 8F 79 FF CD 45"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11677 H 7200",
+        "id": "NANTERRE",
+        "key": "FF 55 DD 31 44 AB C1 B0"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "12593 V 7200",
+        "id": "2Sat HOL307 M22 BU",
+        "key": "F4 C7 A1 5C E9 D6 32 F1"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11086 V 9875",
+        "id": "UCL_IHL_GVA_Fi01",
         "key": "2D 6D DF 79 08 03 BD C8"
     },
     {
@@ -31,7 +67,7 @@
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10985 V 9600",
+        "frequency": "10986 V 9600",
         "id": "POL-55 ENC2",
         "key": "26 12 09 41 CA E0 55 FF"
     },
@@ -40,12 +76,6 @@
         "frequency": "12617 H 17140",
         "id": "STU-LIL FEED 2",
         "key": "46 97 FA D7 BA 94 FA 48"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11608 H 7200",
-        "id": "ITA633_A",
-        "key": "09 12 20 3B 26 BA BE 9E"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
@@ -58,41 +88,5 @@
         "frequency": "11091 H 7200",
         "id": "ITA 478 Main",
         "key": "D1 20 9E 8F 02 FF DE DF"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "12544 H 7200",
-        "id": "YSM-016 MAIN",
-        "key": "A7 C3 D1 3B F9 B8 26 D7"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11685 H 7200",
-        "id": "M25 A",
-        "key": "4E 5B 29 D2 6D D1 9A D8"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10802 H 7200",
-        "id": "TKS.TRT.M14 A",
-        "key": "12 AB 34 F1 CD 56 EF 12"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10810 H 7200",
-        "id": "BUL007 Hapoel vs Spartak Main",
-        "key": "AB 67 BC CE 54 CD 23 44"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10839 V 7200",
-        "id": "POL-142 Main",
-        "key": "D1 20 9E 8F 79 FF FC 74"
-    },
-    {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "10983 V 4800",
-        "id": "POL - 054 Kielce",
-        "key": "AB BA 26 8B DC AE 12 9C"
     }
 ]
