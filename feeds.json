@@ -1,86 +1,98 @@
 [
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11694 H 7120",
-        "id": "Pitch Leicester v Sheffield",
-        "key": "40 5C 33 CF 78 97 6A 79"
+        "frequency": "11109 H 7200",
+        "id": "POL-100 MAIN",
+        "key": "E0 1F FC FB DD 12 11 00"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10830 V 7200",
-        "id": "EHF-CLM-DIB-GOG",
-        "key": "02 0C 39 47 6F 12 AD 2E"
+        "frequency": "10802 H 7200",
+        "id": "ISU FS Chongqing CHN",
+        "key": "E0 1F FC FB BD 12 11 E0"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11669 H 9875",
-        "id": "Medialink CRO-021/1",
-        "key": "B0 26 AB 81 CD 20 27 14"
+        "frequency": "11628 V 7200",
+        "id": "MRC-008-LONGINES-MAIN",
+        "key": "D0 A4 51 C5 1D 66 0D 90"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11068 H 7200",
-        "id": "IMG 2 EU",
-        "key": "CB 97 D1 33 70 73 75 58"
+        "frequency": "11603 H 9875",
+        "id": "ITA 560 hb13 f 155c12 clean",
+        "key": "25 E2 76 7D A3 3F 98 7A"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10839 V 7200",
-        "id": "EHF-CLM-PSG-VES",
-        "key": "17 EE 82 87 5A AD 19 20"
+        "frequency": "11656 H 7200",
+        "id": "ITA 315 BKP",
+        "key": "DE DC E4 9E 58 9F 25 1C"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11086 V 9875",
-        "id": "UEL_IHL_Fi14_GNVE",
-        "key": "92 92 CE F2 0D 2A 9E D5"
+        "frequency": "11615 H 9875",
+        "id": "Sui-067 Titisee Main",
+        "key": "7C DC B3 0B 96 69 A4 A3"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10819 H 7200",
-        "id": "EHF-CLM-KCE-SPO",
-        "key": "13 FA 40 4D FE 39 F8 2F"
+        "frequency": "11071 V 7200",
+        "id": "SUI 066 MAIN",
+        "key": "FF A5 0A AE 63 84 BA A1"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11062 V 7200",
+        "id": "ITA864 A FIS",
+        "key": "6C C4 B0 E0 90 56 4B 31"
     },
     {
         "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11102 H 7200",
-        "id": "ROU-006",
-        "key": "B0 06 72 28 85 DE CF 32"
+        "frequency": "12537 H 7200",
+        "id": "UAE074-M",
+        "key": "E2 AD 31 C0 E5 8F 9C 10"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "10976 H 3600",
+        "id": "F4-1 4.5MH",
+        "key": "20 25 AE F3 EA 52 02 3E"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11088 V 7200",
-        "id": "MRC-008-LONGINES-MAIN",
-        "key": "F0 67 C9 20 2E BB 16 FF"
+        "frequency": "11637 V 7200",
+        "id": "FREESTYLE_RUKA_M",
+        "key": "43 02 F3 38 41 26 F1 58"
     },
     {
         "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11082 H 7200",
-        "id": "POL-100 MAIN",
-        "key": "FF AC D1 7C 21 0E 01 30"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "10867 H 7200",
-        "id": "GVA_Fi07",
-        "key": "E9 39 18 3A C2 5A 42 5E"
-    },
-    {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11677 H 7200",
+        "frequency": "11609 V 7200",
         "id": "TVS UE1 HD Sendeweg1",
         "key": "6A 66 4A 1A 7A 4A 84 48"
     },
     {
-        "satellite": "Eutelsat 16A @ 16.0°E",
-        "frequency": "11102 H 7200",
-        "id": "SNG 022 MAIN",
-        "key": "B0 22 54 26 98 CF AB 12"
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "10839 V 7200",
+        "id": "POL-142 Main",
+        "key": "F4 7E 0A 7C 6A AA 0A 1E"
     },
     {
-        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
-        "frequency": "11100 H 7200",
-        "id": "ISU FS  Chongqing",
-        "key": "FF DB D1 AB 21 0E 01 30"
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 16A @ 16.0°E",
+        "frequency": "12546 H 7200",
+        "id": "SAU-032 MAIN",
+        "key": "AA AA BB 0F BB 12 34 01"
     }
 ]
