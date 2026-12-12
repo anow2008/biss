@@ -1,5 +1,35 @@
 [
     {
+        "satellite": "Eutelsat 10A @ 10.0°E",
+        "frequency": "11285 V 7200",
+        "id": "UKI-1798 Newcastle Red Bulls v Castres",
+        "key": "32 AA 12 EE AA 32 AA 86"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11059 H 7200",
+        "id": "IMG 1 EU",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11609 V 7200",
+        "id": "TVS UE1 HD Sendeweg1",
+        "key": "6A 66 4A 1A 7A 4A 84 48"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11647 H 7200",
+        "id": "Fi12_GNVE",
+        "key": "E9 3F 22 4A 84 8B B2 C1"
+    },
+    {
+        "satellite": "Eutelsat Hotbird 13B/13C/13G @ 13.0°E",
+        "frequency": "11669 H 9800",
+        "id": "MISSFR-SEC",
+        "key": "09 51 FE 58 ED 20 26 33"
+    },
+    {
         "satellite": "Eutelsat 7A/7B/7C @ 7.0°E",
         "frequency": "10762 H 30000",
         "id": "NHL Service-1",
