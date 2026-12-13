@@ -2,7 +2,7 @@ name: Update Biss Keys
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # كل 30 دقيقة - غيّرها زي ما تحب (خليها زي اللي عندك)
+    - cron: "*/10 * * * *"   # كل 10 دقائق
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04   # ubuntu-latest بقى 26.04 وPlaywright مش مضمون عليه
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
