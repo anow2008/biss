@@ -1,80 +1,32 @@
 [
     {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11059 H 7200",
-        "id": "IMG 1 EU",
-        "key": "72 4C 9D 5B B4 35 48 31"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10828 H 7200",
-        "id": "POL-142 Main",
-        "key": "FF 45 D1 15 21 3E 79 D8"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10819 H 7200",
-        "id": "POL 142 Interview Feed",
-        "key": "E3 7F F9 5B 1D 01 19 37"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11068 H 7200",
-        "id": "IMG 2 EU",
-        "key": "72 4C 9D 5B B4 35 46 2F"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11646 H 7200",
-        "id": "Fi01_ACB",
-        "key": "F3 83 2E A4 AA 03 48 F5"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10810 H 7200",
-        "id": "PAOK VS PAO",
-        "key": "20 A0 81 41 FF F2 BE AF"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10828 H 7200",
-        "id": "POL-142 Main",
-        "key": "D9 A4 94 11 08 E9 62 53"
-    },
-    {
-        "satellite": "Eutelsat 10B @ 10.0°E",
-        "frequency": "10754 H 7200",
-        "id": "ICC Racing 92 v Gloucester",
-        "key": "36 CC 12 14 CC 36 CC CE"
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12656 H 9875",
+        "id": "FFBL Leverkusen",
+        "key": "14 12 CA F0 AF 14 65 28"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12510 H 7200",
-        "id": "ITA 491 TR F1A9 MAIN",
-        "key": "53 D3 DC 02 6C 47 9B 4E"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11059 H 7200",
-        "id": "IMG 1 EU",
-        "key": "72 4C 9D 5B B4 35 45 2E"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12593 V 7200",
-        "id": "Medialink CRO-024/1",
-        "key": "20 26 AB F1 CD 20 27 14"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "10985 V 9600",
-        "id": "POL 48 ENC1",
+        "frequency": "10986 V 9600",
+        "id": "POL-033 out1",
         "key": "AB BA 26 8B DC AE 12 9C"
     },
     {
-        "satellite": "Eutelsat 10B @ 10.0°E",
-        "frequency": "11246 H 7200",
-        "id": "ITA",
-        "key": "6A 94 A3 A1 DB 64 0E 4D"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 61 4A"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11154 H 7200",
+        "id": "Qat037 Main",
+        "key": "96 91 E2 09 D8 59 2E 5F"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
     }
 ]
