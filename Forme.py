@@ -260,8 +260,6 @@ def scrape_browser(debug=False):
     return feeds
 
 
-
-
 # ======================================================================
 # أدوات عامة
 # ======================================================================
@@ -603,6 +601,98 @@ def get_sat_universe_feeds():
     return messages, json_entries, new_keys
 
 
+# ======================================================================
+# الموقع التالت: قناة تلجرام https://t.me/s/Sports_on_Sat
+# ======================================================================
+TG_SPORTS_URL = "https://t.me/s/Sports_on_Sat"
+TG_SAT_RE = re.compile(r'^(.+?)\s+(\d{1,3}(?:\.\d+)?)\s*°?\s*([EWew])\s*$')
+TG_FREQ_RE = re.compile(r'^(\d{4,5})\s+([VHLRvhlr])\s+(\d{3,5})\b')
+TG_ID_RE = re.compile(r'^ID\s*[:\-]\s*(.+)$', re.IGNORECASE)
+TG_CW_RE = re.compile(r'^(?:CW|KEY|BISS)\s*[:\-]?\s*((?:[0-9A-Fa-f]{2}[\s:\-]*){7}[0-9A-Fa-f]{2})$', re.IGNORECASE)
+
+
+def parse_tg_sports_messages(texts):
+    entries = []
+    for raw_text in texts:
+        lines = [EMOJI_RE.sub("", ln).strip() for ln in raw_text.splitlines()]
+        lines = [ln for ln in lines if ln]
+
+        sat = "Unknown"
+        freq = "Unknown"
+        ch_id = "N/A"
+
+        for ln in lines:
+            m_sat = TG_SAT_RE.match(ln)
+            if m_sat:
+                deg = m_sat.group(2)
+                if "." not in deg:
+                    deg = f"{deg}.0"
+                sat = f"{m_sat.group(1).strip()} {deg}{m_sat.group(3).upper()}"
+                continue
+
+            m_freq = TG_FREQ_RE.match(ln)
+            if m_freq:
+                freq = f"{m_freq.group(1)} {m_freq.group(2).upper()} {m_freq.group(3)}"
+                continue
+
+            m_id = TG_ID_RE.match(ln)
+            if m_id:
+                ch_id = m_id.group(1).strip()
+                continue
+
+            m_cw = TG_CW_RE.match(ln)
+            if m_cw:
+                entries.append({
+                    "satellite": sat,
+                    "frequency": freq,
+                    "id": ch_id,
+                    "key": format_key(m_cw.group(1)),
+                })
+    return entries
+
+
+def get_sports_on_sat_feeds():
+    messages, json_entries, new_keys = [], [], []
+    seen = load_seen()
+
+    try:
+        scraper = cloudscraper.create_scraper(
+            browser={"browser": "chrome", "platform": "windows", "desktop": True}
+        )
+        headers = {"User-Agent": SU_UA, "Accept-Language": "en-US,en;q=0.9,ar;q=0.8"}
+        resp = scraper.get(TG_SPORTS_URL, headers=headers, timeout=30)
+        if resp.status_code != 200:
+            raise RuntimeError(f"فشل فتح القناة: status={resp.status_code}")
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        texts = []
+        for div in soup.select("div.tgme_widget_message_text"):
+            for br in div.find_all("br"):
+                br.replace_with("\n")
+            txt = div.get_text().strip()
+            if txt:
+                texts.append(txt)
+
+        parsed = parse_tg_sports_messages(texts)
+    except Exception as e:
+        print(f"[Sports_on_Sat] خطأ: {e}")
+        return [], [], []
+
+    for it in parsed:
+        raw_key = re.sub(r"\s+", "", it["key"]).upper()
+        ident = item_id(it)
+        if len(raw_key) == 16 and ident not in seen and ident not in new_keys:
+            new_keys.append(ident)
+            json_entries.append(it)
+            messages.append(
+                f"📡 Sat: {it['satellite']}\n📶 Freq: {it['frequency']}\n"
+                f"🆔 Id: {it['id']}\n🔑 CW: {it['key']}"
+            )
+
+    print(f"[Sports_on_Sat] الجديد: {len(json_entries)}")
+    return messages, json_entries, new_keys
+
+
 class _Tee:
     """يطبع في الشاشة وفي run_log.txt في نفس الوقت."""
     def __init__(self, *streams):
@@ -627,10 +717,11 @@ if __name__ == "__main__":
     print(f"last_keys_list.txt: {len(load_seen())} فيد قديم محفوظ")
     m1, j1, k1 = get_feeds()
     m2, j2, k2 = get_sat_universe_feeds()
+    m3, j3, k3 = get_sports_on_sat_feeds()
 
-    all_msgs = m1 + m2
-    all_json = j1 + j2
-    all_keys = k1 + k2
+    all_msgs = m1 + m2 + m3
+    all_json = j1 + j2 + j3
+    all_keys = k1 + k2 + k3
     print(f"إجمالي الشفرات الجديدة: {len(all_keys)}")
 
     if all_keys:
@@ -648,3 +739,4 @@ if __name__ == "__main__":
                 time.sleep(1)  # تأخير لتفادي حظر التلجرام
         else:
             print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
+```[cite: 1]
