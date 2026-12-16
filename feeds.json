@@ -1,32 +1,74 @@
 [
     {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "10996 V 7500",
-        "id": "POL029 TVN24 GDA",
-        "key": "77 93 52 5C 99 08 86 27"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10839 V 7200",
+        "id": "POL-90a",
+        "key": "12 12 20 44 26 A1 D5 9C"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11618 V 8460",
-        "id": "POL-058_ch1",
-        "key": "38 31 3C A5 0E 1E 9E CA"
+        "frequency": "10839 H 7200",
+        "id": "BB ROSTOCK - LE MANS",
+        "key": "12 15 20 47 26 EC CE E0"
     },
     {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "ESPN EMEA Service-6",
-        "key": "C7 26 18 05 93 84 81 98"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10849 H 7200",
+        "id": "BB Frankfurt -London",
+        "key": "EC CE 12 CC 15 AA AA 69"
     },
     {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "UFC Clean",
-        "key": "77 33 25 CF 23 CA C2 AF"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11089 V 7200",
+        "id": "E115 G65 Via 1",
+        "key": "13 11 AA CE CC 20 23 0F"
     },
     {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "NHL Service-2",
-        "key": "D8 94 67 D3 92 39 82 4D"
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12603 H 7200",
+        "id": "YLE",
+        "key": "20 23 12 55 15 47 FA 56"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12594 H 7200",
+        "id": "Medialink CRO-025/1",
+        "key": "FF 56 12 67 51 CC BB D8"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11635 V 9600",
+        "id": "E336 Via1",
+        "key": "11 5A C1 2C 34 58 A1 2D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11211 V 9600",
+        "id": "M3SATCOM FEED A",
+        "key": "21 4C 1A 87 23 C1 A2 86"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10848 V 7200",
+        "id": "ITA-415 Main",
+        "key": "B0 36 14 FA 37 01 76 AE"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10820 V 7200",
+        "id": "POL-142 Main",
+        "key": "19 B3 7F 4B E8 F9 ED CE"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12630 V 7200",
+        "id": "Live Broadcasting Line 1",
+        "key": "13 57 AB 15 CD 24 68 59"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11127 H 7200",
+        "id": "VASAS-LPSC",
+        "key": "22 F6 1A 32 C7 EB 19 CB"
     }
 ]
