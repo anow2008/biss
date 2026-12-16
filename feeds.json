@@ -1,74 +1,80 @@
 [
     {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10839 V 7200",
-        "id": "POL-90a",
-        "key": "12 12 20 44 26 A1 D5 9C"
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11188 H 9600",
+        "id": "G22 via 1",
+        "key": "A2 13 44 F9 23 23 32 78"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10839 H 7200",
-        "id": "BB ROSTOCK - LE MANS",
-        "key": "12 15 20 47 26 EC CE E0"
+        "frequency": "12707 H 7200",
+        "id": "TKS.TRT.M17 - A",
+        "key": "4E 5B 29 D2 6D D1 9A D8"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10849 H 7200",
-        "id": "BB Frankfurt -London",
-        "key": "EC CE 12 CC 15 AA AA 69"
+        "frequency": "10866 H 7200",
+        "id": "YSM-012 MAIN",
+        "key": "E7 C9 F3 A3 A2 D6 41 B9"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11089 V 7200",
-        "id": "E115 G65 Via 1",
-        "key": "13 11 AA CE CC 20 23 0F"
+        "frequency": "11109 H 7200",
+        "id": "ATROMITOS VS AEK",
+        "key": "9F 37 FD D3 16 FB 84 95"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10802 H 7200",
+        "id": "CZE-012-BCL_Pardubice-Utena",
+        "key": "15 44 FF 58 45 A1 2C 12"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10811 H 7200",
+        "id": "SLQ-008 Main",
+        "key": "22 66 AB 33 EA 20 26 30"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12603 H 7200",
-        "id": "YLE",
-        "key": "20 23 12 55 15 47 FA 56"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12594 H 7200",
-        "id": "Medialink CRO-025/1",
-        "key": "FF 56 12 67 51 CC BB D8"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11635 V 9600",
-        "id": "E336 Via1",
-        "key": "11 5A C1 2C 34 58 A1 2D"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11211 V 9600",
-        "id": "M3SATCOM FEED A",
-        "key": "21 4C 1A 87 23 C1 A2 86"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10848 V 7200",
-        "id": "ITA-415 Main",
-        "key": "B0 36 14 FA 37 01 76 AE"
+        "frequency": "10998 V 10000",
+        "id": "POL027",
+        "key": "77 93 52 5C 99 08 86 27"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "10820 V 7200",
         "id": "POL-142 Main",
-        "key": "19 B3 7F 4B E8 F9 ED CE"
+        "key": "FF 45 D1 15 21 6E 79 08"
     },
     {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12630 V 7200",
-        "id": "Live Broadcasting Line 1",
-        "key": "13 57 AB 15 CD 24 68 59"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10830 V 7200",
+        "id": "POL 142 Interview Feed",
+        "key": "FF 91 D0 60 12 1E 37 67"
     },
     {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11127 H 7200",
-        "id": "VASAS-LPSC",
-        "key": "22 F6 1A 32 C7 EB 19 CB"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11091 H 7200",
+        "id": "NLEMG HOL-309-1",
+        "key": "FF DB D1 AB 21 6E 02 91"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12602 V 7200",
+        "id": "Medialink CRO-025/1",
+        "key": "04 7A DF 5D 5F AA 01 0A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11619 V 8460",
+        "id": "POL-058_ch1",
+        "key": "38 31 3C A5 0E 1E 9E CA"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12679 H 7200",
+        "id": "B 191 DGI",
+        "key": "16 12 20 48 26 AB CD 9E"
     }
 ]
