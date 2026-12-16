@@ -1,5 +1,47 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12698 H 7120",
+        "id": "Pitch Carabao Crystal P v Sunderland",
+        "key": "42 13 AB 00 BC 22 31 0F"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11173 H 4938",
+        "id": "MNE-001 main",
+        "key": "E5 80 40 A5 1C 4E ED 57"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11695 H 7200",
+        "id": "ENC 2",
+        "key": "12 AB CD 8A 26 16 20 5C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11686 H 7200",
+        "id": "ENC 1",
+        "key": "BE 16 20 F4 26 BE 12 F6"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11642 H 9600",
+        "id": "M3SATCOM FEED MAIN",
+        "key": "A2 C7 54 BD 31 15 36 7C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11630 H 9600",
+        "id": "E-447 MAIN",
+        "key": "C1 34 11 06 5A 58 A1 53"
+    },
+    {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "10727 V 7200",
+        "id": "SINTRA 1 MN",
+        "key": "D5 C1 5E F4 F7 6A B3 14"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "11188 H 9600",
         "id": "G22 via 1",
@@ -38,7 +80,7 @@
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "10998 V 10000",
-        "id": "POL027",
+        "id": "POL022 TVN24 WAW p1 ASI",
         "key": "77 93 52 5C 99 08 86 27"
     },
     {
@@ -52,29 +94,5 @@
         "frequency": "10830 V 7200",
         "id": "POL 142 Interview Feed",
         "key": "FF 91 D0 60 12 1E 37 67"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11091 H 7200",
-        "id": "NLEMG HOL-309-1",
-        "key": "FF DB D1 AB 21 6E 02 91"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12602 V 7200",
-        "id": "Medialink CRO-025/1",
-        "key": "04 7A DF 5D 5F AA 01 0A"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11619 V 8460",
-        "id": "POL-058_ch1",
-        "key": "38 31 3C A5 0E 1E 9E CA"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12679 H 7200",
-        "id": "B 191 DGI",
-        "key": "16 12 20 48 26 AB CD 9E"
     }
 ]
