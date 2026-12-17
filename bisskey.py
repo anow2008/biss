@@ -12,6 +12,10 @@ FREQ_LINE = re.compile(r'^(?:TP\s*)?(\d{5})\s*([VHLR])\s*(\d{4,5})$', re.IGNOREC
 KEY_LINE = re.compile(r'^(?:CW:?\s*)?((?:[0-9A-Fa-f]{2}\s+){7,15}[0-9A-Fa-f]{2})$')
 SAT_LINE = re.compile(r'[\d.]+\s*°?\s*[EW](?:\s*[·•\-–|@]\s*.+)?$', re.IGNORECASE)
 BITRATE_RE = re.compile(r'\bM(?:bit|B)/s\b', re.IGNORECASE)
+FIELD_LABEL_RE = re.compile(
+    r'^(CW|TP|Satellite|Video|Bitrate|Last seen|Services|On air|Offline|Details|Close)$',
+    re.IGNORECASE
+)
 
 
 def format_key(raw_key):
@@ -19,50 +23,71 @@ def format_key(raw_key):
     return " ".join(clean[i:i + 2] for i in range(0, len(clean), 2))
 
 
+def _clean_channel_name(name):
+    name = EMOJI_RE.sub('', name or '').strip()
+    name = re.sub(r'\s{2,}', ' ', name)
+    return name
+
+
 def parse_text(text):
-    lines = [EMOJI_RE.sub('', l).strip() for l in text.splitlines()]
+    lines = [_clean_channel_name(l) for l in text.splitlines()]
     lines = [l for l in lines if l]
     items = []
+
     for i, line in enumerate(lines):
         m = KEY_LINE.match(line)
         if not m:
             continue
 
-        ch_id = "N/A"
-        freq = sat = None
+        ch_id = None
+        freq = None
+        sat = None
         freq_idx = None
 
-        for j in range(i - 1, max(i - 20, -1), -1):
+        # البحث للخلف عن التردد والقمر واسم القناة داخل الكارت أو النافذة
+        for j in range(i - 1, max(i - 25, -1), -1):
             cur = lines[j]
+
             if freq is None:
                 fm = FREQ_LINE.match(cur)
                 if fm:
                     freq = f"{fm.group(1)} {fm.group(2).upper()} {fm.group(3)}"
                     freq_idx = j
                     continue
+
             if freq is not None and sat is None and SAT_LINE.search(cur):
                 sat = re.sub(r'^Satellite\s*', '', cur, flags=re.IGNORECASE).strip()
-                if j > 0 and lines[j - 1].lower() not in ("on air", "offline", "details", "close"):
-                    ch_id = lines[j - 1]
+
+                # في نافذة التفاصيل يظهر اسم القناة (مثل NHL Service-1) مباشرة فوق سطر Satellite
+                for k in range(j - 1, max(j - 4, -1), -1):
+                    cand = lines[k]
+                    if not FIELD_LABEL_RE.match(cand) and not re.match(r'^\d+\s*/\s*\d+$', cand):
+                        ch_id = cand
+                        break
                 break
 
         if not freq or freq_idx is None:
             continue
 
+        # التحقق من وجود البت ريت لتجاهل العناصر الناقصة أو المخفية
         if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 4, len(lines)))):
             continue
 
-        if ch_id == "N/A" and i > 0:
-            prev = lines[i - 1]
-            if not re.match(r'^(CW|TP|Satellite|Video|Bitrate|Last seen|Services)$', prev, re.IGNORECASE):
-                ch_id = prev
+        # احتياطي إضافي إذا لم يُلتقط اسم القناة من فوق القمر
+        if not ch_id:
+            for k in range(i - 1, max(i - 8, -1), -1):
+                cand = lines[k]
+                if not FIELD_LABEL_RE.match(cand) and not SAT_LINE.search(cand) and not FREQ_LINE.match(cand):
+                    ch_id = cand
+                    break
 
         items.append({
             "satellite": sat or "Unknown",
             "frequency": freq,
-            "id": ch_id,
+            "id": ch_id or "N/A",
             "key": format_key(m.group(1)),
         })
+
     return items
 
 
@@ -96,7 +121,6 @@ FIND_DETAILS_JS = r"""
     const rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0;
   });
-  // إزالة الحاويات الأب إذا كان الابن متطابقاً
   const leaf = matches.filter(el => !matches.some(other => other !== el && el.contains(other)));
   leaf.forEach((el, idx) => el.setAttribute('data-detidx', String(idx)));
   return leaf.length;
@@ -110,10 +134,9 @@ CLICK_SVC_BTN_JS = r"""
     const t = (el.innerText || '').trim();
     if (t !== numStr) return false;
     const r = el.getBoundingClientRect();
-    return r.width >= 18 && r.width <= 90 && r.height >= 18 && r.height <= 90;
+    return r.width >= 18 && r.width <= 100 && r.height >= 18 && r.height <= 100;
   });
   if (!targets.length) return false;
-  // نختار العنصر الأقرب لمنتصف الشاشة (داخل النافذة المفتوحة)
   const cx = window.innerWidth / 2;
   const cy = window.innerHeight / 2;
   targets.sort((a, b) => {
@@ -126,6 +149,14 @@ CLICK_SVC_BTN_JS = r"""
   return true;
 }
 """
+
+
+def _detect_services_count(page):
+    body_txt = page.inner_text("body")
+    m = re.search(r'\b\d+\s*/\s*(\d+)\b', body_txt)
+    if m:
+        return max(1, min(int(m.group(1)), 12))
+    return 8
 
 
 def _close_modal(page):
@@ -181,17 +212,17 @@ def scrape_browser(debug=False):
                     continue
                 btn.scroll_into_view_if_needed(timeout=4000)
                 btn.click(timeout=3000, force=True)
-                page.wait_for_timeout(600)
+                page.wait_for_timeout(650)
 
                 before_card = len(feeds)
                 add_unique(feeds, parse_text(page.inner_text("body")))
 
-                # تجربة الضغط على أزرار الخدمات من 1 إلى 8 إن وُجدت
-                for s_num in range(1, 9):
+                max_svc = _detect_services_count(page)
+                for s_num in range(1, max_svc + 1):
                     clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
                     if not clicked:
                         break
-                    page.wait_for_timeout(450)
+                    page.wait_for_timeout(550)
                     add_unique(feeds, parse_text(page.inner_text("body")))
 
                 print(f"  كارت {idx + 1}/{total_cards}: +{len(feeds) - before_card}")
