@@ -1,1 +1,68 @@
-[]
+[
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11188 H 9600",
+        "id": "E306 COPA_GRANAD",
+        "key": "31 31 20 82 26 52 13 8B"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11135 H 7200",
+        "id": "G22 via 2",
+        "key": "CC 2A 5C 12 83 45 8A 12"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12527 H 4938",
+        "id": "MTVA SNG HUNGARY",
+        "key": "CD B2 AF 1F 64 80 5C 91"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11164 H 9600",
+        "id": "G22 via 1",
+        "key": "C2 A5 C1 28 34 58 A1 2D"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11127 H 7200",
+        "id": "F419_MAIN",
+        "key": "AA AA AE EE EE EB EE ED"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11089 V 7200",
+        "id": "ITA315 A",
+        "key": "CE BE CF EE CD 7D 8B D6"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12680 H 7200",
+        "id": "TUR 143 A",
+        "key": "DD CE 6B 12 9B 6D D1 6A"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12536 H 9600",
+        "id": "",
+        "key": "EE EE EE EE EA 2E FA CE"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11087 V 9875",
+        "id": "SUI 066 MAIN 1",
+        "key": "EE CF FA DD 17 D0 06 E8"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10811 H 7200",
+        "id": "",
+        "key": "EE EE EA EE EE 5E EA EE"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11677 H 8460",
+        "id": "POL-040-POLSAT",
+        "key": "EE EF AF 8C 8C C7 B9 D1"
+    }
+]
