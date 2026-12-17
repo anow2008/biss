@@ -23,14 +23,13 @@ def format_key(raw_key):
     return " ".join(clean[i:i + 2] for i in range(0, len(clean), 2))
 
 
-def _clean_channel_name(name):
-    name = EMOJI_RE.sub('', name or '').strip()
-    name = re.sub(r'\s{2,}', ' ', name)
-    return name
+def _clean_line(s):
+    s = EMOJI_RE.sub('', s or '').strip()
+    return re.sub(r'\s{2,}', ' ', s)
 
 
 def parse_text(text):
-    lines = [_clean_channel_name(l) for l in text.splitlines()]
+    lines = [_clean_line(l) for l in (text or "").splitlines()]
     lines = [l for l in lines if l]
     items = []
 
@@ -44,22 +43,17 @@ def parse_text(text):
         sat = None
         freq_idx = None
 
-        # البحث للخلف عن التردد والقمر واسم القناة داخل الكارت أو النافذة
         for j in range(i - 1, max(i - 25, -1), -1):
             cur = lines[j]
-
             if freq is None:
                 fm = FREQ_LINE.match(cur)
                 if fm:
                     freq = f"{fm.group(1)} {fm.group(2).upper()} {fm.group(3)}"
                     freq_idx = j
                     continue
-
             if freq is not None and sat is None and SAT_LINE.search(cur):
                 sat = re.sub(r'^Satellite\s*', '', cur, flags=re.IGNORECASE).strip()
-
-                # في نافذة التفاصيل يظهر اسم القناة (مثل NHL Service-1) مباشرة فوق سطر Satellite
-                for k in range(j - 1, max(j - 4, -1), -1):
+                for k in range(j - 1, max(j - 5, -1), -1):
                     cand = lines[k]
                     if not FIELD_LABEL_RE.match(cand) and not re.match(r'^\d+\s*/\s*\d+$', cand):
                         ch_id = cand
@@ -69,11 +63,9 @@ def parse_text(text):
         if not freq or freq_idx is None:
             continue
 
-        # التحقق من وجود البت ريت لتجاهل العناصر الناقصة أو المخفية
-        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 4, len(lines)))):
+        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 5, len(lines)))):
             continue
 
-        # احتياطي إضافي إذا لم يُلتقط اسم القناة من فوق القمر
         if not ch_id:
             for k in range(i - 1, max(i - 8, -1), -1):
                 cand = lines[k]
@@ -115,11 +107,10 @@ FIND_DETAILS_JS = r"""
   document.querySelectorAll('[data-detidx]').forEach(el => el.removeAttribute('data-detidx'));
   const all = [...document.querySelectorAll('button, a, div, span')];
   const matches = all.filter(el => {
-    if (el.children.length > 1) return false;
     const txt = (el.innerText || '').trim();
-    if (!/^Details\s*[›>•]?$/i.test(txt)) return false;
-    const rect = el.getBoundingClientRect();
-    return rect.width > 0 && rect.height > 0;
+    if (!/^Details(\s*[›>•\-–—>]+)?$/i.test(txt)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.width < 250 && r.height < 100;
   });
   const leaf = matches.filter(el => !matches.some(other => other !== el && el.contains(other)));
   leaf.forEach((el, idx) => el.setAttribute('data-detidx', String(idx)));
@@ -130,11 +121,10 @@ FIND_DETAILS_JS = r"""
 CLICK_SVC_BTN_JS = r"""
 (numStr) => {
   const targets = [...document.querySelectorAll('button, a, div, span')].filter(el => {
-    if (el.children.length > 1) return false;
     const t = (el.innerText || '').trim();
     if (t !== numStr) return false;
     const r = el.getBoundingClientRect();
-    return r.width >= 18 && r.width <= 100 && r.height >= 18 && r.height <= 100;
+    return r.width >= 16 && r.width <= 110 && r.height >= 16 && r.height <= 110 && !el.querySelector('button');
   });
   if (!targets.length) return false;
   const cx = window.innerWidth / 2;
@@ -145,29 +135,23 @@ CLICK_SVC_BTN_JS = r"""
     const db = Math.hypot((rb.left + rb.right) / 2 - cx, (rb.top + rb.bottom) / 2 - cy);
     return da - db;
   });
-  targets[0].click();
+  const leaf = targets.filter(el => !targets.some(o => o !== el && el.contains(o)));
+  (leaf[0] || targets[0]).click();
   return true;
 }
 """
 
 
-def _detect_services_count(page):
-    body_txt = page.inner_text("body")
-    m = re.search(r'\b\d+\s*/\s*(\d+)\b', body_txt)
-    if m:
-        return max(1, min(int(m.group(1)), 12))
-    return 8
-
-
 def _close_modal(page):
-    try:
-        close_loc = page.locator('text="Close"').first
-        if close_loc.count() and close_loc.is_visible():
-            close_loc.click(timeout=1500, force=True)
-            page.wait_for_timeout(250)
-            return
-    except Exception:
-        pass
+    for sel in ['button:has-text("Close")', 'text="Close"']:
+        try:
+            loc = page.locator(sel).first
+            if loc.count() and loc.is_visible():
+                loc.click(timeout=1500, force=True)
+                page.wait_for_timeout(250)
+                return
+        except Exception:
+            pass
     try:
         page.keyboard.press("Escape")
         page.wait_for_timeout(250)
@@ -212,13 +196,17 @@ def scrape_browser(debug=False):
                     continue
                 btn.scroll_into_view_if_needed(timeout=4000)
                 btn.click(timeout=3000, force=True)
-                page.wait_for_timeout(650)
+                page.wait_for_timeout(700)
+
+                body_txt = page.inner_text("body")
+                if idx == 0:
+                    with open("debug_modal.txt", "w", encoding="utf-8") as df:
+                        df.write(body_txt)
 
                 before_card = len(feeds)
-                add_unique(feeds, parse_text(page.inner_text("body")))
+                add_unique(feeds, parse_text(body_txt))
 
-                max_svc = _detect_services_count(page)
-                for s_num in range(1, max_svc + 1):
+                for s_num in range(1, 9):
                     clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
                     if not clicked:
                         break
