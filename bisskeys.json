@@ -1,1 +1,56 @@
-[]
+[
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11039 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11045 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11051 H 4938",
+        "id": "EBU 3 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 62 4B"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11067 H 7200",
+        "id": "Hapoel-ZalgirisBUL006 Main",
+        "key": "27 ED 53 67 44 E4 11 39"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11095 H 14400",
+        "id": "F503/7.4/MONACO/MAIN",
+        "key": "BA DA 25 B9 87 DA FA 5B"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11677 H 8460",
+        "id": "POL-040-POLSAT",
+        "key": "AF 8C 8C C7 B9 D1 C8 52"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "12553 H 7200",
+        "id": "E-73",
+        "key": "17 12 20 49 26 FA CA EA"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "12527 H 4938",
+        "id": "MTVA SNG HUNGARY",
+        "key": "DB 2A F1 F6 48 05 C9 16"
+    }
+]
