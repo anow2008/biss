@@ -14,14 +14,19 @@ DB_FILE = "last_keys_list.txt"
 JSON_FILE = "for me.json"
 
 # ======================================================================
-# الجزء المشترك مع bisskey.py: قراءة live-feed.net (متصفح + ضغط التابات)
+# الجزء المشترك مع bisskey.py: قراءة live-feed.net (متصفح + نوافذ Details والخدمات)
 # ======================================================================
 URL = "https://live-feed.net/"
 
 EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]')
-FREQ_LINE = re.compile(r'^(\d{5})\s*([VHLR])\s*(\d{4,5})$')
+FREQ_LINE = re.compile(r'^(?:TP\s*)?(\d{5})\s*([VHLR])\s*(\d{4,5})$', re.IGNORECASE)
 KEY_LINE = re.compile(r'^(?:CW:?\s*)?((?:[0-9A-Fa-f]{2}\s+){7,15}[0-9A-Fa-f]{2})$')
-SAT_LINE = re.compile(r'@\s*[\d.]+\s*°?\s*[EW]', re.IGNORECASE)
+SAT_LINE = re.compile(r'[\d.]+\s*°?\s*[EW](?:\s*[·•\-–|@]\s*.+)?$', re.IGNORECASE)
+BITRATE_RE = re.compile(r'\bM(?:bit|B)/s\b', re.IGNORECASE)
+FIELD_LABEL_RE = re.compile(
+    r'^(CW|TP|Satellite|Video|Bitrate|Last seen|Services|On air|Offline|Details|Close)$',
+    re.IGNORECASE
+)
 
 
 def format_key(raw_key):
@@ -29,47 +34,72 @@ def format_key(raw_key):
     return " ".join(clean[i:i + 2] for i in range(0, len(clean), 2))
 
 
+def _clean_line(s):
+    s = EMOJI_RE.sub('', s or '').strip()
+    return re.sub(r'\s{2,}', ' ', s)
+
+
 def parse_text(text):
     """
-    يشتغل على ترتيب الأسطر (من غير الاعتماد على الإيموجي):
-    كل سطر شفرة (8 بايت hex) -> نرجع لورا نلاقي: ID (السطر اللي قبله)، التردد، القمر.
+    يشتغل على ترتيب الأسطر داخل الصفحة أو نافذة التفاصيل:
+    يلتقط الشفرة (CW / hex) ويرجع للخلف للوصول إلى التردد والقمر واسم القناة (ID).
     """
-    lines = [EMOJI_RE.sub('', l).strip() for l in text.splitlines()]
+    lines = [_clean_line(l) for l in (text or "").splitlines()]
     lines = [l for l in lines if l]
     items = []
+
     for i, line in enumerate(lines):
         m = KEY_LINE.match(line)
         if not m:
             continue
-        ch_id = lines[i - 1] if i > 0 else "N/A"
-        header_id = ch_id
-        freq = sat = None
+
+        ch_id = None
+        freq = None
+        sat = None
         freq_idx = None
-        for j in range(i - 1, max(i - 15, -1), -1):
-            if freq is None and FREQ_LINE.match(lines[j]):
-                f = FREQ_LINE.match(lines[j])
-                freq = f"{f.group(1)} {f.group(2)} {f.group(3)}"
-                freq_idx = j
-            elif freq is not None and SAT_LINE.search(lines[j]):
-                sat = lines[j]
+
+        for j in range(i - 1, max(i - 25, -1), -1):
+            cur = lines[j]
+
+            if freq is None:
+                fm = FREQ_LINE.match(cur)
+                if fm:
+                    freq = f"{fm.group(1)} {fm.group(2).upper()} {fm.group(3)}"
+                    freq_idx = j
+                    continue
+
+            if freq is not None and sat is None and SAT_LINE.search(cur):
+                sat = re.sub(r'^Satellite\s*', '', cur, flags=re.IGNORECASE).strip()
+
+                # اسم القناة (مثل NHL Service-1) يظهر مباشرة أعلى سطر Satellite داخل نافذة التفاصيل
+                for k in range(j - 1, max(j - 5, -1), -1):
+                    cand = lines[k]
+                    if not FIELD_LABEL_RE.match(cand) and not re.match(r'^\d+\s*/\s*\d+$', cand):
+                        ch_id = cand
+                        break
                 break
-        if not freq:
+
+        if not freq or freq_idx is None:
             continue
-        # الكارت الحقيقي فيه سطر البت ريت (Mb/s)؛ عنصر "FEED 07" المخفي مفيهوش -> نتجاهله
-        if not any("Mb/s" in lines[x] for x in range(freq_idx, i)):
+
+        # الكارت أو نافذة التفاصيل الحقيقية تحتوي على سطر البت ريت (Mbit/s أو Mb/s)
+        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 5, len(lines)))):
             continue
-        if FREQ_LINE.match(header_id):  # بلوك FEED 07 اللي مفيهوش 🆔: ناخد الاسم اللي فوق القمر
-            ch_id = "N/A"
-            for j in range(i - 1, max(i - 8, 0), -1):
-                if lines[j] == sat and j > 0:
-                    ch_id = lines[j - 1]
+
+        if not ch_id:
+            for k in range(i - 1, max(i - 8, -1), -1):
+                cand = lines[k]
+                if not FIELD_LABEL_RE.match(cand) and not SAT_LINE.search(cand) and not FREQ_LINE.match(cand):
+                    ch_id = cand
                     break
+
         items.append({
             "satellite": sat or "Unknown",
             "frequency": freq,
-            "id": ch_id,
+            "id": ch_id or "N/A",
             "key": format_key(m.group(1)),
         })
+
     return items
 
 
@@ -87,81 +117,68 @@ def scrape_static():
     if r.status_code != 200:
         raise RuntimeError(f"فشل الوصول للموقع: {r.status_code}")
     soup = BeautifulSoup(r.text, 'html.parser')
-    # get_text بتجيب كمان النص المخفي (التابات 2-3-4 لو موجودة في الـ HTML)
     text = soup.get_text(separator="\n")
     with open("debug_page.txt", "w", encoding="utf-8") as f:
         f.write(text)
     return parse_text(text)
 
 
-# ---------- الوضع 2: بمتصفح حقيقي (بيدوس على أزرار 1 2 3 4 جوه كل كارت) ----------
-# بيدور على أي عناصر نصها رقم (1..20)، ويطلع لفوق لو الرقم متغلف جوه button/span،
-# وبعدين يجمّع الأزرار اللي ليها نفس الأب (= صف التابات) ويحط عليها علامة data-tabbtn
-MARK_TABS_JS = r"""
+# ---------- الوضع 2: بمتصفح حقيقي (يفتح Details ويبدّل أزرار الخدمات 1..N) ----------
+FIND_DETAILS_JS = r"""
 () => {
-  const isNum = t => /^\s*\d{1,2}\s*$/.test(t || '');
-  const groups = new Map();
-  document.querySelectorAll('body *').forEach(e => {
-    if (e.children.length === 0 && isNum(e.textContent)) {
-      let btn = e;
-      while (btn.parentElement && btn.parentElement.children.length === 1 &&
-             isNum(btn.parentElement.textContent)) btn = btn.parentElement;
-      const p = btn.parentElement;
-      if (!p) return;
-      if (!groups.has(p)) groups.set(p, []);
-      if (!groups.get(p).includes(btn)) groups.get(p).push(btn);
-    }
+  document.querySelectorAll('[data-detidx]').forEach(el => el.removeAttribute('data-detidx'));
+  const all = [...document.querySelectorAll('button, a, div, span')];
+  const matches = all.filter(el => {
+    const txt = (el.innerText || '').trim();
+    if (!/^Details(\s*[›>•\-–—>]+)?$/i.test(txt)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.width < 250 && r.height < 100;
   });
-  let r = 0, total = 0;
-  const counts = [];
-  groups.forEach((btns, p) => {
-    const nums = btns.map(b => parseInt(b.textContent.trim()));
-    if (btns.length >= 2 && nums.includes(1) && nums.includes(2)) {
-      btns.forEach((b, k) => b.setAttribute('data-tabbtn', r + '-' + k));
-      p.setAttribute('data-tabrow', r);
-      counts.push(btns.length);
-      r++; total += btns.length;
-    }
-  });
-  return counts;
+  const leaf = matches.filter(el => !matches.some(other => other !== el && el.contains(other)));
+  leaf.forEach((el, idx) => el.setAttribute('data-detidx', String(idx)));
+  return leaf.length;
 }
 """
 
-# من صف الأزرار نطلع لفوق لحد أول عنصر فيه Mb/s = الكارت كله
-CARD_TEXT_JS = r"""
-(row) => {
-  let el = row;
-  while (el && !/Mb\/s/.test(el.innerText || '')) el = el.parentElement;
-  return el ? el.innerText : row.innerText;
-}
-"""
-
-MARK_NEXT_JS = r"""
-(row) => {
-  let el = row;
-  while (el && !/Mb\/s/.test(el.innerText || '')) el = el.parentElement;
-  if (!el) return 0;
-  const cls = e => (typeof e.className === 'string' ? e.className : (e.className && e.className.baseVal) || '');
-  const arrows = ['›', '>', '❯', '→', '▶', '»', '❭', '⟩'];
-  let c = [...el.querySelectorAll('button,a,div,span,i,svg')].filter(e => {
-    const attrs = cls(e) + ' ' + (e.getAttribute('aria-label') || '') + ' ' + (e.title || '');
-    return /next|right|forward|chevron-r|arrow-r/i.test(attrs) || arrows.includes((e.textContent || '').trim());
+CLICK_SVC_BTN_JS = r"""
+(numStr) => {
+  const targets = [...document.querySelectorAll('button, a, div, span')].filter(el => {
+    const t = (el.innerText || '').trim();
+    if (t !== numStr) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 16 && r.width <= 110 && r.height >= 16 && r.height <= 110 && !el.querySelector('button');
   });
-  // نفضّل أصغر عنصر (الزر نفسه مش الحاوية)
-  c = c.filter(e => !c.some(o => o !== e && e.contains(o)));
-  if (!c.length) return 0;
-  c[0].setAttribute('data-nextbtn', row.getAttribute('data-tabrow'));
-  return c.length;
+  if (!targets.length) return false;
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  targets.sort((a, b) => {
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const da = Math.hypot((ra.left + ra.right) / 2 - cx, (ra.top + ra.bottom) / 2 - cy);
+    const db = Math.hypot((rb.left + rb.right) / 2 - cx, (rb.top + rb.bottom) / 2 - cy);
+    return da - db;
+  });
+  const leaf = targets.filter(el => !targets.some(o => o !== el && el.contains(o)));
+  (leaf[0] || targets[0]).click();
+  return true;
 }
 """
 
-ROW_HTML_JS = r"""
-(row) => {
-  let el = row;
-  for (let i = 0; i < 2 && el.parentElement; i++) el = el.parentElement;
-  return el.outerHTML.slice(0, 8000);
-}
-"""
+
+def _close_modal(page):
+    for sel in ['button:has-text("Close")', 'text="Close"']:
+        try:
+            loc = page.locator(sel).first
+            if loc.count() and loc.is_visible():
+                loc.click(timeout=1500, force=True)
+                page.wait_for_timeout(250)
+                return
+        except Exception:
+            pass
+    try:
+        page.keyboard.press("Escape")
+        page.wait_for_timeout(250)
+    except Exception:
+        pass
 
 
 def scrape_browser(debug=False):
@@ -175,8 +192,9 @@ def scrape_browser(debug=False):
             f"{resp.request.resource_type} {resp.status} {resp.url}")
             if resp.request.resource_type in ("xhr", "fetch") else None)
         page.on("websocket", lambda ws: requests_log.append(f"websocket {ws.url}"))
+
         page.goto(URL, wait_until="networkidle", timeout=90000)
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(3000)
 
         if debug:
             raw = page.content()
@@ -185,64 +203,39 @@ def scrape_browser(debug=False):
             hexkeys = set(re.findall(r'\b[0-9A-Fa-f]{16}\b', raw))
             print(f"[debug] HTML الخام فيه {len(hexkeys)} شفرة 16-hex مختلفة")
 
-        # التاب الظاهر في كل الكروت
         add_unique(feeds, parse_text(page.inner_text("body")))
-        print(f"من غير ضغط: {len(feeds)} نتيجة")
+        print(f"قبل فتح الكروت: {len(feeds)} نتيجة")
 
-        counts = page.evaluate(MARK_TABS_JS)
-        rows = len(counts)
-        print(f"لقيت {rows} صف تابات، أزرار كل صف: {counts}")
+        total_cards = page.evaluate(FIND_DETAILS_JS)
+        print(f"لقيت {total_cards} زر Details")
 
-        if debug and rows:
-            html = page.locator('[data-tabrow="0"]').evaluate(ROW_HTML_JS)
-            with open("debug_card.html", "w", encoding="utf-8") as f:
-                f.write(html)
-            print("اتحفظ debug_card.html")
-
-        for r in range(rows):
-            for k in range(counts[r]):
-                try:
-                    # الموقع بيعمل refresh للـ DOM، فنعيد تعليم الأزرار قبل كل ضغطة
-                    new_counts = page.evaluate(MARK_TABS_JS)
-                    if r >= len(new_counts) or k >= new_counts[r]:
-                        print(f"  كارت {r} تاب {k + 1}: الزر اختفى بعد refresh")
-                        continue
-                    row = page.locator(f'[data-tabrow="{r}"]')
-                    btn = page.locator(f'[data-tabbtn="{r}-{k}"]')
-                    btn.scroll_into_view_if_needed(timeout=3000)
-                    try:
-                        btn.click(timeout=3000)
-                    except Exception:
-                        btn.click(timeout=3000, force=True)
-                    page.wait_for_timeout(500)
-                    before = len(feeds)
-                    card_text = row.evaluate(CARD_TEXT_JS, timeout=5000)
-                    add_unique(feeds, parse_text(card_text))
-                    add_unique(feeds, parse_text(page.inner_text("body")))
-                    print(f"  كارت {r} تاب {k + 1}: +{len(feeds) - before}")
-                except Exception as e:
-                    print(f"  كارت {r} تاب {k + 1}: فشل ({str(e)[:100]})")
-
-            # --- الطريقة التانية: السهم اليمين (carousel) ---
+        for idx in range(total_cards):
             try:
-                page.evaluate(MARK_TABS_JS)
-                row = page.locator(f'[data-tabrow="{r}"]')
-                found = row.evaluate(MARK_NEXT_JS)
-                nxt = page.locator(f'[data-nextbtn="{r}"]')
-                if found and nxt.count():
-                    for step in range(counts[r] + 1):
-                        before = len(feeds)
-                        try:
-                            nxt.first.click(timeout=2000, force=True)
-                        except Exception:
-                            break
-                        page.wait_for_timeout(500)
-                        add_unique(feeds, parse_text(row.evaluate(CARD_TEXT_JS, timeout=5000)))
-                        print(f"  كارت {r} سهم {step + 1}: +{len(feeds) - before}")
-                else:
-                    print(f"  كارت {r}: مالقيتش سهم")
+                _close_modal(page)
+                page.evaluate(FIND_DETAILS_JS)
+                btn = page.locator(f'[data-detidx="{idx}"]').first
+                if not btn.count():
+                    continue
+                btn.scroll_into_view_if_needed(timeout=4000)
+                btn.click(timeout=3000, force=True)
+                page.wait_for_timeout(700)
+
+                before_card = len(feeds)
+                add_unique(feeds, parse_text(page.inner_text("body")))
+
+                for s_num in range(1, 9):
+                    clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
+                    if not clicked:
+                        break
+                    page.wait_for_timeout(550)
+                    add_unique(feeds, parse_text(page.inner_text("body")))
+
+                print(f"  كارت {idx + 1}/{total_cards}: +{len(feeds) - before_card}")
+                _close_modal(page)
             except Exception as e:
-                print(f"  كارت {r} سهم: فشل ({str(e)[:100]})")
+                print(f"  كارت {idx + 1}/{total_cards}: فشل ({str(e)[:100]})")
+                _close_modal(page)
+
         browser.close()
         if debug:
             with open("debug_requests.txt", "w", encoding="utf-8") as f:
