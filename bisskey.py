@@ -49,11 +49,9 @@ def parse_text(text):
         if not freq or freq_idx is None:
             continue
 
-        # التحقق من وجود البت ريت (Mbit/s أو Mb/s) لتجاهل العناصر غير المكتملة
-        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 3, len(lines)))):
+        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 4, len(lines)))):
             continue
 
-        # لو لم يُلتقط اسم القناة فوق القمر، نحاول أخذه من السطر السابق للشفرة إذا لم يكن عنوان حقل
         if ch_id == "N/A" and i > 0:
             prev = lines[i - 1]
             if not re.match(r'^(CW|TP|Satellite|Video|Bitrate|Last seen|Services)$', prev, re.IGNORECASE):
@@ -87,41 +85,61 @@ def scrape_static():
     return parse_text(text)
 
 
-MODAL_SERVICE_BTNS_JS = r"""
+FIND_DETAILS_JS = r"""
 () => {
-  const modal = document.querySelector('[role="dialog"], .modal, [class*="modal"]');
-  const root = modal || document.body;
-  const btns = [...root.querySelectorAll('button, [role="button"], a, span, div')]
-    .filter(el => {
-      const t = (el.textContent || '').trim();
-      if (!/^\d{1,2}$/.test(t)) return false;
-      const rect = el.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return false;
-      // تجنب العناصر الكبيرة جداً
-      if (rect.width > 120 || rect.height > 120) return false;
-      return !el.querySelector('button');
-    });
-  // تصفية الأزرار الصغيرة المتجاورة داخل نفس الصف
-  return btns.map((b, idx) => {
-    b.setAttribute('data-svcbtn', String(idx));
-    return (b.textContent || '').trim();
+  document.querySelectorAll('[data-detidx]').forEach(el => el.removeAttribute('data-detidx'));
+  const all = [...document.querySelectorAll('button, a, div, span')];
+  const matches = all.filter(el => {
+    if (el.children.length > 1) return false;
+    const txt = (el.innerText || '').trim();
+    if (!/^Details\s*[›>•]?$/i.test(txt)) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
   });
+  // إزالة الحاويات الأب إذا كان الابن متطابقاً
+  const leaf = matches.filter(el => !matches.some(other => other !== el && el.contains(other)));
+  leaf.forEach((el, idx) => el.setAttribute('data-detidx', String(idx)));
+  return leaf.length;
+}
+"""
+
+CLICK_SVC_BTN_JS = r"""
+(numStr) => {
+  const targets = [...document.querySelectorAll('button, a, div, span')].filter(el => {
+    if (el.children.length > 1) return false;
+    const t = (el.innerText || '').trim();
+    if (t !== numStr) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 18 && r.width <= 90 && r.height >= 18 && r.height <= 90;
+  });
+  if (!targets.length) return false;
+  // نختار العنصر الأقرب لمنتصف الشاشة (داخل النافذة المفتوحة)
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  targets.sort((a, b) => {
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const da = Math.hypot((ra.left + ra.right) / 2 - cx, (ra.top + ra.bottom) / 2 - cy);
+    const db = Math.hypot((rb.left + rb.right) / 2 - cx, (rb.top + rb.bottom) / 2 - cy);
+    return da - db;
+  });
+  targets[0].click();
+  return true;
 }
 """
 
 
 def _close_modal(page):
     try:
-        close_btn = page.locator('button:has-text("Close"), [aria-label*="close" i], [aria-label*="Close" i]').first
-        if close_btn.count() and close_btn.is_visible():
-            close_btn.click(timeout=2000, force=True)
-            page.wait_for_timeout(300)
+        close_loc = page.locator('text="Close"').first
+        if close_loc.count() and close_loc.is_visible():
+            close_loc.click(timeout=1500, force=True)
+            page.wait_for_timeout(250)
             return
     except Exception:
         pass
     try:
         page.keyboard.press("Escape")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(250)
     except Exception:
         pass
 
@@ -139,7 +157,7 @@ def scrape_browser(debug=False):
         page.on("websocket", lambda ws: requests_log.append(f"websocket {ws.url}"))
 
         page.goto(URL, wait_until="networkidle", timeout=90000)
-        page.wait_for_timeout(2500)
+        page.wait_for_timeout(3000)
 
         if debug:
             raw = page.content()
@@ -148,41 +166,32 @@ def scrape_browser(debug=False):
             hexkeys = set(re.findall(r'\b[0-9A-Fa-f]{16}\b', raw))
             print(f"[debug] HTML الخام فيه {len(hexkeys)} شفرة 16-hex مختلفة")
 
-        # قراءة أي شفرات ظاهرة مباشرة
         add_unique(feeds, parse_text(page.inner_text("body")))
         print(f"قبل فتح الكروت: {len(feeds)} نتيجة")
 
-        # البحث عن أزرار Details لفتح كل كارت
-        details_loc = page.locator('button:has-text("Details"), a:has-text("Details"), [role="button"]:has-text("Details")')
-        total_cards = details_loc.count()
-        print(f"عدد أزرار Details الظاهرة: {total_cards}")
+        total_cards = page.evaluate(FIND_DETAILS_JS)
+        print(f"لقيت {total_cards} زر Details")
 
         for idx in range(total_cards):
             try:
                 _close_modal(page)
-                btn = details_loc.nth(idx)
+                page.evaluate(FIND_DETAILS_JS)
+                btn = page.locator(f'[data-detidx="{idx}"]').first
+                if not btn.count():
+                    continue
                 btn.scroll_into_view_if_needed(timeout=4000)
-                try:
-                    btn.click(timeout=3000)
-                except Exception:
-                    btn.click(timeout=3000, force=True)
+                btn.click(timeout=3000, force=True)
                 page.wait_for_timeout(600)
 
                 before_card = len(feeds)
-                svc_labels = page.evaluate(MODAL_SERVICE_BTNS_JS)
+                add_unique(feeds, parse_text(page.inner_text("body")))
 
-                if len(svc_labels) >= 2:
-                    for s_idx in range(len(svc_labels)):
-                        try:
-                            page.evaluate(MODAL_SERVICE_BTNS_JS)
-                            s_btn = page.locator(f'[data-svcbtn="{s_idx}"]').first
-                            if s_btn.count():
-                                s_btn.click(timeout=2500, force=True)
-                                page.wait_for_timeout(450)
-                            add_unique(feeds, parse_text(page.inner_text("body")))
-                        except Exception as se:
-                            print(f"  كارت {idx + 1} خدمة {s_idx + 1}: فشل ({str(se)[:80]})")
-                else:
+                # تجربة الضغط على أزرار الخدمات من 1 إلى 8 إن وُجدت
+                for s_num in range(1, 9):
+                    clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
+                    if not clicked:
+                        break
+                    page.wait_for_timeout(450)
                     add_unique(feeds, parse_text(page.inner_text("body")))
 
                 print(f"  كارت {idx + 1}/{total_cards}: +{len(feeds) - before_card}")
