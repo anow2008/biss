@@ -1,8 +1,8 @@
-بدأ التشغيل: 2026-12-17 10:22:46 UTC
+بدأ التشغيل: 2026-12-17 16:56:51 UTC
 BOT_TOKEN: موجود | CHAT_ID: موجود | SAT_USER: موجود | SAT_PASS: موجود | SU_COOKIES: 2 كوكي
-last_keys_list.txt: 0 فيد قديم محفوظ
+last_keys_list.txt: 20 فيد قديم محفوظ
 من غير ضغط: 0 نتيجة
-لقيت 1 صف تابات، أزرار كل صف: [4]
+لقيت 2 صف تابات، أزرار كل صف: [4, 7]
   كارت 0 تاب 1: فشل (Locator.evaluate: Timeout 5000ms exceeded.
 Call log:
   - waiting for locator("[data-tabrow=\"0\"]")
@@ -20,6 +20,35 @@ Call log:
   - waiting for locator("[data-tabrow=\"0\"]")
 )
   كارت 0: مالقيتش سهم
+  كارت 1 تاب 1: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1 تاب 2: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1 تاب 3: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1 تاب 4: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1 تاب 5: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1 تاب 6: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1 تاب 7: فشل (Locator.evaluate: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("[data-tabrow=\"1\"]")
+)
+  كارت 1: مالقيتش سهم
 [live-feed] 0 فيد، الجديد: 0
 [sat-universe] الدخول بالكوكيز (requests): فشل (الكوكيز منتهية أو غلط) (status=200)
 [sat-universe] صفحة الدخول: status=200, token=موجود
@@ -29,5 +58,5 @@ Call log:
 [sat-universe] الدخول بالمتصفح: فشل (url=https://www.sat-universe.com/index.php?login/login)
 [sat-universe] إجمالي البوستات اللي اتقرت: 0
 [sat-universe] الجديد: 0
-[Sports_on_Sat] الجديد: 20
-إجمالي الشفرات الجديدة: 20
+[Sports_on_Sat] الجديد: 0
+إجمالي الشفرات الجديدة: 0
