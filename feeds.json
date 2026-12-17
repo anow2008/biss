@@ -1,5 +1,35 @@
 [
     {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "UFC Clean",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11005 V 7500",
+        "id": "POL039 TVN24 KRK",
+        "key": "77 93 52 5C 99 08 86 27"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11040 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12698 H 7120",
         "id": "Pitch Carabao Crystal P v Sunderland",
@@ -10,89 +40,5 @@
         "frequency": "11173 H 4938",
         "id": "MNE-001 main",
         "key": "E5 80 40 A5 1C 4E ED 57"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11695 H 7200",
-        "id": "ENC 2",
-        "key": "12 AB CD 8A 26 16 20 5C"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11686 H 7200",
-        "id": "ENC 1",
-        "key": "BE 16 20 F4 26 BE 12 F6"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11642 H 9600",
-        "id": "M3SATCOM FEED MAIN",
-        "key": "A2 C7 54 BD 31 15 36 7C"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11630 H 9600",
-        "id": "E-447 MAIN",
-        "key": "C1 34 11 06 5A 58 A1 53"
-    },
-    {
-        "satellite": "Eutelsat 10B @ 10.0°E",
-        "frequency": "10727 V 7200",
-        "id": "SINTRA 1 MN",
-        "key": "D5 C1 5E F4 F7 6A B3 14"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11188 H 9600",
-        "id": "G22 via 1",
-        "key": "A2 13 44 F9 23 23 32 78"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12707 H 7200",
-        "id": "TKS.TRT.M17 - A",
-        "key": "4E 5B 29 D2 6D D1 9A D8"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10866 H 7200",
-        "id": "YSM-012 MAIN",
-        "key": "E7 C9 F3 A3 A2 D6 41 B9"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11109 H 7200",
-        "id": "ATROMITOS VS AEK",
-        "key": "9F 37 FD D3 16 FB 84 95"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10802 H 7200",
-        "id": "CZE-012-BCL_Pardubice-Utena",
-        "key": "15 44 FF 58 45 A1 2C 12"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10811 H 7200",
-        "id": "SLQ-008 Main",
-        "key": "22 66 AB 33 EA 20 26 30"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "10998 V 10000",
-        "id": "POL022 TVN24 WAW p1 ASI",
-        "key": "77 93 52 5C 99 08 86 27"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10820 V 7200",
-        "id": "POL-142 Main",
-        "key": "FF 45 D1 15 21 6E 79 08"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10830 V 7200",
-        "id": "POL 142 Interview Feed",
-        "key": "FF 91 D0 60 12 1E 37 67"
     }
 ]
