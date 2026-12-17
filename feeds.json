@@ -1,9 +1,51 @@
 [
     {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "10719 V 7200",
+        "id": "SINTRA 2 MN",
+        "key": "4D E1 B5 E3 3C F2 A9 D7"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12679 H 7120",
+        "id": "Pitch EFL Crewe Alexandra v Salford",
+        "key": "64 CB 6B 9A C9 39 90 92"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12689 H 7120",
+        "id": "Pitch Carabao Fleetwood v Everton",
+        "key": "C2 13 4D D3 2C C3 24 54"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12680 H 7120",
+        "id": "Pitch EFL Crewe Alexandra v Salford",
+        "key": "EE AE 64 CB 6B 9A C9 39"
+    },
+    {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "10728 V 7200",
+        "id": "SINTRA 1 MN",
+        "key": "CC 1F 57 A3 0E 69 DB 33"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12553 H 7200",
+        "id": "E-73",
+        "key": "EE AE CD BA AE BA EE 2A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11095 H 14400",
+        "id": "F503/7.4/MONACO/MAIN",
+        "key": "CB AD A2 5B 98 7D AF A5"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11188 H 9600",
+        "frequency": "11189 H 9600",
         "id": "E306 COPA_GRANAD",
-        "key": "31 31 20 82 26 52 13 8B"
+        "key": "C3 13 12 08 22 65 21 38"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
@@ -21,48 +63,18 @@
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "11164 H 9600",
         "id": "G22 via 1",
-        "key": "C2 A5 C1 28 34 58 A1 2D"
+        "key": "AC 2A 5C 12 83 45 8A 12"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11152 H 9600",
+        "id": "G19 BU 2",
+        "key": "BE AA DA AA EE EE EE EE"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "11127 H 7200",
         "id": "F419_MAIN",
-        "key": "AA AA AE EE EE EB EE ED"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11089 V 7200",
-        "id": "ITA315 A",
-        "key": "CE BE CF EE CD 7D 8B D6"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12680 H 7200",
-        "id": "TUR 143 A",
-        "key": "DD CE 6B 12 9B 6D D1 6A"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12536 H 9600",
-        "id": "",
-        "key": "EE EE EE EE EA 2E FA CE"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11087 V 9875",
-        "id": "SUI 066 MAIN 1",
-        "key": "EE CF FA DD 17 D0 06 E8"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10811 H 7200",
-        "id": "",
-        "key": "EE EE EA EE EE 5E EA EE"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11677 H 8460",
-        "id": "POL-040-POLSAT",
-        "key": "EE EF AF 8C 8C C7 B9 D1"
+        "key": "AE AC B3 23 BA BA EE E8"
     }
 ]
