@@ -1,5 +1,65 @@
 [
     {
+        "satellite": "10.0°E · Eutelsat 10B",
+        "frequency": "10719 V 7200",
+        "id": "SINTRA 2 MN",
+        "key": "4D E1 B5 E3 3C F2 A9 D7"
+    },
+    {
+        "satellite": "10.0°E · Eutelsat 10B",
+        "frequency": "10728 V 7200",
+        "id": "SINTRA 1 MN",
+        "key": "C1 F5 7A 30 E6 9D B3 36"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11082 H 7200",
+        "id": "ITA832",
+        "key": "E0 2F FC 0B ED 12 17 16"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11667 H 8460",
+        "id": "POL-058_ch1",
+        "key": "38 31 3C A5 0E 1E 9E CA"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "12680 H 7120",
+        "id": "Pitch EFL Crewe Alexandra v Salford",
+        "key": "64 CB 6B 9A C9 39 90 92"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "12689 H 7120",
+        "id": "Pitch Carabao Fleetwood v Everton",
+        "key": "21 34 DD 32 CC 32 45 43"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11152 H 9600",
+        "id": "G19 BU 2",
+        "key": "C2 A5 C1 28 34 58 A1 2D"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11164 H 9600",
+        "id": "G22 via 1",
+        "key": "C2 A5 C1 28 34 58 A1 2D"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11188 H 9600",
+        "id": "E306 COPA_GRANAD",
+        "key": "31 31 20 82 26 52 13 8B"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "12536 H 9600",
+        "id": "E340 Main",
+        "key": "34 AA A2 80 13 23 32 68"
+    },
+    {
         "satellite": "7.0°E · Eutelsat 7C",
         "frequency": "10762 H 30000",
         "id": "NHL Service-1",
