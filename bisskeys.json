@@ -1,1 +1,56 @@
-[]
+[
+    {
+        "satellite": "7.0°E · Eutelsat 7C",
+        "frequency": "10762 H 30000",
+        "id": "Satellite",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "7.0°E · Eutelsat 7C",
+        "frequency": "10762 H 30000",
+        "id": "Satellite",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11039 H 4938",
+        "id": "Satellite",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11045 H 4938",
+        "id": "Satellite",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11051 H 4938",
+        "id": "Satellite",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11058 H 7200",
+        "id": "Satellite",
+        "key": "72 4C 9D 5B B4 35 62 4B"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11067 H 7200",
+        "id": "Satellite",
+        "key": "27 ED 53 67 44 E4 11 39"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11677 H 8460",
+        "id": "Satellite",
+        "key": "AF 8C 8C C7 B9 D1 C8 52"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "12527 H 4938",
+        "id": "Satellite",
+        "key": "DB 2A F1 F6 48 05 C9 16"
+    }
+]
