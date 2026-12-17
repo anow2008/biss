@@ -3,7 +3,7 @@
         "satellite": "7.0°E · Eutelsat 7C",
         "frequency": "10762 H 30000",
         "id": "Satellite",
-        "key": "77 33 25 CF 23 CA C2 AF"
+        "key": "D8 94 67 D3 92 39 82 4D"
     },
     {
         "satellite": "7.0°E · Eutelsat 7C",
@@ -43,9 +43,21 @@
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11095 H 14400",
+        "id": "Satellite",
+        "key": "BA DA 25 B9 87 DA FA 5B"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
         "frequency": "11677 H 8460",
         "id": "Satellite",
         "key": "AF 8C 8C C7 B9 D1 C8 52"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "12553 H 7200",
+        "id": "Satellite",
+        "key": "17 12 20 49 26 FA CA EA"
     },
     {
         "satellite": "16.0°E · Eutelsat 16D",
