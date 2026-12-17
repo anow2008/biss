@@ -3,7 +3,13 @@
         "satellite": "Eutelsat 10B @ 10.0°E",
         "frequency": "10719 V 7200",
         "id": "SINTRA 2 MN",
-        "key": "4D E1 B5 E3 3C F2 A9 D7"
+        "key": "C4 DE 1B 5E 33 CF 2A 9D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11082 H 7200",
+        "id": "ITA832",
+        "key": "EE CE E0 B8 D1 A8 32 E3"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
@@ -15,37 +21,37 @@
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12689 H 7120",
         "id": "Pitch Carabao Fleetwood v Everton",
-        "key": "C2 13 4D D3 2C C3 24 54"
+        "key": "21 34 DD 32 CC 32 45 43"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12680 H 7120",
         "id": "Pitch EFL Crewe Alexandra v Salford",
-        "key": "EE AE 64 CB 6B 9A C9 39"
+        "key": "C6 4C B6 B9 AC 93 99 09"
     },
     {
         "satellite": "Eutelsat 10B @ 10.0°E",
         "frequency": "10728 V 7200",
         "id": "SINTRA 1 MN",
-        "key": "CC 1F 57 A3 0E 69 DB 33"
+        "key": "C1 F5 7A 30 E6 9D B3 36"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12553 H 7200",
         "id": "E-73",
-        "key": "EE AE CD BA AE BA EE 2A"
+        "key": "AE CA C1 71 22 04 92 6F"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11095 H 14400",
+        "frequency": "11096 H 14400",
         "id": "F503/7.4/MONACO/MAIN",
-        "key": "CB AD A2 5B 98 7D AF A5"
+        "key": "BA DA 25 B9 87 DA FA 5B"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11189 H 9600",
+        "frequency": "11188 H 9600",
         "id": "E306 COPA_GRANAD",
-        "key": "C3 13 12 08 22 65 21 38"
+        "key": "31 31 20 82 26 52 13 8B"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
@@ -63,18 +69,6 @@
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "11164 H 9600",
         "id": "G22 via 1",
-        "key": "AC 2A 5C 12 83 45 8A 12"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11152 H 9600",
-        "id": "G19 BU 2",
-        "key": "BE AA DA AA EE EE EE EE"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11127 H 7200",
-        "id": "F419_MAIN",
-        "key": "AE AC B3 23 BA BA EE E8"
+        "key": "AA AA CE AA EE EA AC EA"
     }
 ]
