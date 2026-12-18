@@ -2,11 +2,15 @@ name: Update Biss Keys
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # كل 10 دقائق
+    - cron: "4,14,24,34,44,54 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: repo-git-write-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -32,20 +36,33 @@ jobs:
         if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in bisskeys.json run_log_bisskey.txt; do
             [ -f "$f" ] && git add "$f"
           done
-          git diff --staged --quiet || git commit -m "Update biss keys"
-          git pull --rebase || true
-          git push
+          if git diff --staged --quiet; then
+            echo "No changes in bisskey files."
+          else
+            git commit -m "Update biss keys: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
+            for i in 1 2 3; do
+              if git push origin main; then
+                exit 0
+              fi
+              echo "Push rejected, pulling latest changes and retrying ($i)..."
+              git pull --rebase --autostash origin main
+            done
+            git push origin main
+          fi
 
       - name: Upload debug files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: debug
+          name: debug-bisskey
           path: |
             debug_card.html
+            debug_modal.txt
+            debug_page.html
+            debug_page.txt
             debug_requests.txt
           if-no-files-found: ignore
