@@ -2,15 +2,18 @@ name: Forme
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # خليها زي الـ cron اللي عندك في الملف القديم
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: repo-git-write-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
-    # مثبّتة على 24.04 عشان Playwright والـ Python مدعومين فيها
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout Code
@@ -39,21 +42,33 @@ jobs:
         if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in run_log.txt last_keys_list.txt "for me.json"; do
             [ -f "$f" ] && git add "$f"
           done
-          git diff --staged --quiet || git commit -m "Update keys"
-          git pull --rebase || true
-          git push
+          if git diff --staged --quiet; then
+            echo "No changes in Forme files."
+          else
+            git commit -m "Update keys (Forme): $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
+            for i in 1 2 3; do
+              if git push origin main; then
+                exit 0
+              fi
+              echo "Push rejected, pulling latest changes and retrying ($i)..."
+              git pull --rebase --autostash origin main
+            done
+            git push origin main
+          fi
 
       - name: Upload debug files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: debug
+          name: debug-forme
           path: |
             debug_su.html
             debug_su_login.png
             debug_page.html
+            debug_page.txt
+            debug_requests.txt
           if-no-files-found: ignore
