@@ -69,6 +69,12 @@
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "11164 H 9600",
         "id": "G22 via 1",
-        "key": "AA AA CE AA EE EA AC EA"
+        "key": "EC 2A 5C 12 83 45 8A 12"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11152 H 9600",
+        "id": "G19 BU 2",
+        "key": "C2 A5 C1 28 34 58 A1 2D"
     }
 ]
