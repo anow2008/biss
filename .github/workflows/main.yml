@@ -2,16 +2,21 @@ name: Forme
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # خليها زي الـ cron اللي عندك في الملف القديم
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# main.yml و reset.yml بيكتبوا في نفس الملفات، فبيشتغلوا واحد ورا التاني (مش مع بعض)
+concurrency:
+  group: keys-files
+  cancel-in-progress: false
+
 jobs:
   build:
-    # مثبّتة على 24.04 عشان Playwright والـ Python مدعومين فيها
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -23,37 +28,37 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          pip install playwright cloudscraper beautifulsoup4
+          pip install playwright requests
           playwright install --with-deps chromium
 
       - name: Run Script
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          SAT_USER: ${{ secrets.SAT_USER }}
-          SAT_PASS: ${{ secrets.SAT_PASS }}
-          SU_COOKIES: ${{ secrets.SU_COOKIES || secrets.MY_FORUM_COOKIES }}
-        run: python Forme.py
+        run: python Forme.py --debug
 
       - name: Commit and Push
-        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in run_log.txt last_keys_list.txt "for me.json"; do
+          for f in last_keys_list.txt "for me.json"; do
             [ -f "$f" ] && git add "$f"
           done
-          git diff --staged --quiet || git commit -m "Update keys"
-          git pull --rebase || true
-          git push
+          git diff --staged --quiet && exit 0
+          git commit -m "Update keys"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" \
+              && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 6 + 2))
+          done
+          exit 1
 
       - name: Upload debug files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: debug
-          path: |
-            debug_su.html
-            debug_su_login.png
-            debug_page.html
+          name: debug-forme
+          path: debug/forme/
+          retention-days: 3
           if-no-files-found: ignore
