@@ -1,5 +1,17 @@
 [
     {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11096 H 14400",
+        "id": "F503/7.4/MONACO/MAIN",
+        "key": "BA DA 25 B9 87 DA FA 5B"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11005 V 7500",
+        "id": "POL037 TVN24 BIA",
+        "key": "77 93 52 5C 99 08 86 27"
+    },
+    {
         "satellite": "10.0°E · Eutelsat 10B",
         "frequency": "10719 V 7200",
         "id": "SINTRA 2 MN",
