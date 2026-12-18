@@ -2,7 +2,7 @@ name: Update Biss Keys
 
 on:
   schedule:
-    - cron: "4,14,24,34,44,54 * * * *"   # كل 10 دقائق بعيد عن باقي الـ workflows
+    - cron: "4,14,24,34,44,54 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,10 +31,9 @@ jobs:
 
       - name: Run Script
         run: |
+          git rev-parse --short HEAD
           python bisskey.py --debug
           ls -la bisskeys.json || true
-          head -c 300 bisskeys.json || true
-          echo ""
 
       - name: Commit and Push
         if: always()
@@ -65,6 +64,7 @@ jobs:
           name: debug-bisskey
           path: |
             debug_card.html
+            debug_card0.png
             debug_modal.txt
             debug_page.html
             debug_page.txt
