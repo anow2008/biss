@@ -2,6 +2,42 @@
     {
         "satellite": "7.0°E · Eutelsat 7C",
         "frequency": "10762 H 30000",
+        "id": "UFC Clean",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11045 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11212 V 9875",
+        "id": "Fi12_GNVE",
+        "key": "A3 B4 77 CE A9 F0 01 9A"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "10996 V 7500",
+        "id": "POL086 TVN24 WAW",
+        "key": "77 93 52 5C 99 08 86 27"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11153 H 7200",
+        "id": "TVS UE1 HD Sendeweg1",
+        "key": "6A 66 4A 1A 7A 4A 84 48"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11189 H 7200",
+        "id": "Egyptian TV",
+        "key": "48 CF 46 5D 30 67 4F E6"
+    },
+    {
+        "satellite": "7.0°E · Eutelsat 7C",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-1",
         "key": "D8 94 67 D3 92 39 82 4D"
     },
