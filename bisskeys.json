@@ -25,68 +25,62 @@
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11040 H 4938",
+        "frequency": "10822 V 9700",
+        "id": "POL-142 Main",
+        "key": "D1 21 8E 80 79 FF 45 BD"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11039 H 4938",
         "id": "EBU 1 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11046 H 4938",
+        "frequency": "11045 H 4938",
         "id": "EBU 2 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11052 H 4938",
+        "frequency": "11051 H 4938",
         "id": "EBU 3 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11059 H 7200",
+        "frequency": "11058 H 7200",
         "id": "IMG 1 EU",
         "key": "B7 E0 9A 31 7D 7D 24 1E"
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11200 V 9875",
-        "id": "Fi11_GNVE",
-        "key": "A3 B4 77 CE A9 F0 01 9A"
+        "frequency": "11591 H 7120",
+        "id": "One Fight X Feed",
+        "key": "B4 6B B2 D1 29 AD 10 E6"
     },
     {
         "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11636 V 7200",
-        "id": "ITA315 A",
-        "key": "AA D3 BE 3B 90 B0 DF 1F"
-    },
-    {
-        "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11643 H 9875",
-        "id": "ITA 491 157C12 DIRTY MAIN",
-        "key": "E5 5F 45 89 AF 32 AB 8C"
-    },
-    {
-        "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "11655 H 9875",
-        "id": "ITA 491 157E12 CLEAN",
-        "key": "F7 53 61 AB 52 34 77 FD"
-    },
-    {
-        "satellite": "13.0°E · Hotbird 13F/13G",
-        "frequency": "12679 H 7200",
-        "id": "ENC 1",
-        "key": "BB CD 54 DC 51 CA AD C8"
+        "frequency": "11600 H 7120",
+        "id": "One Friday Fight 183",
+        "key": "A3 6B A2 B0 29 BD 10 F6"
     },
     {
         "satellite": "16.0°E · Eutelsat 16D",
-        "frequency": "11128 H 9875",
-        "id": "Service-1 CLEAN FEED",
-        "key": "9D D3 D0 40 44 5D 9B 3C"
+        "frequency": "10976 H 3600",
+        "id": "F6-2 4.5MH",
+        "key": "20 25 AE F3 EA 52 02 3E"
     },
     {
         "satellite": "16.0°E · Eutelsat 16D",
-        "frequency": "11140 H 9875",
-        "id": "DIRTY FEED",
-        "key": "2B FE C8 F1 BC B6 22 94"
+        "frequency": "10980 H 3600",
+        "id": "F7-2 4.5MH",
+        "key": "20 25 AE F3 EA 52 02 3E"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11153 H 7200",
+        "id": "TVS UE1 HD Sendeweg1",
+        "key": "6A 66 4A 1A 7A 4A 84 48"
     }
 ]
