@@ -1,44 +1,22 @@
 name: Daily Reset
-
 on:
   schedule:
     - cron: '0 0 * * *'
   workflow_dispatch:
-
-permissions:
-  contents: write
-
-concurrency:
-  group: repo-git-write-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   reset:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v3
       - name: Reset Files
         run: |
-          : > last_keys_list.txt
+          echo "" > last_keys_list.txt
           echo "[]" > "for me.json"
-
       - name: Commit and Push
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "GitHub Action"
+          git config --global user.email "action@github.com"
           git add last_keys_list.txt "for me.json"
-          if git diff --staged --quiet; then
-            echo "No changes to reset."
-          else
-            git commit -m "Daily Reset: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
-            for i in 1 2 3; do
-              if git push origin main; then
-                exit 0
-              fi
-              echo "Push rejected, pulling latest changes and retrying ($i)..."
-              git pull --rebase --autostash origin main
-            done
-            git push origin main
-          fi
+          git commit -m "Daily Reset" || exit 0
+          git push
