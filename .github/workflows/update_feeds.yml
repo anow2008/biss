@@ -2,16 +2,14 @@ name: Update Satellite Feeds
 
 on:
   schedule:
-    # تعديل الدقائق لتبدأ من الدقيقة 1 وتتكرر كل 5 دقائق (1, 6, 11, 16...) 
-    # ده بيقلل احتمالية التأخير بسبب ضغط السيرفرات في المواعيد "المستديرة"
     - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
-  workflow_dispatch: # عشان تقدر تشغله يدوي للتجربة
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-satellite-feeds-${{ github.ref }}
+  group: repo-git-write-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -43,28 +41,17 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-
           git add feeds.json
           if git diff --staged --quiet; then
             echo "No changes in feeds.json, skipping commit."
-            exit 0
+          else
+            git commit -m "Auto-update (feeds): $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
+            for i in 1 2 3; do
+              if git push origin main; then
+                exit 0
+              fi
+              echo "Push rejected, pulling latest changes and retrying ($i)..."
+              git pull --rebase --autostash origin main
+            done
+            git push origin main
           fi
-
-          git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
-
-          for i in 1 2 3; do
-            if git push origin main; then
-              exit 0
-            fi
-            echo "Push rejected, syncing with origin/main (attempt $i)..."
-            git fetch origin main
-            git reset --soft origin/main
-            git add feeds.json
-            if git diff --staged --quiet; then
-              echo "Remote already has identical feeds.json"
-              exit 0
-            fi
-            git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
-          done
-
-          git push origin main
