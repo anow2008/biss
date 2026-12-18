@@ -36,12 +36,12 @@ jobs:
         if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in bisskeys.json run_log_bisskey.txt; do
-            [ -f "$f" ] && git add "$f"
-          done
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ -f "bisskeys.json" ]; then
+            git add bisskeys.json
+          fi
           if git diff --staged --quiet; then
-            echo "No changes in bisskey files."
+            echo "No changes in bisskeys.json."
           else
             git commit -m "Update biss keys: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
             for i in 1 2 3; do
