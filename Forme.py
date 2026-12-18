@@ -397,51 +397,30 @@ def get_sports_on_sat_feeds():
     return messages, json_entries, new_keys
 
 
-class _Tee:
-    """يطبع في الشاشة وفي run_log.txt في نفس الوقت."""
-    def __init__(self, *streams):
-        self.streams = streams
-
-    def write(self, data):
-        for st in self.streams:
-            st.write(data)
-            st.flush()
-
-    def flush(self):
-        for st in self.streams:
-            st.flush()
-
-
 if __name__ == "__main__":
-    log_file = open("run_log.txt", "w", encoding="utf-8")
-    sys.stdout = _Tee(sys.__stdout__, log_file)
-    try:
-        print(f"بدأ التشغيل: {time.strftime('%Y-%m-%d %H:%M:%S')} UTC")
-        print(f"BOT_TOKEN: {'موجود' if TOKEN else 'مش موجود'} | CHAT_ID: {'موجود' if CHAT_ID else 'مش موجود'}")
-        print(f"last_keys_list.txt: {len(load_seen())} فيد قديم محفوظ")
-        m1, j1, k1 = get_feeds()
-        m2, j2, k2 = get_sports_on_sat_feeds()
+    print(f"بدأ التشغيل: {time.strftime('%Y-%m-%d %H:%M:%S')} UTC")
+    print(f"BOT_TOKEN: {'موجود' if TOKEN else 'مش موجود'} | CHAT_ID: {'موجود' if CHAT_ID else 'مش موجود'}")
+    print(f"last_keys_list.txt: {len(load_seen())} فيد قديم محفوظ")
+    m1, j1, k1 = get_feeds()
+    m2, j2, k2 = get_sports_on_sat_feeds()
 
-        all_msgs = m1 + m2
-        all_json = j1 + j2
-        all_keys = k1 + k2
-        print(f"إجمالي الشفرات الجديدة: {len(all_keys)}")
+    all_msgs = m1 + m2
+    all_json = j1 + j2
+    all_keys = k1 + k2
+    print(f"إجمالي الشفرات الجديدة: {len(all_keys)}")
 
-        if all_keys:
-            with open(DB_FILE, "a", encoding="utf-8") as f:
-                for k in all_keys:
-                    f.write(k + "\n")
-            update_json_file(all_json)
-            if TOKEN and CHAT_ID:
-                s = cloudscraper.create_scraper()
-                for m in all_msgs:
-                    r = s.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                               data={"chat_id": CHAT_ID, "text": m})
-                    if r.status_code != 200:
-                        print(f"تلجرام رجّع {r.status_code}: {r.text[:120]}")
-                    time.sleep(1)  # تأخير لتفادي حظر التلجرام
-            else:
-                print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
-    finally:
-        sys.stdout = sys.__stdout__
-        log_file.close()
+    if all_keys:
+        with open(DB_FILE, "a", encoding="utf-8") as f:
+            for k in all_keys:
+                f.write(k + "\n")
+        update_json_file(all_json)
+        if TOKEN and CHAT_ID:
+            s = cloudscraper.create_scraper()
+            for m in all_msgs:
+                r = s.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                           data={"chat_id": CHAT_ID, "text": m})
+                if r.status_code != 200:
+                    print(f"تلجرام رجّع {r.status_code}: {r.text[:120]}")
+                time.sleep(1)  # تأخير لتفادي حظر التلجرام
+        else:
+            print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
