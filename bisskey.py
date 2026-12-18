@@ -38,7 +38,7 @@ def _extract_cw_from_text(text):
 
     for i, ln in enumerate(lines):
         if re.fullmatch(r'CW\s*[:\-]?', ln, flags=re.IGNORECASE):
-            window = " ".join(lines[i + 1:i + 4])
+            window = " ".join(lines[i + 1:i + 18])
             m = HEX_PAIR_RE.search(window)
             if m:
                 k = format_key(m.group(0))
@@ -245,10 +245,7 @@ def scrape_browser(debug=False):
                         break
 
                 if not opened:
-                    page.evaluate(
-                        "el => el && el.click()",
-                        btn.element_handle(),
-                    )
+                    page.evaluate("el => el && el.click()", btn.element_handle())
                     for _ in range(8):
                         page.wait_for_timeout(250)
                         opened, modal_txt = _get_modal_text(page)
@@ -258,6 +255,8 @@ def scrape_browser(debug=False):
                 if idx == 0 and debug:
                     with open("debug_modal.txt", "w", encoding="utf-8") as df:
                         df.write(modal_txt)
+                    tail = [ln.strip() for ln in modal_txt.splitlines() if ln.strip()][-12:]
+                    print(f"[debug modal 0 tail] {tail}")
                     try:
                         page.screenshot(path="debug_card0.png", full_page=False)
                     except Exception:
