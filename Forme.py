@@ -1,254 +1,415 @@
-import cloudscraper
-from bs4 import BeautifulSoup
-import re
-import os
-import sys
 import json
+import os
+import re
+import sys
 import time
 
+import requests
+from playwright.sync_api import sync_playwright
+
+URL = "https://live-feed.net/"
+
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+)
+
+EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
+
+# 16 خانة hex (8 بايت) - مسموح فواصل (مسافة / : / -) أو من غير فواصل خالص
+_KEY = r"(?<![0-9A-Fa-f])((?:[0-9A-Fa-f]{2}[ \t:\-]?){7}[0-9A-Fa-f]{2})(?![0-9A-Fa-f])"
+KEY_LABELED_RE = re.compile(r"(?:CW|BISS|KEY)[\s:\-]*" + _KEY, re.IGNORECASE)
+KEY_ANY_RE = re.compile(_KEY)
+KEY_ATTR_RE = re.compile(
+    r"""(?:value|data-[\w-]+|content|title|aria-label)\s*=\s*["']\s*(?:CW[\s:\-]*)?"""
+    r"""((?:[0-9A-Fa-f]{2}[ :\-]?){7}[0-9A-Fa-f]{2})\s*["']""",
+    re.IGNORECASE,
+)
+FREQ_RE = re.compile(r"(\d{4,5})\s*([VHLR])\s*(\d{3,5})(?!\d)", re.IGNORECASE)
+FREQ_TP_RE = re.compile(r"TP[\s:]*(\d{4,5})\s*([VHLR])\s*(\d{3,5})(?!\d)", re.IGNORECASE)
+SAT_VALUE_RE = re.compile(r"Satellite[ \t:]*\n?\s*([^\n]+)", re.IGNORECASE)
+SERVICES_RE = re.compile(r"Services\s*(\d+)\s*/\s*(\d+)", re.IGNORECASE)
+LABELS = {
+    "cw", "tp", "satellite", "video", "bitrate", "last seen", "services",
+    "on air", "offline", "details", "close", "audio", "status",
+}
+
+
+def format_key(raw_key):
+    clean = re.sub(r"[^0-9A-Fa-f]", "", raw_key).upper()
+    return " ".join(clean[i:i + 2] for i in range(0, len(clean), 2))
+
+
+def _clean(s):
+    s = EMOJI_RE.sub("", s or "").replace("\xa0", " ")
+    return re.sub(r"[ \t]{2,}", " ", s).strip()
+
+
+# ----------------------------------------------------------------------
+# قراءة بيانات النافذة (Modal)
+# ----------------------------------------------------------------------
+def extract_key(inner_text, text_content, html):
+    """بيدوّر على الشفرة بأكتر من طريقة، من الأدق للأوسع."""
+    for src in (inner_text, text_content):
+        m = KEY_LABELED_RE.search(src or "")
+        if m:
+            return format_key(m.group(1))
+    # سطر كله شفرة
+    for line in (inner_text or "").splitlines():
+        line = line.strip()
+        m = KEY_ANY_RE.fullmatch(line)
+        if m and re.search(r"[A-Fa-f]", line):
+            return format_key(m.group(1))
+    # الشفرة جوه attribute (زرار نسخ / input readonly ...)
+    m = KEY_ATTR_RE.search(html or "")
+    if m:
+        return format_key(m.group(1))
+    return None
+
+
+def parse_modal(inner_text, text_content, html, title_hint=""):
+    key = extract_key(inner_text, text_content, html)
+    if not key:
+        return None
+
+    text = inner_text or ""
+
+    m = FREQ_TP_RE.search(text) or FREQ_RE.search(text)
+    freq = f"{m.group(1)} {m.group(2).upper()} {m.group(3)}" if m else "N/A"
+
+    sat = "Unknown"
+    m = SAT_VALUE_RE.search(text)
+    if m:
+        cand = _clean(m.group(1))
+        if cand and cand.lower() not in LABELS:
+            sat = cand
+
+    ch_id = _clean(title_hint)
+    if not ch_id or ch_id.lower() in LABELS:
+        ch_id = ""
+        lines = [_clean(l) for l in text.splitlines()]
+        lines = [l for l in lines if l]
+        for i, l in enumerate(lines):
+            if l.lower() == "satellite" or l.lower().startswith("satellite "):
+                for k in range(i - 1, max(i - 6, -1), -1):
+                    c = lines[k]
+                    if c.lower() in LABELS or re.fullmatch(r"\d+(\s*/\s*\d+)?", c):
+                        continue
+                    ch_id = c
+                    break
+                break
+
+    return {"satellite": sat, "frequency": freq, "id": ch_id or "N/A", "key": key}
+
+
+# ----------------------------------------------------------------------
+# JavaScript المساعد
+# ----------------------------------------------------------------------
+FIND_DETAILS_JS = r"""
+() => {
+  document.querySelectorAll('[data-detidx]').forEach(el => el.removeAttribute('data-detidx'));
+  const all = [...document.querySelectorAll('button, a, div, span, [role="button"]')];
+  const matches = all.filter(el => {
+    const txt = (el.innerText || '').trim();
+    if (!/^Details(\s*[›>•\-–—»]+)?$/i.test(txt)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.width < 300 && r.height < 120;
+  });
+  const leaf = matches.filter(el => !matches.some(o => o !== el && el.contains(o)));
+  leaf.forEach((el, idx) => el.setAttribute('data-detidx', String(idx)));
+  return leaf.length;
+}
+"""
+
+# بيحدد النافذة المفتوحة ويعلّم عليها data-lfmodal (ويرجّع true لو لقيها)
+MODAL_JS = r"""
+() => {
+  document.querySelectorAll('[data-lfmodal]').forEach(e => e.removeAttribute('data-lfmodal'));
+  const looksRight = t => /Satellite/i.test(t) && /TP|Services|Close/i.test(t);
+  let root = null;
+  for (const d of document.querySelectorAll('[role="dialog"], [aria-modal="true"], dialog[open]')) {
+    if (looksRight(d.innerText || '')) { root = d; break; }
+  }
+  if (!root) {
+    const leaves = [...document.querySelectorAll('body *')].filter(
+      e => e.children.length === 0 && /^Satellite$/i.test((e.textContent || '').trim()));
+    for (const leaf of leaves) {
+      let el = leaf.parentElement;
+      while (el && el !== document.body) {
+        const t = el.innerText || '';
+        if (/Close/.test(t) && /TP/.test(t)) { root = el; break; }
+        el = el.parentElement;
+      }
+      if (root) break;
+    }
+  }
+  if (!root) return false;
+  root.setAttribute('data-lfmodal', '1');
+  return true;
+}
+"""
+
+MODAL_DATA_JS = r"""
+el => {
+  const h = el.querySelector('h1, h2, h3, h4');
+  return {
+    inner: el.innerText || '',
+    content: el.textContent || '',
+    html: el.outerHTML || '',
+    title: h ? (h.innerText || '').trim() : '',
+  };
+}
+"""
+
+# بيعلّم على زرار الخدمة رقم n جوه النافذة بس (مش في الصفحة اللي ورا)
+MARK_SVC_JS = r"""
+(n) => {
+  document.querySelectorAll('[data-lfsvc]').forEach(e => e.removeAttribute('data-lfsvc'));
+  const root = document.querySelector('[data-lfmodal]');
+  if (!root) return false;
+  const c = [...root.querySelectorAll('button, a, div, span, [role="button"]')].filter(el => {
+    if ((el.innerText || '').trim() !== String(n)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width >= 16 && r.width <= 130 && r.height >= 16 && r.height <= 130;
+  });
+  if (!c.length) return false;
+  const leaf = c.filter(el => !c.some(o => o !== el && el.contains(o)));
+  (leaf[0] || c[0]).setAttribute('data-lfsvc', '1');
+  return true;
+}
+"""
+
+
+# ----------------------------------------------------------------------
+# التحكم في الصفحة
+# ----------------------------------------------------------------------
+def _wait_modal(page, timeout_ms=3500):
+    waited = 0
+    while waited <= timeout_ms:
+        try:
+            if page.evaluate(MODAL_JS):
+                return True
+        except Exception:
+            pass
+        page.wait_for_timeout(250)
+        waited += 250
+    return False
+
+
+def _modal_closed(page, timeout_ms=2000):
+    waited = 0
+    while waited <= timeout_ms:
+        try:
+            if not page.evaluate(MODAL_JS):
+                return True
+        except Exception:
+            return True
+        page.wait_for_timeout(200)
+        waited += 200
+    return False
+
+
+def _open_card(page, idx):
+    """يفتح كارت رقم idx. بيجرّب أكتر من طريقة ضغط، وبيتأكد إن النافذة ظهرت فعلاً."""
+    btn = page.locator(f'[data-detidx="{idx}"]').first
+    if not btn.count():
+        return False
+    try:
+        btn.scroll_into_view_if_needed(timeout=4000)
+    except Exception:
+        pass
+
+    attempts = [
+        lambda: btn.click(timeout=3000),
+        lambda: btn.click(timeout=3000, force=True),
+        lambda: btn.evaluate("e => e.click()"),
+        lambda: btn.evaluate(
+            "e => { const c = e.closest('article, li, [class*=card], [class*=Card]')"
+            " || e.parentElement.parentElement; c.click(); }"
+        ),
+    ]
+    for attempt in attempts:
+        try:
+            attempt()
+        except Exception:
+            pass
+        if _wait_modal(page):
+            return True
+    return False
+
+
+def _close_modal(page):
+    for _ in range(3):
+        if _modal_closed(page, 300):
+            return
+        try:
+            loc = page.locator("[data-lfmodal]").get_by_text("Close", exact=True).first
+            if loc.count():
+                loc.click(timeout=1500, force=True)
+        except Exception:
+            pass
+        if _modal_closed(page, 1200):
+            return
+        try:
+            page.keyboard.press("Escape")
+        except Exception:
+            pass
+        if _modal_closed(page, 1200):
+            return
+    try:
+        page.mouse.click(5, 5)  # الضغط على الخلفية المعتمة
+    except Exception:
+        pass
+
+
+def _read_modal(page):
+    loc = page.locator("[data-lfmodal]").first
+    return loc.evaluate(MODAL_DATA_JS)
+
+
+def _save_debug(debug_dir, name, data):
+    if not debug_dir:
+        return
+    os.makedirs(debug_dir, exist_ok=True)
+    with open(os.path.join(debug_dir, name), "w", encoding="utf-8") as f:
+        f.write(data)
+
+
+def scrape(debug_dir=None):
+    """يرجّع list من dicts: satellite / frequency / id / key. (من غير تكرار)"""
+    feeds = []
+
+    def add(item):
+        if item and item not in feeds:
+            feeds.append(item)
+            return 1
+        return 0
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+        )
+        ctx = browser.new_context(
+            viewport={"width": 1400, "height": 900}, user_agent=UA, locale="en-US"
+        )
+        ctx.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', {get: () => undefined});"
+        )
+        page = ctx.new_page()
+
+        net_log = []
+        if debug_dir:
+            def on_response(resp):
+                try:
+                    if resp.request.resource_type in ("xhr", "fetch"):
+                        net_log.append(f"{resp.status} {resp.url}")
+                except Exception:
+                    pass
+            page.on("response", on_response)
+
+        page.goto(URL, wait_until="domcontentloaded", timeout=90000)
+        try:
+            page.wait_for_function(
+                "() => /Details/i.test(document.body.innerText)", timeout=60000
+            )
+        except Exception:
+            print("تحذير: زر Details ما ظهرش خلال 60 ثانية")
+        page.wait_for_timeout(2000)
+
+        # تمرير للأسفل عشان أي أقسام بتتحمّل بالتدريج
+        for _ in range(4):
+            page.mouse.wheel(0, 4000)
+            page.wait_for_timeout(500)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(500)
+
+        total = page.evaluate(FIND_DETAILS_JS)
+        print(f"لقيت {total} كارت")
+        if debug_dir:
+            _save_debug(debug_dir, "page.html", page.content())
+            page.screenshot(path=os.path.join(debug_dir, "page.png"))
+
+        failed_saved = 0
+        opened_fail = 0
+        for idx in range(total):
+            try:
+                _close_modal(page)
+                page.evaluate(FIND_DETAILS_JS)
+                if not _open_card(page, idx):
+                    opened_fail += 1
+                    print(f"  كارت {idx + 1}/{total}: النافذة ما اتفتحتش")
+                    if debug_dir and failed_saved < 2:
+                        failed_saved += 1
+                        _save_debug(debug_dir, f"not_opened_{idx + 1}.html", page.content())
+                        page.screenshot(path=os.path.join(debug_dir, f"not_opened_{idx + 1}.png"))
+                    continue
+
+                added = 0
+                data = _read_modal(page)
+                if debug_dir and idx == 0:
+                    _save_debug(debug_dir, "modal_first.html", data["html"])
+                    _save_debug(debug_dir, "modal_first.txt", data["inner"])
+                    page.screenshot(path=os.path.join(debug_dir, "modal_first.png"))
+
+                item = parse_modal(data["inner"], data["content"], data["html"], data["title"])
+                added += add(item)
+                if not item and debug_dir and failed_saved < 2:
+                    failed_saved += 1
+                    _save_debug(debug_dir, f"no_key_{idx + 1}.txt", data["inner"])
+                    _save_debug(debug_dir, f"no_key_{idx + 1}.html", data["html"])
+
+                m = SERVICES_RE.search(data["inner"])
+                n_services = min(int(m.group(2)), 16) if m else 1
+                for s_num in range(2, n_services + 1):
+                    if not page.evaluate(MARK_SVC_JS, s_num):
+                        break
+                    try:
+                        page.locator("[data-lfsvc]").first.click(timeout=2500, force=True)
+                    except Exception:
+                        break
+                    try:
+                        page.wait_for_function(
+                            "(n) => { const r = document.querySelector('[data-lfmodal]');"
+                            " return r && new RegExp('Services\\\\s*' + n + '\\\\s*/').test(r.innerText); }",
+                            arg=s_num, timeout=3000,
+                        )
+                    except Exception:
+                        page.wait_for_timeout(700)
+                    page.wait_for_timeout(250)
+                    page.evaluate(MODAL_JS)
+                    d = _read_modal(page)
+                    added += add(parse_modal(d["inner"], d["content"], d["html"], d["title"]))
+
+                print(f"  كارت {idx + 1}/{total}: +{added}")
+                _close_modal(page)
+            except Exception as e:
+                print(f"  كارت {idx + 1}/{total}: فشل ({str(e)[:100]})")
+                _close_modal(page)
+
+        if debug_dir:
+            _save_debug(debug_dir, "requests.txt", "\n".join(net_log))
+            _save_debug(debug_dir, "summary.json", json.dumps(
+                {"cards": total, "not_opened": opened_fail, "feeds": len(feeds)}, indent=2))
+        browser.close()
+
+    return feeds
+
+
+# ======================================================================
+# السكربت نفسه
+# ======================================================================
 # الإعدادات من Secrets
 TOKEN = os.getenv("BOT_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
 DB_FILE = "last_keys_list.txt"
 JSON_FILE = "for me.json"
-
-# ======================================================================
-# الجزء المشترك مع bisskey.py: قراءة live-feed.net (متصفح + نوافذ Details والخدمات)
-# ======================================================================
-URL = "https://live-feed.net/"
-
-EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]')
-FREQ_LINE = re.compile(r'^(?:TP\s*)?(\d{5})\s*([VHLR])\s*(\d{4,5})$', re.IGNORECASE)
-KEY_LINE = re.compile(r'^(?:CW:?\s*)?((?:[0-9A-Fa-f]{2}\s+){7,15}[0-9A-Fa-f]{2})$')
-SAT_LINE = re.compile(r'[\d.]+\s*°?\s*[EW](?:\s*[·•\-–|@]\s*.+)?$', re.IGNORECASE)
-BITRATE_RE = re.compile(r'\bM(?:bit|B)/s\b', re.IGNORECASE)
-FIELD_LABEL_RE = re.compile(
-    r'^(CW|TP|Satellite|Video|Bitrate|Last seen|Services|On air|Offline|Details|Close)$',
-    re.IGNORECASE
-)
+DEBUG_DIR = os.path.join("debug", "forme")  # بيتحط في .gitignore ومش بيتعمله commit
 
 
-def format_key(raw_key):
-    clean = re.sub(r'\s+', '', raw_key).upper()
-    return " ".join(clean[i:i + 2] for i in range(0, len(clean), 2))
-
-
-def _clean_line(s):
-    s = EMOJI_RE.sub('', s or '').strip()
-    return re.sub(r'\s{2,}', ' ', s)
-
-
-def parse_text(text):
-    """
-    يشتغل على ترتيب الأسطر داخل الصفحة أو نافذة التفاصيل:
-    يلتقط الشفرة (CW / hex) ويرجع للخلف للوصول إلى التردد والقمر واسم القناة (ID).
-    """
-    lines = [_clean_line(l) for l in (text or "").splitlines()]
-    lines = [l for l in lines if l]
-    items = []
-
-    for i, line in enumerate(lines):
-        m = KEY_LINE.match(line)
-        if not m:
-            continue
-
-        ch_id = None
-        freq = None
-        sat = None
-        freq_idx = None
-
-        for j in range(i - 1, max(i - 25, -1), -1):
-            cur = lines[j]
-
-            if freq is None:
-                fm = FREQ_LINE.match(cur)
-                if fm:
-                    freq = f"{fm.group(1)} {fm.group(2).upper()} {fm.group(3)}"
-                    freq_idx = j
-                    continue
-
-            if freq is not None and sat is None and SAT_LINE.search(cur):
-                sat = re.sub(r'^Satellite\s*', '', cur, flags=re.IGNORECASE).strip()
-
-                # اسم القناة (مثل NHL Service-1) يظهر مباشرة أعلى سطر Satellite داخل نافذة التفاصيل
-                for k in range(j - 1, max(j - 5, -1), -1):
-                    cand = lines[k]
-                    if not FIELD_LABEL_RE.match(cand) and not re.match(r'^\d+\s*/\s*\d+$', cand):
-                        ch_id = cand
-                        break
-                break
-
-        if not freq or freq_idx is None:
-            continue
-
-        # الكارت أو نافذة التفاصيل الحقيقية تحتوي على سطر البت ريت (Mbit/s أو Mb/s)
-        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 5, len(lines)))):
-            continue
-
-        if not ch_id:
-            for k in range(i - 1, max(i - 8, -1), -1):
-                cand = lines[k]
-                if not FIELD_LABEL_RE.match(cand) and not SAT_LINE.search(cand) and not FREQ_LINE.match(cand):
-                    ch_id = cand
-                    break
-
-        items.append({
-            "satellite": sat or "Unknown",
-            "frequency": freq,
-            "id": ch_id or "N/A",
-            "key": format_key(m.group(1)),
-        })
-
-    return items
-
-
-def add_unique(target, new_items):
-    for it in new_items:
-        if it not in target:
-            target.append(it)
-
-
-# ---------- الوضع 1: بدون متصفح (سريع) ----------
-def scrape_static():
-    scraper = cloudscraper.create_scraper(
-        browser={'browser': 'chrome', 'platform': 'windows', 'desktop': True})
-    r = scraper.get(URL)
-    if r.status_code != 200:
-        raise RuntimeError(f"فشل الوصول للموقع: {r.status_code}")
-    soup = BeautifulSoup(r.text, 'html.parser')
-    text = soup.get_text(separator="\n")
-    with open("debug_page.txt", "w", encoding="utf-8") as f:
-        f.write(text)
-    return parse_text(text)
-
-
-# ---------- الوضع 2: بمتصفح حقيقي (يفتح Details ويبدّل أزرار الخدمات 1..N) ----------
-FIND_DETAILS_JS = r"""
-() => {
-  document.querySelectorAll('[data-detidx]').forEach(el => el.removeAttribute('data-detidx'));
-  const all = [...document.querySelectorAll('button, a, div, span')];
-  const matches = all.filter(el => {
-    const txt = (el.innerText || '').trim();
-    if (!/^Details(\s*[›>•\-–—>]+)?$/i.test(txt)) return false;
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.width < 250 && r.height < 100;
-  });
-  const leaf = matches.filter(el => !matches.some(other => other !== el && el.contains(other)));
-  leaf.forEach((el, idx) => el.setAttribute('data-detidx', String(idx)));
-  return leaf.length;
-}
-"""
-
-CLICK_SVC_BTN_JS = r"""
-(numStr) => {
-  const targets = [...document.querySelectorAll('button, a, div, span')].filter(el => {
-    const t = (el.innerText || '').trim();
-    if (t !== numStr) return false;
-    const r = el.getBoundingClientRect();
-    return r.width >= 16 && r.width <= 110 && r.height >= 16 && r.height <= 110 && !el.querySelector('button');
-  });
-  if (!targets.length) return false;
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  targets.sort((a, b) => {
-    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-    const da = Math.hypot((ra.left + ra.right) / 2 - cx, (ra.top + ra.bottom) / 2 - cy);
-    const db = Math.hypot((rb.left + rb.right) / 2 - cx, (rb.top + rb.bottom) / 2 - cy);
-    return da - db;
-  });
-  const leaf = targets.filter(el => !targets.some(o => o !== el && el.contains(o)));
-  (leaf[0] || targets[0]).click();
-  return true;
-}
-"""
-
-
-def _close_modal(page):
-    for sel in ['button:has-text("Close")', 'text="Close"']:
-        try:
-            loc = page.locator(sel).first
-            if loc.count() and loc.is_visible():
-                loc.click(timeout=1500, force=True)
-                page.wait_for_timeout(250)
-                return
-        except Exception:
-            pass
-    try:
-        page.keyboard.press("Escape")
-        page.wait_for_timeout(250)
-    except Exception:
-        pass
-
-
-def scrape_browser(debug=False):
-    from playwright.sync_api import sync_playwright
-    feeds = []
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        page = browser.new_page(viewport={"width": 1400, "height": 900})
-        requests_log = []
-        page.on("response", lambda resp: requests_log.append(
-            f"{resp.request.resource_type} {resp.status} {resp.url}")
-            if resp.request.resource_type in ("xhr", "fetch") else None)
-        page.on("websocket", lambda ws: requests_log.append(f"websocket {ws.url}"))
-
-        page.goto(URL, wait_until="networkidle", timeout=90000)
-        page.wait_for_timeout(3000)
-
-        if debug:
-            raw = page.content()
-            with open("debug_page.html", "w", encoding="utf-8") as f:
-                f.write(raw)
-            hexkeys = set(re.findall(r'\b[0-9A-Fa-f]{16}\b', raw))
-            print(f"[debug] HTML الخام فيه {len(hexkeys)} شفرة 16-hex مختلفة")
-
-        add_unique(feeds, parse_text(page.inner_text("body")))
-        print(f"قبل فتح الكروت: {len(feeds)} نتيجة")
-
-        total_cards = page.evaluate(FIND_DETAILS_JS)
-        print(f"لقيت {total_cards} زر Details")
-
-        for idx in range(total_cards):
-            try:
-                _close_modal(page)
-                page.evaluate(FIND_DETAILS_JS)
-                btn = page.locator(f'[data-detidx="{idx}"]').first
-                if not btn.count():
-                    continue
-                btn.scroll_into_view_if_needed(timeout=4000)
-                btn.click(timeout=3000, force=True)
-                page.wait_for_timeout(700)
-
-                before_card = len(feeds)
-                add_unique(feeds, parse_text(page.inner_text("body")))
-
-                for s_num in range(1, 9):
-                    clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
-                    if not clicked:
-                        break
-                    page.wait_for_timeout(550)
-                    add_unique(feeds, parse_text(page.inner_text("body")))
-
-                print(f"  كارت {idx + 1}/{total_cards}: +{len(feeds) - before_card}")
-                _close_modal(page)
-            except Exception as e:
-                print(f"  كارت {idx + 1}/{total_cards}: فشل ({str(e)[:100]})")
-                _close_modal(page)
-
-        browser.close()
-        if debug:
-            with open("debug_requests.txt", "w", encoding="utf-8") as f:
-                f.write("\n".join(requests_log))
-            print(f"اتحفظ debug_requests.txt ({len(requests_log)} طلب)")
-    return feeds
-
-
-# ======================================================================
-# أدوات عامة
-# ======================================================================
 def load_seen():
-    """الفيدات اللي اتبعتت قبل كده. كل سطر: الشفرة|التردد|الـ ID (السطور القديمة اللي فيها شفرة بس بتتجاهل)."""
+    """الفيدات اللي اتبعتت قبل كده. كل سطر: الشفرة|التردد|الـ ID."""
     if not os.path.exists(DB_FILE):
         return set()
     with open(DB_FILE, "r", encoding="utf-8") as f:
@@ -257,7 +418,7 @@ def load_seen():
 
 def item_id(it):
     """هوية الفيد = الشفرة + التردد + الـ ID، عشان القنوات اللي بتشارك نفس الشفرة ماتضيعش."""
-    raw = re.sub(r'\s+', '', it["key"]).upper()
+    raw = re.sub(r"\s+", "", it["key"]).upper()
     return f"{raw}|{it['frequency']}|{it['id']}"
 
 
@@ -274,16 +435,9 @@ def update_json_file(new_data_list):
         json.dump(updated_data, f, ensure_ascii=False, indent=4)
 
 
-# ======================================================================
-# الموقع الأول: live-feed.net
-# ======================================================================
-def get_feeds():
+def get_feeds(debug=False):
     try:
-        try:
-            feeds = scrape_browser()
-        except Exception as e:  # Playwright مش متثبت أو الصفحة ما فتحتش
-            print(f"[live-feed] وضع المتصفح فشل ({e}) -> الوضع العادي (تاب 1 بس)")
-            feeds = scrape_static()
+        feeds = scrape(DEBUG_DIR if debug else None)
     except Exception as e:
         print(f"[live-feed] خطأ: {e}")
         return [], [], []
@@ -291,157 +445,46 @@ def get_feeds():
     seen = load_seen()
     messages, json_entries, new_keys = [], [], []
     for it in feeds:
-        raw_key = re.sub(r'\s+', '', it["key"]).upper()
-        ident = item_id(it)
-        if len(raw_key) == 16 and ident not in seen and ident not in new_keys:
-            new_keys.append(ident)
-            messages.append(
-                f"📡 Sat: {it['satellite']}\n📶 Freq: {it['frequency']}\n"
-                f"🆔 Id: {it['id']}\n🔑 CW: {it['key']}")
-            json_entries.append(it)
-    print(f"[live-feed] {len(feeds)} فيد، الجديد: {len(json_entries)}")
-    return messages, json_entries, new_keys
-
-
-# ======================================================================
-# الموقع التاني: قناة تلجرام https://t.me/s/Sports_on_Sat
-# ======================================================================
-DEFAULT_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-              '(KHTML, like Gecko) Chrome/124.0 Safari/537.36')
-TG_SPORTS_URL = "https://t.me/s/Sports_on_Sat"
-TG_SAT_RE = re.compile(r'^(.+?)\s+(\d{1,3}(?:\.\d+)?)\s*°?\s*([EWew])\s*$')
-TG_FREQ_RE = re.compile(r'^(\d{4,5})\s+([VHLRvhlr])\s+(\d{3,5})\b')
-TG_ID_RE = re.compile(r'^ID\s*[:\-]\s*(.+)$', re.IGNORECASE)
-TG_CW_RE = re.compile(r'^(?:CW|KEY|BISS)\s*[:\-]?\s*((?:[0-9A-Fa-f]{2}[\s:\-]*){7}[0-9A-Fa-f]{2})$', re.IGNORECASE)
-
-
-def parse_tg_sports_messages(texts):
-    entries = []
-    for raw_text in texts:
-        lines = [EMOJI_RE.sub("", ln).strip() for ln in raw_text.splitlines()]
-        lines = [ln for ln in lines if ln]
-
-        sat = "Unknown"
-        freq = "Unknown"
-        ch_id = "N/A"
-
-        for ln in lines:
-            m_sat = TG_SAT_RE.match(ln)
-            if m_sat:
-                deg = m_sat.group(2)
-                if "." not in deg:
-                    deg = f"{deg}.0"
-                sat = f"{m_sat.group(1).strip()} {deg}{m_sat.group(3).upper()}"
-                continue
-
-            m_freq = TG_FREQ_RE.match(ln)
-            if m_freq:
-                freq = f"{m_freq.group(1)} {m_freq.group(2).upper()} {m_freq.group(3)}"
-                continue
-
-            m_id = TG_ID_RE.match(ln)
-            if m_id:
-                ch_id = m_id.group(1).strip()
-                continue
-
-            m_cw = TG_CW_RE.match(ln)
-            if m_cw:
-                entries.append({
-                    "satellite": sat,
-                    "frequency": freq,
-                    "id": ch_id,
-                    "key": format_key(m_cw.group(1)),
-                })
-    return entries
-
-
-def get_sports_on_sat_feeds():
-    messages, json_entries, new_keys = [], [], []
-    seen = load_seen()
-
-    try:
-        scraper = cloudscraper.create_scraper(
-            browser={"browser": "chrome", "platform": "windows", "desktop": True}
-        )
-        headers = {"User-Agent": DEFAULT_UA, "Accept-Language": "en-US,en;q=0.9,ar;q=0.8"}
-        resp = scraper.get(TG_SPORTS_URL, headers=headers, timeout=30)
-        if resp.status_code != 200:
-            raise RuntimeError(f"فشل فتح القناة: status={resp.status_code}")
-
-        soup = BeautifulSoup(resp.text, "html.parser")
-        texts = []
-        for div in soup.select("div.tgme_widget_message_text"):
-            for br in div.find_all("br"):
-                br.replace_with("\n")
-            txt = div.get_text().strip()
-            if txt:
-                texts.append(txt)
-
-        parsed = parse_tg_sports_messages(texts)
-    except Exception as e:
-        print(f"[Sports_on_Sat] خطأ: {e}")
-        return [], [], []
-
-    for it in parsed:
         raw_key = re.sub(r"\s+", "", it["key"]).upper()
         ident = item_id(it)
         if len(raw_key) == 16 and ident not in seen and ident not in new_keys:
             new_keys.append(ident)
-            json_entries.append(it)
             messages.append(
                 f"📡 Sat: {it['satellite']}\n📶 Freq: {it['frequency']}\n"
                 f"🆔 Id: {it['id']}\n🔑 CW: {it['key']}"
             )
-
-    print(f"[Sports_on_Sat] الجديد: {len(json_entries)}")
+            json_entries.append(it)
+    print(f"[live-feed] {len(feeds)} فيد، الجديد: {len(json_entries)}")
+    if not feeds:
+        print("::warning::Forme: ما لقيتش أي شفرة من live-feed.net")
     return messages, json_entries, new_keys
 
 
-class _Tee:
-    """يطبع في الشاشة وفي run_log.txt في نفس الوقت."""
-    def __init__(self, *streams):
-        self.streams = streams
-
-    def write(self, data):
-        for st in self.streams:
-            st.write(data)
-            st.flush()
-
-    def flush(self):
-        for st in self.streams:
-            st.flush()
+def send_telegram(messages):
+    if not (TOKEN and CHAT_ID):
+        print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
+        return
+    for m in messages:
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                data={"chat_id": CHAT_ID, "text": m},
+                timeout=30,
+            )
+            if r.status_code != 200:
+                print(f"تلجرام رجّع {r.status_code}: {r.text[:120]}")
+        except Exception as e:
+            print(f"تلجرام: خطأ في الإرسال ({e})")
+        time.sleep(1)  # تأخير لتفادي حظر التلجرام
 
 
 if __name__ == "__main__":
-    log_file = open("run_log.txt", "w", encoding="utf-8")
-    sys.stdout = _Tee(sys.__stdout__, log_file)
-    try:
-        print(f"بدأ التشغيل: {time.strftime('%Y-%m-%d %H:%M:%S')} UTC")
-        print(f"BOT_TOKEN: {'موجود' if TOKEN else 'مش موجود'} | CHAT_ID: {'موجود' if CHAT_ID else 'مش موجود'}")
-        print(f"last_keys_list.txt: {len(load_seen())} فيد قديم محفوظ")
-        m1, j1, k1 = get_feeds()
-        m2, j2, k2 = get_sports_on_sat_feeds()
+    messages, json_entries, new_keys = get_feeds(debug="--debug" in sys.argv)
+    print(f"إجمالي الشفرات الجديدة: {len(new_keys)}")
 
-        all_msgs = m1 + m2
-        all_json = j1 + j2
-        all_keys = k1 + k2
-        print(f"إجمالي الشفرات الجديدة: {len(all_keys)}")
-
-        if all_keys:
-            with open(DB_FILE, "a", encoding="utf-8") as f:
-                for k in all_keys:
-                    f.write(k + "\n")
-            update_json_file(all_json)
-            if TOKEN and CHAT_ID:
-                s = cloudscraper.create_scraper()
-                for m in all_msgs:
-                    r = s.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                               data={"chat_id": CHAT_ID, "text": m})
-                    if r.status_code != 200:
-                        print(f"تلجرام رجّع {r.status_code}: {r.text[:120]}")
-                    time.sleep(1)  # تأخير لتفادي حظر التلجرام
-            else:
-                print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
-    finally:
-        sys.stdout = sys.__stdout__
-        log_file.close()
+    if new_keys:
+        with open(DB_FILE, "a", encoding="utf-8") as f:
+            for k in new_keys:
+                f.write(k + "\n")
+        update_json_file(json_entries)
+        send_telegram(messages)
