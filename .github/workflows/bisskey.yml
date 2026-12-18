@@ -2,7 +2,7 @@ name: Update Biss Keys
 
 on:
   schedule:
-    - cron: "4,14,24,34,44,54 * * * *"
+    - cron: "4,14,24,34,44,54 * * * *"   # كل 10 دقائق بعيد عن باقي الـ workflows
   workflow_dispatch:
 
 permissions:
@@ -30,13 +30,17 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Run Script
-        run: python bisskey.py --debug
+        run: |
+          python bisskey.py --debug
+          ls -la bisskeys.json || true
+          head -c 300 bisskeys.json || true
+          echo ""
 
       - name: Commit and Push
         if: always()
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -f "bisskeys.json" ]; then
             git add bisskeys.json
           fi
