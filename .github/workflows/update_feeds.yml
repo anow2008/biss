@@ -43,21 +43,28 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          
-          # بنضيف الملف اللي اتحدث
+
           git add feeds.json
-          
-          # بنختبر لو فيه تغيير فعلي في المحتوى عشان نتجنب الـ Commits الفاضية
           if git diff --staged --quiet; then
             echo "No changes in feeds.json, skipping commit."
-          else
-            git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
-            for i in 1 2 3; do
-              if git push origin main; then
-                exit 0
-              fi
-              echo "Push rejected, pulling latest changes and retrying ($i)..."
-              git pull --rebase --autostash origin main
-            done
-            git push origin main
+            exit 0
           fi
+
+          git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
+
+          for i in 1 2 3; do
+            if git push origin main; then
+              exit 0
+            fi
+            echo "Push rejected, syncing with origin/main (attempt $i)..."
+            git fetch origin main
+            git reset --soft origin/main
+            git add feeds.json
+            if git diff --staged --quiet; then
+              echo "Remote already has identical feeds.json"
+              exit 0
+            fi
+            git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
+          done
+
+          git push origin main
