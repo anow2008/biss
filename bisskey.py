@@ -1,6 +1,7 @@
+import json
+import os
 import re
 import sys
-import json
 import cloudscraper
 from bs4 import BeautifulSoup
 
@@ -8,8 +9,8 @@ URL = "https://live-feed.net/"
 OUT_FILE = "bisskeys.json"
 
 EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]')
-FREQ_LINE = re.compile(r'^(?:TP\s*)?(\d{5})\s*([VHLR])\s*(\d{4,5})$', re.IGNORECASE)
-KEY_LINE = re.compile(r'^(?:CW:?\s*)?((?:[0-9A-Fa-f]{2}\s+){7,15}[0-9A-Fa-f]{2})$')
+FREQ_LINE = re.compile(r'^(?:TP\s*)?(\d{4,5})\s*([VHLR])\s*(\d{3,5})$', re.IGNORECASE)
+KEY_LINE = re.compile(r'^(?:CW:?\s*)?((?:[0-9A-Fa-f]{2}[\s:\-]*){7,15}[0-9A-Fa-f]{2})$')
 SAT_LINE = re.compile(r'[\d.]+\s*°?\s*[EW](?:\s*[·•\-–|@]\s*.+)?$', re.IGNORECASE)
 BITRATE_RE = re.compile(r'\bM(?:bit|B)/s\b', re.IGNORECASE)
 FIELD_LABEL_RE = re.compile(
@@ -19,7 +20,7 @@ FIELD_LABEL_RE = re.compile(
 
 
 def format_key(raw_key):
-    clean = re.sub(r'\s+', '', raw_key).upper()
+    clean = re.sub(r'[^0-9A-Fa-f]', '', raw_key).upper()
     return " ".join(clean[i:i + 2] for i in range(0, len(clean), 2))
 
 
@@ -28,7 +29,7 @@ def _clean_line(s):
     return re.sub(r'\s{2,}', ' ', s)
 
 
-def parse_text(text):
+def parse_text(text, strict_bitrate=True):
     lines = [_clean_line(l) for l in (text or "").splitlines()]
     lines = [l for l in lines if l]
     items = []
@@ -63,8 +64,9 @@ def parse_text(text):
         if not freq or freq_idx is None:
             continue
 
-        if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 5, len(lines)))):
-            continue
+        if strict_bitrate:
+            if not any(BITRATE_RE.search(lines[x]) for x in range(freq_idx, min(i + 6, len(lines)))):
+                continue
 
         if not ch_id:
             for k in range(i - 1, max(i - 8, -1), -1):
@@ -73,11 +75,15 @@ def parse_text(text):
                     ch_id = cand
                     break
 
+        key_fmt = format_key(m.group(1))
+        if len(key_fmt.replace(" ", "")) not in (16, 32):
+            continue
+
         items.append({
             "satellite": sat or "Unknown",
             "frequency": freq,
             "id": ch_id or "N/A",
-            "key": format_key(m.group(1)),
+            "key": key_fmt,
         })
 
     return items
@@ -92,14 +98,15 @@ def add_unique(target, new_items):
 def scrape_static():
     scraper = cloudscraper.create_scraper(
         browser={'browser': 'chrome', 'platform': 'windows', 'desktop': True})
-    r = scraper.get(URL)
+    r = scraper.get(URL, timeout=30)
     if r.status_code != 200:
         raise RuntimeError(f"فشل الوصول للموقع: {r.status_code}")
     soup = BeautifulSoup(r.text, 'html.parser')
     text = soup.get_text(separator="\n")
     with open("debug_page.txt", "w", encoding="utf-8") as f:
         f.write(text)
-    return parse_text(text)
+    parsed = parse_text(text, strict_bitrate=True)
+    return parsed if parsed else parse_text(text, strict_bitrate=False)
 
 
 FIND_DETAILS_JS = r"""
@@ -171,17 +178,20 @@ def scrape_browser(debug=False):
             if resp.request.resource_type in ("xhr", "fetch") else None)
         page.on("websocket", lambda ws: requests_log.append(f"websocket {ws.url}"))
 
-        page.goto(URL, wait_until="networkidle", timeout=90000)
-        page.wait_for_timeout(3000)
+        page.goto(URL, wait_until="domcontentloaded", timeout=90000)
+        page.wait_for_timeout(4000)
 
+        body_initial = page.inner_text("body")
         if debug:
             raw = page.content()
             with open("debug_page.html", "w", encoding="utf-8") as f:
                 f.write(raw)
+            with open("debug_page.txt", "w", encoding="utf-8") as f:
+                f.write(body_initial)
             hexkeys = set(re.findall(r'\b[0-9A-Fa-f]{16}\b', raw))
             print(f"[debug] HTML الخام فيه {len(hexkeys)} شفرة 16-hex مختلفة")
 
-        add_unique(feeds, parse_text(page.inner_text("body")))
+        add_unique(feeds, parse_text(body_initial, strict_bitrate=True))
         print(f"قبل فتح الكروت: {len(feeds)} نتيجة")
 
         total_cards = page.evaluate(FIND_DETAILS_JS)
@@ -204,14 +214,14 @@ def scrape_browser(debug=False):
                         df.write(body_txt)
 
                 before_card = len(feeds)
-                add_unique(feeds, parse_text(body_txt))
+                add_unique(feeds, parse_text(body_txt, strict_bitrate=True))
 
                 for s_num in range(1, 9):
                     clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
                     if not clicked:
                         break
                     page.wait_for_timeout(550)
-                    add_unique(feeds, parse_text(page.inner_text("body")))
+                    add_unique(feeds, parse_text(page.inner_text("body"), strict_bitrate=True))
 
                 print(f"  كارت {idx + 1}/{total_cards}: +{len(feeds) - before_card}")
                 _close_modal(page)
@@ -219,12 +229,48 @@ def scrape_browser(debug=False):
                 print(f"  كارت {idx + 1}/{total_cards}: فشل ({str(e)[:100]})")
                 _close_modal(page)
 
+        if not feeds and body_initial:
+            relaxed = parse_text(body_initial, strict_bitrate=False)
+            add_unique(feeds, relaxed)
+            print(f"[fallback] parse_text بدون شرط bitrate رجّع: {len(feeds)}")
+
         browser.close()
         if debug:
             with open("debug_requests.txt", "w", encoding="utf-8") as f:
                 f.write("\n".join(requests_log))
             print(f"اتحفظ debug_requests.txt ({len(requests_log)} طلب)")
     return feeds
+
+
+def load_existing_json(path):
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+            return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def merge_feeds(new_feeds, old_feeds, limit=200):
+    merged = []
+    seen = set()
+    for it in (new_feeds + old_feeds):
+        if not isinstance(it, dict):
+            continue
+        ident = (
+            re.sub(r'\s+', '', str(it.get("key", ""))).upper(),
+            str(it.get("frequency", "")).strip(),
+            str(it.get("id", "")).strip(),
+        )
+        if ident in seen:
+            continue
+        seen.add(ident)
+        merged.append(it)
+        if len(merged) >= limit:
+            break
+    return merged
 
 
 class _Tee:
@@ -242,28 +288,35 @@ class _Tee:
 
 
 def main():
-    sys.stdout = _Tee(sys.__stdout__, open("run_log_bisskey.txt", "w", encoding="utf-8"))
+    log_fh = open("run_log_bisskey.txt", "w", encoding="utf-8")
+    sys.stdout = _Tee(sys.__stdout__, log_fh)
     static_only = "--static" in sys.argv
     debug = "--debug" in sys.argv
+    feeds = []
     try:
         if static_only:
-            print("[الوضع العادي] قد لا تظهر تفاصيل الشفرات المخفية داخل النوافذ")
+            print("[الوضع العادي] قراءة ثابتة")
             feeds = scrape_static()
         else:
             try:
                 feeds = scrape_browser(debug)
-            except ImportError:
-                print("خطأ: Playwright مش متثبت. ثبّته:")
-                print("  pip install playwright")
-                print("  playwright install --with-deps chromium")
-                sys.exit(1)
-    except Exception as e:
-        print(f"حدث خطأ: {e}")
-        return
-
-    with open(OUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(feeds, f, ensure_ascii=False, indent=4)
-    print(f"تم بنجاح! تم العثور على {len(feeds)} تردد.")
+            except Exception as e:
+                print(f"تحذير: المتصفح فشل ({e}) -> تجربة الوضع الثابت")
+                try:
+                    feeds = scrape_static()
+                except Exception as se:
+                    print(f"فشل الوضع الثابت أيضاً: {se}")
+    finally:
+        existing = load_existing_json(OUT_FILE)
+        if feeds:
+            final_data = merge_feeds(feeds, existing)
+            with open(OUT_FILE, "w", encoding="utf-8") as f:
+                json.dump(final_data, f, ensure_ascii=False, indent=4)
+            print(f"تم بنجاح! الجديد: {len(feeds)} | الإجمالي في {OUT_FILE}: {len(final_data)}")
+        else:
+            print(f"لم يتم العثور على شفرات جديدة؛ الإبقاء على {OUT_FILE} ({len(existing)} عنصر)")
+        sys.stdout = sys.__stdout__
+        log_fh.close()
 
 
 if __name__ == "__main__":
