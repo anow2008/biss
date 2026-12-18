@@ -10,7 +10,10 @@ OUT_FILE = "bisskeys.json"
 
 EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]')
 FREQ_LINE = re.compile(r'^(?:TP\s*)?(\d{4,5})\s*([VHLR])\s*(\d{3,5})$', re.IGNORECASE)
-KEY_LINE = re.compile(r'^(?:CW\s*[:\-]?\s*)?((?:[0-9A-Fa-f]{2}[\s:\-]*){6,15}[0-9A-Fa-f]{2})$', re.IGNORECASE)
+KEY_LINE = re.compile(
+    r'^(?:CW\s*[:\-]?\s*)?([0-9A-Fa-f]{2}(?:[\s:\-]+[0-9A-Fa-f]{2}){5,15})$',
+    re.IGNORECASE
+)
 SAT_LINE = re.compile(r'[\d.]+\s*°?\s*[EW](?:\s*[·•\-–|@]\s*.+)?$', re.IGNORECASE)
 BITRATE_RE = re.compile(r'\bM(?:bit|B)/s\b', re.IGNORECASE)
 FIELD_LABEL_RE = re.compile(
@@ -150,7 +153,9 @@ CLICK_SVC_BTN_JS = r"""
     return da - db;
   });
   const leaf = targets.filter(el => !targets.some(o => o !== el && el.contains(o)));
-  (leaf[0] || targets[0]).click();
+  const el = leaf[0] || targets[0];
+  el.scrollIntoView({block: 'center', inline: 'nearest'});
+  el.click();
   return true;
 }
 """
@@ -162,13 +167,13 @@ def _close_modal(page):
             loc = page.locator(sel).first
             if loc.count() and loc.is_visible():
                 loc.click(timeout=1500, force=True)
-                page.wait_for_timeout(250)
+                page.wait_for_timeout(300)
                 return
         except Exception:
             pass
     try:
         page.keyboard.press("Escape")
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(300)
     except Exception:
         pass
 
@@ -179,11 +184,20 @@ def _read_modal_or_body(page):
             loc = page.locator(sel).last
             if loc.count() and loc.is_visible():
                 txt = loc.inner_text(timeout=1500)
-                if txt and "CW" in txt:
+                if txt and ("CW" in txt or "Bitrate" in txt or "TP" in txt):
                     return txt
         except Exception:
             pass
     return page.inner_text("body")
+
+
+def _wait_modal_open(page, prev_body):
+    for _ in range(10):
+        page.wait_for_timeout(200)
+        cur = _read_modal_or_body(page)
+        if "Bitrate" in cur or "Last seen" in cur or cur != prev_body:
+            return cur
+    return _read_modal_or_body(page)
 
 
 def scrape_browser(debug=False):
@@ -221,24 +235,29 @@ def scrape_browser(debug=False):
                 btn = page.locator(f'[data-detidx="{idx}"]').first
                 if not btn.count():
                     continue
+                prev_body = page.inner_text("body")
                 btn.scroll_into_view_if_needed(timeout=4000)
-                btn.click(timeout=3000, force=True)
-                page.wait_for_timeout(850)
+                btn.click(timeout=3500, force=True)
 
-                body_txt = _read_modal_or_body(page)
+                modal_txt = _wait_modal_open(page, prev_body)
                 if idx == 0:
                     with open("debug_modal.txt", "w", encoding="utf-8") as df:
-                        df.write(body_txt)
+                        df.write(modal_txt)
 
                 before_card = len(feeds)
-                add_unique(feeds, parse_text(body_txt))
+                add_unique(feeds, parse_text(modal_txt))
 
                 for s_num in range(1, 9):
                     clicked = page.evaluate(CLICK_SVC_BTN_JS, str(s_num))
                     if not clicked:
                         break
-                    page.wait_for_timeout(650)
-                    add_unique(feeds, parse_text(_read_modal_or_body(page)))
+                    prev_svc = modal_txt
+                    for _ in range(6):
+                        page.wait_for_timeout(250)
+                        modal_txt = _read_modal_or_body(page)
+                        if modal_txt != prev_svc:
+                            break
+                    add_unique(feeds, parse_text(modal_txt))
 
                 print(f"  كارت {idx + 1}/{total_cards}: +{len(feeds) - before_card}")
                 _close_modal(page)
