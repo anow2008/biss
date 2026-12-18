@@ -18,7 +18,10 @@ EMOJI_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F]")
 
 # 16 خانة hex (8 بايت) - مسموح فواصل (مسافة / : / -) أو من غير فواصل خالص
 _KEY = r"(?<![0-9A-Fa-f])((?:[0-9A-Fa-f]{2}[ \t:\-]?){7}[0-9A-Fa-f]{2})(?![0-9A-Fa-f])"
-KEY_LABELED_RE = re.compile(r"(?:CW|BISS|KEY)[\s:\-]*" + _KEY, re.IGNORECASE)
+_KEY_ML = r"(?<![0-9A-Fa-f])((?:[0-9A-Fa-f]{2}[\s:\-]{0,3}){7}[0-9A-Fa-f]{2})(?![0-9A-Fa-f])"
+KEY_LABELED_RE = re.compile(r"(?:CW|BISS|KEY)[\s:\-]*" + _KEY_ML, re.IGNORECASE)
+KEY_ML_RE = re.compile(_KEY_ML)
+KEY_VALUE_RE = re.compile(r"\s*((?:[0-9A-Fa-f]{2}[\s:\-]?){7}[0-9A-Fa-f]{2})\s*")
 KEY_ANY_RE = re.compile(_KEY)
 KEY_ATTR_RE = re.compile(
     r"""(?:value|data-[\w-]+|content|title|aria-label)\s*=\s*["']\s*(?:CW[\s:\-]*)?"""
@@ -64,6 +67,11 @@ def extract_key(inner_text, text_content, html):
     m = KEY_ATTR_RE.search(html or "")
     if m:
         return format_key(m.group(1))
+    # آخر محاولة: أي 16 خانة hex في نص النافذة (لازم يكون فيها حرف A-F)، حتى لو على أسطر منفصلة
+    cands = {format_key(m.group(1)) for m in KEY_ML_RE.finditer(inner_text or "")
+             if re.search(r"[A-Fa-f]", m.group(1))}
+    if len(cands) == 1:
+        return cands.pop()
     return None
 
 
@@ -262,9 +270,58 @@ def _close_modal(page):
         pass
 
 
+SCROLL_MODAL_JS = r"""
+() => {
+  const root = document.querySelector('[data-lfmodal]');
+  if (!root) return;
+  [root, ...root.querySelectorAll('*')].forEach(e => {
+    if (e.scrollHeight > e.clientHeight + 5) e.scrollTop = e.scrollHeight;
+  });
+}
+"""
+
+REVEAL_JS = r"""
+() => {
+  const root = document.querySelector('[data-lfmodal]');
+  if (!root) return 0;
+  let n = 0;
+  root.querySelectorAll('button, [role="button"], a').forEach(b => {
+    const t = (b.innerText || b.getAttribute('aria-label') || '').trim();
+    if (/^(show|reveal|view|unlock|display)\b/i.test(t) || /show (key|cw)/i.test(t)) { b.click(); n++; }
+  });
+  return n;
+}
+"""
+
+
 def _read_modal(page):
     loc = page.locator("[data-lfmodal]").first
     return loc.evaluate(MODAL_DATA_JS)
+
+
+def _read_modal_wait(page, timeout_ms=5000):
+    """يقرأ النافذة ويستنى لحد ما الشفرة تظهر (لو بتتحمّل متأخر أو محتاجة scroll / زرار Show)."""
+    waited = 0
+    revealed = False
+    data, item = None, None
+    while True:
+        try:
+            page.evaluate(SCROLL_MODAL_JS)
+        except Exception:
+            pass
+        data = _read_modal(page)
+        item = parse_modal(data["inner"], data["content"], data["html"], data["title"])
+        if item or waited >= timeout_ms:
+            return data, item
+        if not revealed and waited >= 1000:
+            revealed = True
+            try:
+                if page.evaluate(REVEAL_JS):
+                    page.wait_for_timeout(400)
+            except Exception:
+                pass
+        page.wait_for_timeout(300)
+        waited += 300
 
 
 def _save_debug(debug_dir, name, data):
@@ -273,6 +330,64 @@ def _save_debug(debug_dir, name, data):
     os.makedirs(debug_dir, exist_ok=True)
     with open(os.path.join(debug_dir, name), "w", encoding="utf-8") as f:
         f.write(data)
+
+
+# ----------------------------------------------------------------------
+# خطة بديلة: لو الصفحة بتجيب البيانات من API (JSON) نقرأ الشفرة منه
+# ----------------------------------------------------------------------
+def _field(chain, name_re, want=(str, int, float)):
+    for d in chain:                      # الأقرب للشفرة الأول
+        for k, v in d.items():
+            if re.search(name_re, k, re.IGNORECASE) and isinstance(v, want) and not isinstance(v, bool):
+                if str(v).strip():
+                    return str(v).strip()
+    return None
+
+
+def _items_from_json(obj, chain=None, out=None):
+    chain = chain or []
+    out = [] if out is None else out
+    if isinstance(obj, dict):
+        here = [obj] + chain
+        for k, v in obj.items():
+            if isinstance(v, str) and re.search(r"cw|key|biss", k, re.IGNORECASE):
+                m = KEY_VALUE_RE.fullmatch(v)
+                if m:
+                    freq = _field(here, r"^(freq|frequency|tp|transponder)")
+                    fm = FREQ_RE.search(freq or "")
+                    if fm:
+                        freq = f"{fm.group(1)} {fm.group(2).upper()} {fm.group(3)}"
+                    else:
+                        pol = _field(here, r"^pol")
+                        sr = _field(here, r"^(sr|symbol)")
+                        freq = " ".join(x for x in (freq, (pol or "").upper(), sr) if x) or "N/A"
+                    out.append({
+                        "satellite": _field(here, r"sat", (str,)) or "Unknown",
+                        "frequency": freq,
+                        "id": _field(here, r"^(name|title|service|label|id)$", (str,)) or "N/A",
+                        "key": format_key(m.group(1)),
+                    })
+        for v in obj.values():
+            if isinstance(v, (dict, list)):
+                _items_from_json(v, here, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _items_from_json(v, chain, out)
+    return out
+
+
+
+def _launch(p):
+    args = ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
+    try:  # الـ headless الجديد (أقل عرضة لإن الموقع يكتشفه)
+        return p.chromium.launch(headless=True, channel="chromium", args=args)
+    except Exception:
+        return p.chromium.launch(headless=True, args=args)
+
+
+def _excerpt(text, n=25):
+    lines = [l.strip() for l in (text or "").splitlines() if l.strip()]
+    return "\n".join("      | " + l[:120] for l in lines[:n])
 
 
 def scrape(debug_dir=None):
@@ -286,10 +401,7 @@ def scrape(debug_dir=None):
         return 0
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
-        )
+        browser = _launch(p)
         ctx = browser.new_context(
             viewport={"width": 1400, "height": 900}, user_agent=UA, locale="en-US"
         )
@@ -298,15 +410,20 @@ def scrape(debug_dir=None):
         )
         page = ctx.new_page()
 
-        net_log = []
-        if debug_dir:
-            def on_response(resp):
-                try:
-                    if resp.request.resource_type in ("xhr", "fetch"):
-                        net_log.append(f"{resp.status} {resp.url}")
-                except Exception:
-                    pass
-            page.on("response", on_response)
+        net_log, api_json = [], []
+
+        def on_response(resp):
+            try:
+                if resp.request.resource_type not in ("xhr", "fetch"):
+                    return
+                net_log.append(f"{resp.status} {resp.url}")
+                body = resp.text()
+                if body.lstrip()[:1] in ("{", "[") and len(body) < 5_000_000:
+                    api_json.append((resp.url, json.loads(body)))
+            except Exception:
+                pass
+
+        page.on("response", on_response)
 
         page.goto(URL, wait_until="domcontentloaded", timeout=90000)
         try:
@@ -314,7 +431,7 @@ def scrape(debug_dir=None):
                 "() => /Details/i.test(document.body.innerText)", timeout=60000
             )
         except Exception:
-            print("تحذير: زر Details ما ظهرش خلال 60 ثانية")
+            print("تحذير: زر Details ما ظهرش خلال 60 ثانية (الموقع ممكن يكون حاجب السيرفر)")
         page.wait_for_timeout(2000)
 
         # تمرير للأسفل عشان أي أقسام بتتحمّل بالتدريج
@@ -332,6 +449,7 @@ def scrape(debug_dir=None):
 
         failed_saved = 0
         opened_fail = 0
+        no_key = 0
         for idx in range(total):
             try:
                 _close_modal(page)
@@ -346,18 +464,22 @@ def scrape(debug_dir=None):
                     continue
 
                 added = 0
-                data = _read_modal(page)
+                data, item = _read_modal_wait(page, 5000)
                 if debug_dir and idx == 0:
                     _save_debug(debug_dir, "modal_first.html", data["html"])
                     _save_debug(debug_dir, "modal_first.txt", data["inner"])
                     page.screenshot(path=os.path.join(debug_dir, "modal_first.png"))
 
-                item = parse_modal(data["inner"], data["content"], data["html"], data["title"])
                 added += add(item)
-                if not item and debug_dir and failed_saved < 2:
-                    failed_saved += 1
-                    _save_debug(debug_dir, f"no_key_{idx + 1}.txt", data["inner"])
-                    _save_debug(debug_dir, f"no_key_{idx + 1}.html", data["html"])
+                if not item:
+                    no_key += 1
+                    if no_key == 1:
+                        print("  النافذة اتفتحت بس ما لقيتش فيها شفرة. ده اللي مكتوب فيها:")
+                        print(_excerpt(data["inner"]))
+                    if debug_dir and failed_saved < 2:
+                        failed_saved += 1
+                        _save_debug(debug_dir, f"no_key_{idx + 1}.txt", data["inner"])
+                        _save_debug(debug_dir, f"no_key_{idx + 1}.html", data["html"])
 
                 m = SERVICES_RE.search(data["inner"])
                 n_services = min(int(m.group(2)), 16) if m else 1
@@ -378,8 +500,8 @@ def scrape(debug_dir=None):
                         page.wait_for_timeout(700)
                     page.wait_for_timeout(250)
                     page.evaluate(MODAL_JS)
-                    d = _read_modal(page)
-                    added += add(parse_modal(d["inner"], d["content"], d["html"], d["title"]))
+                    _, it2 = _read_modal_wait(page, 3000)
+                    added += add(it2)
 
                 print(f"  كارت {idx + 1}/{total}: +{added}")
                 _close_modal(page)
@@ -387,14 +509,25 @@ def scrape(debug_dir=None):
                 print(f"  كارت {idx + 1}/{total}: فشل ({str(e)[:100]})")
                 _close_modal(page)
 
+        # خطة بديلة: الشفرات من استجابات الـ API (JSON) لو الصفحة ما فيهاش شفرات
+        if not feeds and api_json:
+            for url, obj in api_json:
+                for it in _items_from_json(obj):
+                    add(it)
+            if feeds:
+                print(f"الشفرات اتقرت من الـ API بدل الصفحة: {len(feeds)}")
+
         if debug_dir:
             _save_debug(debug_dir, "requests.txt", "\n".join(net_log))
+            for i, (url, obj) in enumerate(api_json[:12]):
+                _save_debug(debug_dir, f"api_{i}.json",
+                            json.dumps({"url": url, "data": obj}, ensure_ascii=False)[:400000])
             _save_debug(debug_dir, "summary.json", json.dumps(
-                {"cards": total, "not_opened": opened_fail, "feeds": len(feeds)}, indent=2))
+                {"cards": total, "not_opened": opened_fail, "no_key": no_key,
+                 "feeds": len(feeds)}, indent=2))
         browser.close()
 
     return feeds
-
 
 # ======================================================================
 # السكربت نفسه
@@ -479,7 +612,7 @@ def send_telegram(messages):
 
 
 if __name__ == "__main__":
-    messages, json_entries, new_keys = get_feeds(debug="--debug" in sys.argv)
+    messages, json_entries, new_keys = get_feeds(debug=True)
     print(f"إجمالي الشفرات الجديدة: {len(new_keys)}")
 
     if new_keys:
