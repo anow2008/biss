@@ -1,1 +1,86 @@
-
+[
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11061 V 7200",
+        "id": "FRBEIN_ENC_10",
+        "key": "F6 72 EE 56 61 0D F1 FF"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11628 H 7500",
+        "id": "INTER CLEAN FC VERSAILLES",
+        "key": "BD FE 43 FE 2A CC D6 CC"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12656 H 9875",
+        "id": "FFBL Eintr.Frankfurt",
+        "key": "C1 81 2B EE 8A D1 61 8D"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12529 H 7200",
+        "id": "F512 OYONNAX main",
+        "key": "F5 12 47 4E 37 93 F1 BB"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12520 H 7200",
+        "id": "LNR UK USM/NICE",
+        "key": "AF 57 74 7B 33 99 3F 1B"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12510 H 7200",
+        "id": "TUN 009 MAIN",
+        "key": "C4 8C F4 65 D3 06 74 FE"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12593 V 7500",
+        "id": "F634/STRASBOURG/PRIVATIF MAIN",
+        "key": "CB DF E4 3F E2 AC CD 6C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11646 H 7200",
+        "id": "LK ENC 11",
+        "key": "0A EE 48 CF 46 5D 30 67"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11638 H 7200",
+        "id": "Fi11_GNVE",
+        "key": "BE FA 48 CF 46 5D 30 67"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11185 V 7200",
+        "id": "FRBEIN_ENC_04",
+        "key": "FE CE 34 3E E1 4D 87 FA"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11656 H 7500",
+        "id": "DEFAULT",
+        "key": "EE EB BA AE AE EA EB AF"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12630 V 7200",
+        "id": "Live Broadcasting Line 1",
+        "key": "13 57 AB 15 CD 24 68 59"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10971 V 4800",
+        "id": "TVP POL-32  ENC 1",
+        "key": "CA BB A2 68 BD CA E1 29"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12535 H 7500",
+        "id": "F489 PRIV MAIN",
+        "key": "EE FE 43 FE 2A CC D6 CC"
+    }
+]
