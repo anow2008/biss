@@ -1,80 +1,44 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11655 H 9875",
-        "id": "ITA 491 157E12 CLEAN",
-        "key": "CF 75 36 1A B5 23 47 7F"
+        "frequency": "11186 V 7200",
+        "id": "FRBEIN_ENC_04",
+        "key": "EE AE AE EE EE EE FE ED"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11643 H 9875",
-        "id": "ITA 491 157C12 DIRTY MAIN",
-        "key": "EE FA DE E3 EE EE EE EE"
+        "frequency": "11656 H 7500",
+        "id": "DEFAULT",
+        "key": "EC FC EE EE EF EE EA BE"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11025 V 4600",
-        "id": "",
-        "key": "1D 0C 55 24 EF 6C A3 65"
+        "frequency": "12594 H 7200",
+        "id": "CHL-CZE-PAR-BER",
+        "key": "AE C1 35 7A B1 5C D2 46"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11128 H 9875",
-        "id": "Service-1 CLEAN FEED",
-        "key": "C9 DD 3D 40 44 5D 9B 3C"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11140 H 9875",
-        "id": "DIRTY FEED",
-        "key": "C2 BF EC 8F 1B CB 62 29"
+        "frequency": "10971 V 4800",
+        "id": "TVP POL-32  ENC 1",
+        "key": "CA BB A2 68 BD CA E1 29"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11636 V 7200",
-        "id": "ITA315 A",
-        "key": "AA CA AD 3B E3 B9 0B 0D"
+        "frequency": "12535 H 7500",
+        "id": "F489 PRIV MAIN",
+        "key": "BD FE 43 FE 2A CC D6 CC"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11200 V 9875",
-        "id": "Fi11_GNVE",
-        "key": "AF CA 3B 47 7C EA 9F 00"
+        "frequency": "12544 H 7500",
+        "id": "FRBEIN_ENC_01",
+        "key": "EE CB DF E4 3F E2 AC CB"
     },
     {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "ESPN EMEA Service-6",
-        "key": "EE EA EC E6 EE CC 72 61"
-    },
-    {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "UFC Clean",
-        "key": "03 77 33 25 CF 23 CA C2"
-    },
-    {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "NHL Service-2",
-        "key": "20 D8 94 67 D3 92 39 82"
-    },
-    {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "NHL Service-1",
-        "key": "20 26 D8 94 67 D3 92 39"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "10970 V 4800",
-        "id": "POL-077 ENC-2",
-        "key": "AB BA 26 8B DC AE 12 9C"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12701 H 9875",
-        "id": "",
-        "key": "AE AD 35 2C 2E EE AE E2"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11628 H 7200",
+        "id": "ita390",
+        "key": "C2 85 C4 CD DC 26 C9 CB"
     }
 ]
