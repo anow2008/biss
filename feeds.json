@@ -1,21 +1,63 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12528 H 7200",
+        "id": "F512 OYONNAX main",
+        "key": "EE F5 12 47 4E 37 93 F1"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12520 H 7200",
+        "id": "LNR UK USM/NICE",
+        "key": "F5 77 47 B3 39 93 F1 BD"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12510 H 7200",
+        "id": "TUN 009 MAIN",
+        "key": "EE FE CE AA AA AE AE AE"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11186 V 7200",
+        "frequency": "12602 V 7500",
+        "id": "FRBEIN_ENC_02",
+        "key": "CB DF E4 3F E2 AC CD 6C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12593 V 7500",
+        "id": "F634/STRASBOURG/PRIVATIF MAIN",
+        "key": "AA FE AA 90 FE A3 FE 24"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11647 H 7200",
+        "id": "LK ENC 11",
+        "key": "FE C4 8C F4 65 D3 06 74"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11638 H 7200",
+        "id": "Fi11_GNVE",
+        "key": "0A EE 00 49 02 57 4F E6"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11185 V 7200",
         "id": "FRBEIN_ENC_04",
-        "key": "EE AE AE EE EE EE FE ED"
+        "key": "A2 EE EE EE AE EE EE EF"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11656 H 7500",
         "id": "DEFAULT",
-        "key": "EC FC EE EE EF EE EA BE"
+        "key": "FA BD FE 43 FE 2A CC D6"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12594 H 7200",
-        "id": "CHL-CZE-PAR-BER",
-        "key": "AE C1 35 7A B1 5C D2 46"
+        "frequency": "12630 V 7200",
+        "id": "Live Broadcasting Line 1",
+        "key": "13 57 AB 15 CD 24 68 59"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
@@ -28,12 +70,6 @@
         "frequency": "12535 H 7500",
         "id": "F489 PRIV MAIN",
         "key": "BD FE 43 FE 2A CC D6 CC"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12544 H 7500",
-        "id": "FRBEIN_ENC_01",
-        "key": "EE CB DF E4 3F E2 AC CB"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
