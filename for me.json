@@ -1,1 +1,206 @@
-[]
+[
+    {
+        "satellite": "7.0°E · Eutelsat 7C",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "7.0°E · Eutelsat 7C",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "7.0°E · Eutelsat 7C",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11040 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11046 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11052 H 4938",
+        "id": "EBU 3 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11059 H 7200",
+        "id": "IMG 1 EU",
+        "key": "B7 E0 9A 31 7D 7D 24 1E"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11200 V 9875",
+        "id": "Fi11_GNVE",
+        "key": "A3 B4 77 CE A9 F0 01 9A"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11636 V 7200",
+        "id": "ITA315 A",
+        "key": "AA D3 BE 3B 90 B0 DF 1F"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11643 H 9875",
+        "id": "ITA 491 157C12 DIRTY MAIN",
+        "key": "E5 5F 45 89 AF 32 AB 8C"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "11655 H 9875",
+        "id": "ITA 491 157E12 CLEAN",
+        "key": "F7 53 61 AB 52 34 77 FD"
+    },
+    {
+        "satellite": "13.0°E · Hotbird 13F/13G",
+        "frequency": "12679 H 7200",
+        "id": "ENC 1",
+        "key": "BB CD 54 DC 51 CA AD C8"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11128 H 9875",
+        "id": "Service-1 CLEAN FEED",
+        "key": "9D D3 D0 40 44 5D 9B 3C"
+    },
+    {
+        "satellite": "16.0°E · Eutelsat 16D",
+        "frequency": "11140 H 9875",
+        "id": "DIRTY FEED",
+        "key": "2B FE C8 F1 BC B6 22 94"
+    },
+    {
+        "satellite": "Asiasat-5 100.5E",
+        "frequency": "3966 V 7119",
+        "id": "BT_SES_20_SDI (SES)",
+        "key": "12 43 CC 21 DC 24 11 11"
+    },
+    {
+        "satellite": "Hot Bird 13.0E",
+        "frequency": "11059 H 7199",
+        "id": "MACCABI RAPYD TEL AVIV vs ZALGIRIS KAUNAS_MAIN",
+        "key": "F9 C2 92 4D 5A AB C3 C8"
+    },
+    {
+        "satellite": "Unknown",
+        "frequency": "12555 H 7200",
+        "id": "E 095 MAIN",
+        "key": "AB BA 15 7A 12 20 26 58"
+    },
+    {
+        "satellite": "Asiasat-5 100.5E",
+        "frequency": "4124 H 7200",
+        "id": "Poolfeed: SRT to Gal 19",
+        "key": "DA 54 F3 21 3F C2 65 66"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "11618 V 8460",
+        "id": "POL-058_ch1",
+        "key": "38 31 3C A5 0E 1E 9E CA"
+    },
+    {
+        "satellite": "Arabsat 30.5E",
+        "frequency": "11094 V 3598",
+        "id": "N/A",
+        "key": "DE DF AF 6C C0 FE 02 C0"
+    },
+    {
+        "satellite": "Badr 5/7/8 26.0E",
+        "frequency": "12632 V 4201",
+        "id": "EGY023_Main (Service Provider)",
+        "key": "DE DF AF 6C C0 FE 02 C0"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "11634 V 9600",
+        "id": "E336 Via 1",
+        "key": "11 5A C1 2C 34 58 A1 2D"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "11210 V 9600",
+        "id": "M3SATCOM FEED A",
+        "key": "21 4C 1A 87 23 C1 A2 86"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "11615 H 9600",
+        "id": "G22 via 2",
+        "key": "11 5A C1 2C 34 58 A1 2D"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "11087 V 7200",
+        "id": "E115 G65 Via 1",
+        "key": "13 11 AA CE CC 20 23 0F"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "10836 V 7200",
+        "id": "POL-90a",
+        "key": "12 12 20 44 26 A1 D5 9C"
+    },
+    {
+        "satellite": "Hotbird 13.0E",
+        "frequency": "10847 H 7200",
+        "id": "BB Frankfurt-London",
+        "key": "EC CE 12 CC 15 AA AA 69"
+    },
+    {
+        "satellite": "Unknown",
+        "frequency": "10969 H 7500",
+        "id": "QAT_030_2",
+        "key": "A4 06 42 EC 0D 41 75 C3"
+    },
+    {
+        "satellite": "CW: 25 6B FA 8A CD 57 4A 6.0E",
+        "frequency": "11667 H 6666",
+        "id": "WDL Doha WF",
+        "key": "A4 06 42 EC 0D 41 75 C3"
+    },
+    {
+        "satellite": "G-Sat 83.0E",
+        "frequency": "4010 V 7200",
+        "id": "ILT20 M LEAGUE",
+        "key": "26 88 8A 38 72 4D D2 91"
+    },
+    {
+        "satellite": "Hot Bird 13.0E",
+        "frequency": "11108 H 7200",
+        "id": "ATROMITOS VS AEK",
+        "key": "9F 37 FD D3 16 FB 84 95"
+    },
+    {
+        "satellite": "Hot Bird 13.0E",
+        "frequency": "10809 H 7200",
+        "id": "SLQ-008 Main",
+        "key": "22 66 AB 33 EA 20 26 30"
+    },
+    {
+        "satellite": "Hot Bird 13.0E",
+        "frequency": "12552 H 7200",
+        "id": "*unnamed-1*",
+        "key": "16 12 CA F2 BA 20 26 00"
+    },
+    {
+        "satellite": "Hot Bird 13.0E",
+        "frequency": "10800 H 7200",
+        "id": "CZE-012-BCL_Pardubice-Utena",
+        "key": "15 44 FF 58 45 A1 2C 12"
+    }
+]
