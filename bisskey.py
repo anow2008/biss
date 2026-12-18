@@ -231,15 +231,29 @@ def scrape_browser(debug=False):
                 if not btn.count():
                     continue
                 btn.scroll_into_view_if_needed(timeout=4000)
-                btn.click(timeout=3500, force=True)
+                try:
+                    btn.click(timeout=3500)
+                except Exception:
+                    btn.click(timeout=3500, force=True)
 
                 opened = False
                 modal_txt = ""
-                for _ in range(12):
+                for _ in range(14):
                     page.wait_for_timeout(250)
                     opened, modal_txt = _get_modal_text(page)
                     if opened:
                         break
+
+                if not opened:
+                    page.evaluate(
+                        "el => el && el.click()",
+                        btn.element_handle(),
+                    )
+                    for _ in range(8):
+                        page.wait_for_timeout(250)
+                        opened, modal_txt = _get_modal_text(page)
+                        if opened:
+                            break
 
                 if idx == 0 and debug:
                     with open("debug_modal.txt", "w", encoding="utf-8") as df:
