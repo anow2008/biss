@@ -31,7 +31,7 @@ jobs:
           playwright install --with-deps chromium
 
       - name: Run Script
-        run: python bisskey.py --debug
+        run: python live_feed.py --debug
 
       - name: Commit and Push
         run: |
