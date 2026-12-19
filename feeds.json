@@ -1,6 +1,90 @@
 [
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12512 V 7200",
+        "id": "ENFUSION",
+        "key": "C8 F1 E6 9F B4 D2 93 19"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12648 H 7200",
+        "id": "ITA 452 MAIN san marino",
+        "key": "A1 B2 C3 16 D4 E1 AA 5F"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11190 H 7200",
+        "id": "F-510 PL OL main",
+        "key": "AD BA 11 78 12 EF BB BC"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11079 V 7200",
+        "id": "Fi14_GNVE",
+        "key": "7A 51 6E 39 CC 3A 44 4A"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10974 V 9600",
+        "id": "TVP POL-32  ENC 1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11143 H 4938",
+        "id": "HUN-013 Line 1",
+        "key": "DB 2A F1 F6 48 05 C9 16"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11136 H 7200",
+        "id": "MRC006A Main",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11634 V 9875",
+        "id": "D535_156E12_Leipzig_Basis_1",
+        "key": "26 33 AF 08 7B 67 9B 7D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11194 V 7200",
+        "id": "CC101",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11185 V 7200",
+        "id": "GVA_Fi07",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12698 H 7120",
+        "id": "Pitch Prem Rugby Nhampton v exeter",
+        "key": "B4 B7 12 7D C2 66 77 9F"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11647 H 7200",
+        "id": "GVA_Fi04",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11617 H 7200",
+        "id": "Service1",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10801 H 7200",
+        "id": "ASTERAS VS PAOK",
+        "key": "57 74 F7 C2 31 7D DC 8A"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "12598 V 5000",
         "id": "VASAS-LPSC",
         "key": "13 57 AB 15 CD 24 68 59"
@@ -208,6 +292,12 @@
         "frequency": "12656 H 9875",
         "id": "FFBL FC KÃln",
         "key": "19 12 BB E6 ED 20 12 1F"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11628 H 8460",
+        "id": "POL-040-POLSAT",
+        "key": "64 27 0D 98 72 8D 9A 99"
     },
     {
         "satellite": "Eutelsat 7C @ 7.0°E",
