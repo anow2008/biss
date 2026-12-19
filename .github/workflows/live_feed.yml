@@ -1,4 +1,4 @@
-name: update-live-feed
+name: live-feed
 
 on:
   schedule:
