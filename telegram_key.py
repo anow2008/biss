@@ -133,14 +133,10 @@ def ocr_key_from_image(image_url, headers):
 
 def parse_sat_data(text, image_url=None, headers=None):
   matched_str, formatted_key = extract_key_from_text(text)
-  source = "text"
-  ocr_raw = None
 
   # لو الشفرة مش في النص، نحاول استخراجها من الصورة
   if not formatted_key and image_url:
-    formatted_key, ocr_raw = ocr_key_from_image(image_url, headers or {})
-    if formatted_key:
-      source = "ocr"
+    formatted_key, _ = ocr_key_from_image(image_url, headers or {})
 
   if not formatted_key:
     return None
@@ -182,11 +178,8 @@ def parse_sat_data(text, image_url=None, headers=None):
         "satellite": sat,
         "frequency": freq,
         "id": cid,
-        "telegram_key": formatted_key,
-        "source": source,
+        "key": formatted_key,
     }
-    if ocr_raw:
-      record["ocr_sample"] = ocr_raw[:120]
     return record
   except Exception:
     return None
@@ -236,9 +229,8 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
       image_url = extract_image_url(msg)
 
       data = parse_sat_data(content, image_url=image_url, headers=headers)
-      if data and data["telegram_key"] not in seen_keys:
-        seen_keys.add(data["telegram_key"])
-        data["post"] = data_post
+      if data and data["key"] not in seen_keys:
+        seen_keys.add(data["key"])
         database.append(data)
 
     if not page_post_ids:
