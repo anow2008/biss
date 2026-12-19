@@ -2,9 +2,7 @@ import json
 import os
 import re
 import sys
-import time
 
-import requests
 from playwright.sync_api import sync_playwright
 
 URL = "https://live-feed.net/"
@@ -572,92 +570,27 @@ def scrape(debug_dir=None):
 # ======================================================================
 # السكربت نفسه
 # ======================================================================
-# الإعدادات من Secrets
-TOKEN = os.getenv("BOT_TOKEN")
-CHAT_ID = os.getenv("CHAT_ID")
-
-DB_FILE = "last_keys_list.txt"
-JSON_FILE = "for me.json"
-DEBUG_DIR = os.path.join("debug", "forme")  # بيتحط في .gitignore ومش بيتعمله commit
+OUT_FILE = "bisskeys.json"
+DEBUG_DIR = os.path.join("debug", "bisskey")  # بيتحط في .gitignore ومش بيتعمله commit
 
 
-def load_seen():
-    """الفيدات اللي اتبعتت قبل كده. كل سطر: الشفرة|التردد|الـ ID."""
-    if not os.path.exists(DB_FILE):
-        return set()
-    with open(DB_FILE, "r", encoding="utf-8") as f:
-        return {line.strip() for line in f if "|" in line}
-
-
-def item_id(it):
-    """هوية الفيد = الشفرة + التردد + الـ ID، عشان القنوات اللي بتشارك نفس الشفرة ماتضيعش."""
-    raw = re.sub(r"\s+", "", it["key"]).upper()
-    return f"{raw}|{it['frequency']}|{it['id']}"
-
-
-def update_json_file(new_data_list):
-    current_data = []
-    if os.path.exists(JSON_FILE):
-        try:
-            with open(JSON_FILE, "r", encoding="utf-8") as f:
-                current_data = json.load(f)
-        except Exception:
-            current_data = []
-    updated_data = (new_data_list + current_data)[:100]
-    with open(JSON_FILE, "w", encoding="utf-8") as f:
-        json.dump(updated_data, f, ensure_ascii=False, indent=4)
-
-
-def get_feeds(debug=False):
+def main():
+    debug = True  # بيحفظ ملفات التشخيص في debug/bisskey دايماً
     try:
         feeds = scrape(DEBUG_DIR if debug else None)
     except Exception as e:
-        print(f"[live-feed] خطأ: {e}")
-        return [], [], []
-
-    seen = load_seen()
-    messages, json_entries, new_keys = [], [], []
-    for it in feeds:
-        raw_key = re.sub(r"\s+", "", it["key"]).upper()
-        ident = item_id(it)
-        if len(raw_key) == 16 and ident not in seen and ident not in new_keys:
-            new_keys.append(ident)
-            messages.append(
-                f"📡 Sat: {it['satellite']}\n📶 Freq: {it['frequency']}\n"
-                f"🆔 Id: {it['id']}\n🔑 CW: {it['key']}"
-            )
-            json_entries.append(it)
-    print(f"[live-feed] {len(feeds)} فيد، الجديد: {len(json_entries)}")
-    if not feeds:
-        print("::warning::Forme: ما لقيتش أي شفرة من live-feed.net")
-    return messages, json_entries, new_keys
-
-
-def send_telegram(messages):
-    if not (TOKEN and CHAT_ID):
-        print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
+        print(f"::warning::bisskey: حدث خطأ: {e}")
         return
-    for m in messages:
-        try:
-            r = requests.post(
-                f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-                data={"chat_id": CHAT_ID, "text": m},
-                timeout=30,
-            )
-            if r.status_code != 200:
-                print(f"تلجرام رجّع {r.status_code}: {r.text[:120]}")
-        except Exception as e:
-            print(f"تلجرام: خطأ في الإرسال ({e})")
-        time.sleep(1)  # تأخير لتفادي حظر التلجرام
+
+    if not feeds:
+        # ما نمسحش الملف القديم لو القراءة فشلت
+        print("::warning::bisskey: ما لقيتش أي شفرة - الملف القديم اتساب زي ما هو (شوف فولدر debug/bisskey)")
+        return
+
+    with open(OUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(feeds, f, ensure_ascii=False, indent=4)
+    print(f"تم بنجاح! تم العثور على {len(feeds)} تردد.")
 
 
 if __name__ == "__main__":
-    messages, json_entries, new_keys = get_feeds(debug=True)
-    print(f"إجمالي الشفرات الجديدة: {len(new_keys)}")
-
-    if new_keys:
-        with open(DB_FILE, "a", encoding="utf-8") as f:
-            for k in new_keys:
-                f.write(k + "\n")
-        update_json_file(json_entries)
-        send_telegram(messages)
+    main()
