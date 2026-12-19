@@ -1,5 +1,17 @@
 [
     {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "11256 H 7200",
+        "id": "URC",
+        "key": "1E 83 F2 93 CA 53 9D BA"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12612 H 7200",
+        "id": "EGY023_Main",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11623 V 9875",
         "id": "SUI 066 MAIN 1",
@@ -13,21 +25,9 @@
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12510 H 7200",
-        "id": "TUN 009 BACKUP",
-        "key": "FF 35 44 78 B6 06 7C 38"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "12656 H 9875",
         "id": "FFBL FC KÃln",
         "key": "19 12 BB E6 ED 20 12 1F"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11075 V 9875",
-        "id": "ITA 491 128C12 CLEAN",
-        "key": "D4 BD D0 61 22 76 E0 78"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
@@ -37,32 +37,26 @@
     },
     {
         "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "ESPN EMEA Service-6",
         "key": "C7 26 18 05 93 84 81 98"
     },
     {
         "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "UFC Clean",
-        "key": "17 73 32 5C F2 3C AC 2A"
+        "key": "77 33 25 CF 23 CA C2 AF"
     },
     {
         "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10763 H 30000",
+        "frequency": "10762 H 30000",
         "id": "NHL Service-2",
-        "key": "D8 94 67 D3 92 39 82 4D"
+        "key": "D8 94 67 D3 92 39 82 40"
     },
     {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12519 H 7200",
-        "id": "TVS UE1 HD Sendeweg1",
-        "key": "6A 66 4A 1A 7A 4A 84 48"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11164 H 9875",
-        "id": "DIRTY FEED",
-        "key": "44 D7 82 9D A8 10 C8 80"
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "key": "6D 89 46 7D 39 23 98 24"
     }
 ]
