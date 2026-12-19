@@ -2,7 +2,9 @@ import json
 import os
 import re
 import sys
+import time
 
+import requests
 from playwright.sync_api import sync_playwright
 
 URL = "https://live-feed.net/"
@@ -375,6 +377,20 @@ def _items_from_json(obj, chain=None, out=None):
 
 
 
+def gh_note(title, msg, limit=1800):
+    """بيكتب رسالة تشخيص تظهر في صفحة الـ run (Annotations) على GitHub Actions."""
+    msg = re.sub(r"\s*\n\s*", " ⏎ ", str(msg)).strip()[:limit]
+    msg = msg.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+    print(f"::warning title={title}::{msg}")
+
+
+def _html_around_cw(html, width=700):
+    i = (html or "").find("CW")
+    if i < 0:
+        return "مفيش كلمة CW خالص في HTML النافذة"
+    return html[max(0, i - 150): i + width]
+
+
 def _launch(p):
     args = ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
     try:  # الـ headless الجديد (أقل عرضة لإن الموقع يكتشفه)
@@ -448,6 +464,7 @@ def scrape(debug_dir=None):
         failed_saved = 0
         opened_fail = 0
         no_key = 0
+        diag_first = False
         for idx in range(total):
             try:
                 _close_modal(page)
@@ -469,6 +486,10 @@ def scrape(debug_dir=None):
                     page.screenshot(path=os.path.join(debug_dir, "modal_first.png"))
 
                 added += add(item)
+                if not diag_first:
+                    diag_first = True
+                    gh_note("DIAG modal text", _excerpt(data["inner"], 60).replace("      | ", ""))
+                    gh_note("DIAG modal html around CW", _html_around_cw(data["html"]))
                 if not item:
                     no_key += 1
                     if no_key == 1:
@@ -515,6 +536,27 @@ def scrape(debug_dir=None):
             if feeds:
                 print(f"الشفرات اتقرت من الـ API بدل الصفحة: {len(feeds)}")
 
+        # تشخيص: الصفحة نفسها + زرار Settings + الطلبات
+        try:
+            body_before = page.evaluate("document.body.innerText")
+            gh_note("DIAG summary",
+                    f"title={page.title()!r} cards={total} not_opened={opened_fail} "
+                    f"no_key={no_key} feeds={len(feeds)} xhr={len(net_log)} | page: {body_before[:350]}")
+            _close_modal(page)
+            s = page.get_by_text("Settings", exact=True).first
+            if s.count():
+                s.click(timeout=3000, force=True)
+                page.wait_for_timeout(800)
+                body_after = page.evaluate("document.body.innerText")
+                old_lines = set(body_before.splitlines())
+                new_lines = [l.strip() for l in body_after.splitlines() if l.strip() and l not in old_lines]
+                gh_note("DIAG settings", "\n".join(new_lines[:50]) or "(مفيش نص جديد بعد الضغط على Settings)")
+                if debug_dir:
+                    page.screenshot(path=os.path.join(debug_dir, "settings.png"))
+            gh_note("DIAG requests", "\n".join(net_log[:15]) or "(مفيش طلبات xhr/fetch)")
+        except Exception as e:
+            gh_note("DIAG error", str(e)[:300])
+
         if debug_dir:
             _save_debug(debug_dir, "requests.txt", "\n".join(net_log))
             for i, (url, obj) in enumerate(api_json[:12]):
@@ -530,27 +572,92 @@ def scrape(debug_dir=None):
 # ======================================================================
 # السكربت نفسه
 # ======================================================================
-OUT_FILE = "bisskeys.json"
-DEBUG_DIR = os.path.join("debug", "bisskey")  # بيتحط في .gitignore ومش بيتعمله commit
+# الإعدادات من Secrets
+TOKEN = os.getenv("BOT_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
+
+DB_FILE = "last_keys_list.txt"
+JSON_FILE = "for me.json"
+DEBUG_DIR = os.path.join("debug", "forme")  # بيتحط في .gitignore ومش بيتعمله commit
 
 
-def main():
-    debug = True  # بيحفظ ملفات التشخيص في debug/bisskey دايماً
+def load_seen():
+    """الفيدات اللي اتبعتت قبل كده. كل سطر: الشفرة|التردد|الـ ID."""
+    if not os.path.exists(DB_FILE):
+        return set()
+    with open(DB_FILE, "r", encoding="utf-8") as f:
+        return {line.strip() for line in f if "|" in line}
+
+
+def item_id(it):
+    """هوية الفيد = الشفرة + التردد + الـ ID، عشان القنوات اللي بتشارك نفس الشفرة ماتضيعش."""
+    raw = re.sub(r"\s+", "", it["key"]).upper()
+    return f"{raw}|{it['frequency']}|{it['id']}"
+
+
+def update_json_file(new_data_list):
+    current_data = []
+    if os.path.exists(JSON_FILE):
+        try:
+            with open(JSON_FILE, "r", encoding="utf-8") as f:
+                current_data = json.load(f)
+        except Exception:
+            current_data = []
+    updated_data = (new_data_list + current_data)[:100]
+    with open(JSON_FILE, "w", encoding="utf-8") as f:
+        json.dump(updated_data, f, ensure_ascii=False, indent=4)
+
+
+def get_feeds(debug=False):
     try:
         feeds = scrape(DEBUG_DIR if debug else None)
     except Exception as e:
-        print(f"::warning::bisskey: حدث خطأ: {e}")
-        return
+        print(f"[live-feed] خطأ: {e}")
+        return [], [], []
 
+    seen = load_seen()
+    messages, json_entries, new_keys = [], [], []
+    for it in feeds:
+        raw_key = re.sub(r"\s+", "", it["key"]).upper()
+        ident = item_id(it)
+        if len(raw_key) == 16 and ident not in seen and ident not in new_keys:
+            new_keys.append(ident)
+            messages.append(
+                f"📡 Sat: {it['satellite']}\n📶 Freq: {it['frequency']}\n"
+                f"🆔 Id: {it['id']}\n🔑 CW: {it['key']}"
+            )
+            json_entries.append(it)
+    print(f"[live-feed] {len(feeds)} فيد، الجديد: {len(json_entries)}")
     if not feeds:
-        # ما نمسحش الملف القديم لو القراءة فشلت
-        print("::warning::bisskey: ما لقيتش أي شفرة - الملف القديم اتساب زي ما هو (شوف فولدر debug/bisskey)")
-        return
+        print("::warning::Forme: ما لقيتش أي شفرة من live-feed.net")
+    return messages, json_entries, new_keys
 
-    with open(OUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(feeds, f, ensure_ascii=False, indent=4)
-    print(f"تم بنجاح! تم العثور على {len(feeds)} تردد.")
+
+def send_telegram(messages):
+    if not (TOKEN and CHAT_ID):
+        print("BOT_TOKEN/CHAT_ID مش موجودين، مفيش إرسال لتلجرام")
+        return
+    for m in messages:
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                data={"chat_id": CHAT_ID, "text": m},
+                timeout=30,
+            )
+            if r.status_code != 200:
+                print(f"تلجرام رجّع {r.status_code}: {r.text[:120]}")
+        except Exception as e:
+            print(f"تلجرام: خطأ في الإرسال ({e})")
+        time.sleep(1)  # تأخير لتفادي حظر التلجرام
 
 
 if __name__ == "__main__":
-    main()
+    messages, json_entries, new_keys = get_feeds(debug=True)
+    print(f"إجمالي الشفرات الجديدة: {len(new_keys)}")
+
+    if new_keys:
+        with open(DB_FILE, "a", encoding="utf-8") as f:
+            for k in new_keys:
+                f.write(k + "\n")
+        update_json_file(json_entries)
+        send_telegram(messages)
