@@ -1,0 +1,63 @@
+name: Telegram Key
+
+on:
+  schedule:
+    # تعديل الدقائق لتبدأ من الدقيقة 1 وتتكرر كل 5 دقائق (1, 6, 11, 16...) 
+    # ده بيقلل احتمالية التأخير بسبب ضغط السيرفرات في المواعيد "المستديرة"
+    - cron: '1,6,11,16,21,26,31,36,41,46,51,56 * * * *'
+  workflow_dispatch: # عشان تقدر تشغله يدوي للتجربة
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-satellite-feeds-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Tesseract OCR
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 Pillow pytesseract
+
+      - name: Run scraper
+        run: python telegram_key.py
+
+      - name: Commit and push changes
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          
+          # بنضيف الملف اللي اتحدث
+          git add feeds.json
+          
+          # بنختبر لو فيه تغيير فعلي في المحتوى عشان نتجنب الـ Commits الفاضية
+          if git diff --staged --quiet; then
+            echo "No changes in feeds.json, skipping commit."
+          else
+            git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
+            for i in 1 2 3; do
+              if git push origin main; then
+                exit 0
+              fi
+              echo "Push rejected, pulling latest changes and retrying ($i)..."
+              git pull --rebase --autostash origin main
+            done
+            git push origin main
+          fi
