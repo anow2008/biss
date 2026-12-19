@@ -1,3 +1,4 @@
+import datetime as dt
 import hashlib
 import io
 import json
@@ -244,7 +245,31 @@ def needs_ocr(content, image_url):
   )
 
 
-def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
+def day_cutoff(days=1):
+  """بداية اليوم بتوقيت القاهرة (days=1 يعني النهارده بس)."""
+  try:
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo("Africa/Cairo")
+  except Exception:
+    tz = dt.timezone(dt.timedelta(hours=2))
+  now = dt.datetime.now(tz)
+  start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+  return start - dt.timedelta(days=days - 1)
+
+
+def post_time(msg):
+  tag = msg.find("a", class_="tgme_widget_message_date")
+  t = tag.find("time") if tag else None
+  if not t or not t.get("datetime"):
+    return None
+  try:
+    return dt.datetime.fromisoformat(t["datetime"])
+  except ValueError:
+    return None
+
+
+def run_scraper(channel="live_sat_feeds", max_pages=40, delay=1.0, days=1):
   base_url = f"https://t.me/s/{channel}"
   headers = {
       "User-Agent": (
@@ -252,15 +277,17 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
       )
   }
 
+  cutoff = day_cutoff(days)
   old_cache = load_cache()
   new_cache = {}
   database = []
   seen_ids = set()
   seen_posts = set()
-  after_id = None
+  before_id = None
 
   for _ in range(max_pages):
-    url = f"{base_url}?after={after_id}" if after_id else base_url
+    # before = البوستات الأقدم من الرقم ده (بنرجع للورا صفحة صفحة)
+    url = f"{base_url}?before={before_id}" if before_id else base_url
     try:
       response = requests.get(url, headers=headers, timeout=20)
       response.raise_for_status()
@@ -273,6 +300,7 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
       break
 
     page_post_ids = []
+    page_times = []
     for msg in reversed(messages):
       data_post = msg.get("data-post", "")
       if data_post in seen_posts:
@@ -284,6 +312,12 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
           page_post_ids.append(int(data_post.split("/")[-1]))
         except ValueError:
           pass
+
+      posted = post_time(msg)
+      if posted is not None:
+        page_times.append(posted)
+        if posted < cutoff:
+          continue  # مش بتاع النهارده
 
       text_div = msg.find("div", class_="tgme_widget_message_text")
       content = text_div.get_text(separator="\n").strip() if text_div else ""
@@ -314,12 +348,15 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
       seen_ids.add(ident)
       database.append(dict(data))
 
+    # لو وصلنا لبوستات أقدم من النهارده نوقف
+    if page_times and min(page_times) < cutoff:
+      break
     if not page_post_ids:
       break
-    next_after = min(page_post_ids)
-    if after_id == next_after:
+    next_before = min(page_post_ids)
+    if before_id == next_before:
       break
-    after_id = next_after
+    before_id = next_before
 
     if delay > 0:
       time.sleep(delay)
@@ -329,7 +366,7 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
 
 if __name__ == "__main__":
   results, cache = run_scraper(
-      channel="live_sat_feeds", max_pages=10, delay=1.0
+      channel="live_sat_feeds", max_pages=40, delay=1.0, days=1
   )
   with open("feeds.json", "w", encoding="utf-8") as f:
     json.dump(results, f, ensure_ascii=False, indent=4)
