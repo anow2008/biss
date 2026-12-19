@@ -2,6 +2,7 @@ import json
 import os
 import re
 import sys
+import time
 
 from playwright.sync_api import sync_playwright
 
@@ -354,6 +355,35 @@ REVEAL_JS = r"""
 """
 
 
+CW_STATE_JS = r"""
+() => {
+  const root = document.querySelector('[data-lfmodal]');
+  const el = root && root.querySelector('.cw-value');
+  return el ? (el.innerText || el.textContent || '').trim() : '';
+}
+"""
+
+PACE_MS = 4000          # راحة بين فتح كارت والتاني (الموقع بيحدّ عدد مرات كشف الـ CW)
+RATE_WAIT_MS = 65000    # لو الموقع قال "Please wait a minute"
+MAX_RUNTIME_S = 16 * 60  # نقفل قبل timeout بتاع الـ workflow (20 دقيقة)
+
+
+def _cw_state(page):
+    try:
+        return page.evaluate(CW_STATE_JS) or ""
+    except Exception:
+        return ""
+
+
+def _blocked_state(state):
+    s = (state or "").lower()
+    if "please wait" in s:
+        return "rate"
+    if "unavailable" in s:
+        return "unavailable"
+    return ""
+
+
 def _read_modal(page):
     loc = page.locator("[data-lfmodal]").first
     data = loc.evaluate(MODAL_DATA_JS)
@@ -378,6 +408,8 @@ def _read_modal_wait(page, timeout_ms=5000):
         item = parse_modal(data["inner"], data["content"], data["html"], data["title"], data.get("cw", ""))
         if item or waited >= timeout_ms:
             return data, item
+        if _blocked_state(_cw_state(page)):
+            return data, item
         if not revealed and waited >= 1000:
             revealed = True
             try:
@@ -387,6 +419,42 @@ def _read_modal_wait(page, timeout_ms=5000):
                 pass
         page.wait_for_timeout(300)
         waited += 300
+
+
+def _select_service(page, n):
+    if not page.evaluate(MARK_SVC_JS, n):
+        return False
+    try:
+        page.locator("[data-lfsvc]").first.click(timeout=2500, force=True)
+    except Exception:
+        return False
+    try:
+        page.wait_for_function(
+            "(n) => { const r = document.querySelector('[data-lfmodal]');"
+            " return r && new RegExp('Services\\\\s*' + n + '\\\\s*/').test(r.innerText); }",
+            arg=n, timeout=3000,
+        )
+    except Exception:
+        page.wait_for_timeout(700)
+    page.wait_for_timeout(250)
+    page.evaluate(MODAL_JS)
+    return True
+
+
+def _get_item(page, timeout_ms, reopen):
+    """بيقرأ الشفرة، ولو الموقع قال استنى دقيقة بيستنى ويفتح الكارت تاني (لحد 2 محاولات)."""
+    for attempt in range(3):
+        data, item = _read_modal_wait(page, timeout_ms)
+        if item:
+            return data, item
+        if _blocked_state(_cw_state(page)) == "rate" and attempt < 2:
+            print(f"    الموقع طلب الانتظار - هستنى {RATE_WAIT_MS // 1000} ثانية وأحاول تاني")
+            page.wait_for_timeout(RATE_WAIT_MS)
+            if not reopen():
+                break
+            continue
+        break
+    return data, item
 
 
 def _save_debug(debug_dir, name, data):
@@ -463,10 +531,12 @@ def _html_around_cw(html, width=700):
 
 def _launch(p):
     args = ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
-    try:  # الـ headless الجديد (أقل عرضة لإن الموقع يكتشفه)
-        return p.chromium.launch(headless=True, channel="chromium", args=args)
-    except Exception:
-        return p.chromium.launch(headless=True, args=args)
+    for channel in ("chrome", "chromium"):  # Chrome الحقيقي بيشغّل H.264 (الـ chromium العادي لأ)
+        try:
+            return p.chromium.launch(headless=True, channel=channel, args=args)
+        except Exception:
+            pass
+    return p.chromium.launch(headless=True, args=args)
 
 
 def _excerpt(text, n=25):
@@ -550,10 +620,16 @@ def scrape(debug_dir=None):
         opened_fail = 0
         no_key = 0
         diag_first = False
+        t_start = time.time()
         for idx in range(total):
+            if time.time() - t_start > MAX_RUNTIME_S:
+                print(f"  وقفت بدري: الوقت المسموح خلص (باقي {total - idx} كارت)")
+                break
             try:
                 _close_modal(page)
                 page.evaluate(FIND_DETAILS_JS)
+                page.wait_for_timeout(PACE_MS)
+                net_before = len(net_log)
                 if not _open_card(page, idx):
                     opened_fail += 1
                     print(f"  كارت {idx + 1}/{total}: النافذة ما اتفتحتش")
@@ -564,7 +640,16 @@ def scrape(debug_dir=None):
                     continue
 
                 added = 0
-                data, item = _read_modal_wait(page, 5000)
+                def reopen_card(idx=idx):
+                    _close_modal(page)
+                    page.evaluate(FIND_DETAILS_JS)
+                    return _open_card(page, idx)
+
+                data, item = _get_item(page, 8000, reopen_card)
+                if idx == 0:
+                    gh_note("DIAG cw state", f"state={_cw_state(page)!r}")
+                    gh_note("DIAG requests after open", "\n".join(net_log[net_before:net_before + 15])
+                            or "(مفيش طلبات xhr/fetch بعد فتح الكارت)")
                 if debug_dir and idx == 0:
                     _save_debug(debug_dir, "modal_first.html", data["html"])
                     _save_debug(debug_dir, "modal_first.txt", data["inner"])
@@ -589,23 +674,14 @@ def scrape(debug_dir=None):
                 m = SERVICES_RE.search(data["inner"])
                 n_services = min(int(m.group(2)), 16) if m else 1
                 for s_num in range(2, n_services + 1):
-                    if not page.evaluate(MARK_SVC_JS, s_num):
+                    page.wait_for_timeout(PACE_MS)
+                    if not _select_service(page, s_num):
                         break
-                    try:
-                        page.locator("[data-lfsvc]").first.click(timeout=2500, force=True)
-                    except Exception:
-                        break
-                    try:
-                        page.wait_for_function(
-                            "(n) => { const r = document.querySelector('[data-lfmodal]');"
-                            " return r && new RegExp('Services\\\\s*' + n + '\\\\s*/').test(r.innerText); }",
-                            arg=s_num, timeout=3000,
-                        )
-                    except Exception:
-                        page.wait_for_timeout(700)
-                    page.wait_for_timeout(250)
-                    page.evaluate(MODAL_JS)
-                    _, it2 = _read_modal_wait(page, 3000)
+
+                    def reopen_svc(idx=idx, s_num=s_num):
+                        return reopen_card(idx) and _select_service(page, s_num)
+
+                    _, it2 = _get_item(page, 5000, reopen_svc)
                     added += add(it2)
 
                 print(f"  كارت {idx + 1}/{total}: +{added}")
