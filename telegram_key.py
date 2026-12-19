@@ -75,15 +75,32 @@ def preprocess_variants(crop):
   ]
 
 
-def vote_key(candidates):
-  """تصويت حرف حرف بين كل النتائج اللي طولها 16 حرف."""
-  if not candidates:
-    return None
-  result = []
-  for pos in range(16):
-    result.append(Counter(c[pos] for c in candidates).most_common(1)[0][0])
-  raw = "".join(result)
-  return " ".join(raw[i : i + 2] for i in range(0, 16, 2))
+def is_valid_biss(raw):
+  """BISS-1: البايت الرابع = مجموع أول 3 بايتات، والثامن = مجموع 5 و6 و7."""
+  if len(raw) != 16:
+    return False
+  try:
+    b = [int(raw[i : i + 2], 16) for i in range(0, 16, 2)]
+  except ValueError:
+    return False
+  return (b[0] + b[1] + b[2]) & 0xFF == b[3] and (
+      b[4] + b[5] + b[6]
+  ) & 0xFF == b[7]
+
+
+def find_valid_keys(ocr_text):
+  """بيدور على كل نافذة من 16 حرف سداسي عشري، ويقبل بس اللي checksum بتاعها صح.
+
+  ده بيحل مشكلة حرف زيادة في الأول (زي أيقونة CW أو رقم الساعة) أو حرف ناقص.
+  """
+  found = []
+  for line in (ocr_text or "").upper().splitlines():
+    chars = re.sub(r"[^0-9A-F]", "", line)
+    for i in range(0, len(chars) - 15):
+      window = chars[i : i + 16]
+      if is_valid_biss(window):
+        found.append(window)
+  return found
 
 
 def ocr_key_from_image(image_url, headers):
@@ -115,7 +132,6 @@ def ocr_key_from_image(image_url, headers):
     )
     configs = [f"--psm 7 {base}", f"--psm 13 {base}", f"--psm 6 {base}"]
 
-    candidates = []
     best_raw = None
     for crop in crops:
       for variant in preprocess_variants(crop):
@@ -123,16 +139,13 @@ def ocr_key_from_image(image_url, headers):
           text = pytesseract.image_to_string(variant, config=cfg)
           if not best_raw and text.strip():
             best_raw = text.strip()
-          _, formatted = extract_key_from_text(text)
-          if formatted:
-            candidates.append(formatted.replace(" ", ""))
-      # لو النتايج متفقة كفاية، نوقف
-      if candidates:
-        top, count = Counter(candidates).most_common(1)[0]
-        if count >= 4:
-          return " ".join(top[i : i + 2] for i in range(0, 16, 2)), best_raw
+          valid = find_valid_keys(text)
+          if valid:
+            key = Counter(valid).most_common(1)[0][0]
+            return " ".join(key[i : i + 2] for i in range(0, 16, 2)), best_raw
 
-    return vote_key(candidates), best_raw
+    # مفيش شفرة checksum بتاعها صح -> نرجع None بدل ما نكتب شفرة غلط
+    return None, best_raw
   except Exception:
     return None, None
 
