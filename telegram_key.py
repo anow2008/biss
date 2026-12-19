@@ -1,7 +1,9 @@
+import hashlib
 import io
 import json
 import re
 import time
+from urllib.parse import urlparse
 from collections import Counter
 from bs4 import BeautifulSoup
 from PIL import Image, ImageOps
@@ -212,6 +214,36 @@ def parse_sat_data(text, image_url=None, headers=None):
     return None
 
 
+CACHE_FILE = "cache.json"
+
+
+def load_cache():
+  try:
+    with open(CACHE_FILE, encoding="utf-8") as f:
+      data = json.load(f)
+      return data if isinstance(data, dict) else {}
+  except Exception:
+    return {}
+
+
+def fingerprint(data_post, content, image_url):
+  """بصمة البوست: لو الأدمن عدّل النص أو الصورة البصمة بتتغير."""
+  img = urlparse(image_url).path if image_url else ""
+  raw = f"{data_post}|{img}|{content}"
+  return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
+def needs_ocr(content, image_url):
+  low = (content or "").lower()
+  _, key_in_text = extract_key_from_text(content)
+  return (
+      bool(image_url)
+      and not key_in_text
+      and "inside the image" in low
+      and re.search(r"\bfta\b", low) is None
+  )
+
+
 def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
   base_url = f"https://t.me/s/{channel}"
   headers = {
@@ -220,8 +252,10 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
       )
   }
 
+  old_cache = load_cache()
+  new_cache = {}
   database = []
-  seen_keys = set()
+  seen_ids = set()
   seen_posts = set()
   after_id = None
 
@@ -255,10 +289,30 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
       content = text_div.get_text(separator="\n").strip() if text_div else ""
       image_url = extract_image_url(msg)
 
-      data = parse_sat_data(content, image_url=image_url, headers=headers)
-      if data and data["key"] not in seen_keys:
-        seen_keys.add(data["key"])
-        database.append(data)
+      fp = fingerprint(data_post, content, image_url)
+      cached = old_cache.get(data_post)
+      if isinstance(cached, dict) and cached.get("fp") == fp:
+        # البوست ما اتغيرش -> نستخدم النتيجة المحفوظة من غير OCR
+        data = cached.get("record")
+        new_cache[data_post] = cached
+      else:
+        data = parse_sat_data(content, image_url=image_url, headers=headers)
+        # لو الـ OCR فشل ما نحفظش النتيجة عشان نجرب تاني في التشغيلة الجاية
+        if data is not None or not needs_ocr(content, image_url):
+          new_cache[data_post] = {"fp": fp, "record": data}
+
+      if not data:
+        continue
+
+      # هوية الفيد: التردد + الاسم. لو اتكرر نحتفظ بالأحدث (اللي جه أول)
+      if data["frequency"] != "N/A":
+        ident = (data["frequency"].lower(), data["id"].lower())
+      else:
+        ident = ("key", data["key"])
+      if ident in seen_ids:
+        continue
+      seen_ids.add(ident)
+      database.append(dict(data))
 
     if not page_post_ids:
       break
@@ -270,11 +324,15 @@ def run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0):
     if delay > 0:
       time.sleep(delay)
 
-  return database
+  return database, new_cache
 
 
 if __name__ == "__main__":
-  results = run_scraper(channel="live_sat_feeds", max_pages=10, delay=1.0)
+  results, cache = run_scraper(
+      channel="live_sat_feeds", max_pages=10, delay=1.0
+  )
   with open("feeds.json", "w", encoding="utf-8") as f:
     json.dump(results, f, ensure_ascii=False, indent=4)
+  with open(CACHE_FILE, "w", encoding="utf-8") as f:
+    json.dump(cache, f, ensure_ascii=False, indent=2)
   print(f"✅ تم الحفظ بنجاح: {len(results)} بلوك. (الأحدث في أول الملف)")
