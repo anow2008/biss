@@ -49,8 +49,13 @@ def _clean(s):
 # ----------------------------------------------------------------------
 # قراءة بيانات النافذة (Modal)
 # ----------------------------------------------------------------------
-def extract_key(inner_text, text_content, html):
+def extract_key(inner_text, text_content, html, dom_cw=""):
     """بيدوّر على الشفرة بأكتر من طريقة، من الأدق للأوسع."""
+    # أدق طريقة: نص صف CW اللي اتجمّع من الـ DOM (بيشمل ::before/::after و data-attributes)
+    if dom_cw:
+        m = KEY_ML_RE.search(dom_cw)
+        if m:
+            return format_key(m.group(1))
     for src in (inner_text, text_content):
         m = KEY_LABELED_RE.search(src or "")
         if m:
@@ -73,8 +78,8 @@ def extract_key(inner_text, text_content, html):
     return None
 
 
-def parse_modal(inner_text, text_content, html, title_hint=""):
-    key = extract_key(inner_text, text_content, html)
+def parse_modal(inner_text, text_content, html, title_hint="", dom_cw=""):
+    key = extract_key(inner_text, text_content, html, dom_cw)
     if not key:
         return None
 
@@ -131,7 +136,7 @@ FIND_DETAILS_JS = r"""
 MODAL_JS = r"""
 () => {
   document.querySelectorAll('[data-lfmodal]').forEach(e => e.removeAttribute('data-lfmodal'));
-  const looksRight = t => /Satellite/i.test(t) && /TP|Services|Close/i.test(t);
+  const looksRight = t => /Satellite/i.test(t) && /TP|Services|Close|Bitrate/i.test(t);
   let root = null;
   for (const d of document.querySelectorAll('[role="dialog"], [aria-modal="true"], dialog[open]')) {
     if (looksRight(d.innerText || '')) { root = d; break; }
@@ -143,7 +148,7 @@ MODAL_JS = r"""
       let el = leaf.parentElement;
       while (el && el !== document.body) {
         const t = el.innerText || '';
-        if (/Close/.test(t) && /TP/.test(t)) { root = el; break; }
+        if (/Close/.test(t) && /TP|Bitrate|Video|Last seen/i.test(t)) { root = el; break; }
         el = el.parentElement;
       }
       if (root) break;
@@ -164,6 +169,51 @@ el => {
     html: el.outerHTML || '',
     title: h ? (h.innerText || '').trim() : '',
   };
+}
+"""
+
+# بيجمّع نص صف CW من الـ DOM: text nodes + ::before/::after + data-attributes + shadow DOM
+CW_DOM_JS = r"""
+() => {
+  const root = document.querySelector('[data-lfmodal]');
+  if (!root) return '';
+  const HEX2 = /^[0-9a-f]{2}$/i;
+  const collect = (node, parts) => {
+    if (node.nodeType === 3) { const t = node.textContent.trim(); if (t) parts.push(t); return; }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE') return;
+    for (const ps of ['::before', '::after']) {
+      let c = '';
+      try { c = getComputedStyle(node, ps).content; } catch (e) {}
+      if (c && c !== 'none' && c !== 'normal') {
+        c = c.replace(/^["']|["']$/g, '');
+        if (c.trim()) parts.push(c.trim());
+        if (ps === '::before') {
+          // ::before لازم يتحط قبل محتوى العنصر
+        }
+      }
+    }
+    for (const a of node.attributes || []) {
+      const v = (a.value || '').trim();
+      if (HEX2.test(v) && /^(data-|value|aria-label|title)/i.test(a.name)) parts.push(v);
+    }
+    if (node.shadowRoot) for (const ch of node.shadowRoot.childNodes) collect(ch, parts);
+    for (const ch of node.childNodes) collect(ch, parts);
+  };
+  const KEY = /(?:[0-9a-f]{2}[\s:\-]?){7}[0-9a-f]{2}/i;
+  const labels = [...root.querySelectorAll('*')].filter(
+    e => (e.textContent || '').trim().toUpperCase() === 'CW');
+  for (const lab of labels) {
+    let el = lab.parentElement;
+    for (let up = 0; up < 4 && el && el !== root; up++, el = el.parentElement) {
+      const parts = []; collect(el, parts);
+      const joined = parts.join(' ');
+      if (KEY.test(joined)) return joined;
+    }
+  }
+  const parts = []; collect(root, parts);
+  return parts.join(' ');
 }
 """
 
@@ -215,6 +265,13 @@ def _modal_closed(page, timeout_ms=2000):
     return False
 
 
+def _mouse_click_center(page, loc):
+    box = loc.bounding_box()
+    if not box:
+        raise RuntimeError("no box")
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+
+
 def _open_card(page, idx):
     """يفتح كارت رقم idx. بيجرّب أكتر من طريقة ضغط، وبيتأكد إن النافذة ظهرت فعلاً."""
     btn = page.locator(f'[data-detidx="{idx}"]').first
@@ -229,6 +286,11 @@ def _open_card(page, idx):
         lambda: btn.click(timeout=3000),
         lambda: btn.click(timeout=3000, force=True),
         lambda: btn.evaluate("e => e.click()"),
+        lambda: _mouse_click_center(page, btn),
+        lambda: btn.evaluate(
+            "e => ['pointerdown','mousedown','pointerup','mouseup','click'].forEach("
+            "t => e.dispatchEvent(new MouseEvent(t, {bubbles: true, cancelable: true, view: window})))"
+        ),
         lambda: btn.evaluate(
             "e => { const c = e.closest('article, li, [class*=card], [class*=Card]')"
             " || e.parentElement.parentElement; c.click(); }"
@@ -294,7 +356,12 @@ REVEAL_JS = r"""
 
 def _read_modal(page):
     loc = page.locator("[data-lfmodal]").first
-    return loc.evaluate(MODAL_DATA_JS)
+    data = loc.evaluate(MODAL_DATA_JS)
+    try:
+        data["cw"] = page.evaluate(CW_DOM_JS) or ""
+    except Exception:
+        data["cw"] = ""
+    return data
 
 
 def _read_modal_wait(page, timeout_ms=5000):
@@ -308,7 +375,7 @@ def _read_modal_wait(page, timeout_ms=5000):
         except Exception:
             pass
         data = _read_modal(page)
-        item = parse_modal(data["inner"], data["content"], data["html"], data["title"])
+        item = parse_modal(data["inner"], data["content"], data["html"], data["title"], data.get("cw", ""))
         if item or waited >= timeout_ms:
             return data, item
         if not revealed and waited >= 1000:
@@ -348,6 +415,11 @@ def _items_from_json(obj, chain=None, out=None):
     if isinstance(obj, dict):
         here = [obj] + chain
         for k, v in obj.items():
+            if isinstance(v, list) and len(v) == 8 and re.search(r"cw|key|biss", k, re.IGNORECASE):
+                try:  # [216, 148, ...] أو ["D8","94",...]
+                    v = " ".join(f"{x:02X}" if isinstance(x, int) else str(x) for x in v)
+                except Exception:
+                    pass
             if isinstance(v, str) and re.search(r"cw|key|biss", k, re.IGNORECASE):
                 m = KEY_VALUE_RE.fullmatch(v)
                 if m:
@@ -437,6 +509,17 @@ def scrape(debug_dir=None):
 
         page.on("response", on_response)
 
+        def on_ws(ws):
+            def on_frame(payload):
+                try:
+                    if isinstance(payload, str) and payload.lstrip()[:1] in ("{", "["):
+                        api_json.append((ws.url, json.loads(payload)))
+                except Exception:
+                    pass
+            ws.on("framereceived", on_frame)
+
+        page.on("websocket", on_ws)
+
         page.goto(URL, wait_until="domcontentloaded", timeout=90000)
         try:
             page.wait_for_function(
@@ -444,6 +527,10 @@ def scrape(debug_dir=None):
             )
         except Exception:
             print("تحذير: زر Details ما ظهرش خلال 60 ثانية (الموقع ممكن يكون حاجب السيرفر)")
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass
         page.wait_for_timeout(2000)
 
         # تمرير للأسفل عشان أي أقسام بتتحمّل بالتدريج
@@ -481,6 +568,7 @@ def scrape(debug_dir=None):
                 if debug_dir and idx == 0:
                     _save_debug(debug_dir, "modal_first.html", data["html"])
                     _save_debug(debug_dir, "modal_first.txt", data["inner"])
+                    _save_debug(debug_dir, "modal_first_cw_dom.txt", data.get("cw", ""))
                     page.screenshot(path=os.path.join(debug_dir, "modal_first.png"))
 
                 added += add(item)
