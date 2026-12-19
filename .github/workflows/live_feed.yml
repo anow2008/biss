@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-biss-keys
+  group: update-live-feed
   cancel-in-progress: false
 
 jobs:
