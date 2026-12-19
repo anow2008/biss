@@ -1,1 +1,8 @@
-[]
+[
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12612 V 7200",
+        "id": "EGY023_Main",
+        "key": "FF 35 44 78 B6 06 7C 38"
+    },
+]
