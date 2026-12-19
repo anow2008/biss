@@ -44,12 +44,12 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
           
-          # بنضيف الملف اللي اتحدث
-          git add feeds.json
+          # بنضيف الملفات اللي اتحدثت
+          git add feeds.json cache.json
           
           # بنختبر لو فيه تغيير فعلي في المحتوى عشان نتجنب الـ Commits الفاضية
           if git diff --staged --quiet; then
-            echo "No changes in feeds.json, skipping commit."
+            echo "No changes, skipping commit."
           else
             git commit -m "Auto-update: $(date -u +'%Y-%m-%d %H:%M:%S') UTC"
             for i in 1 2 3; do
