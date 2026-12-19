@@ -1,15 +1,15 @@
 [
     {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11591 H 7200",
-        "id": "CC101",
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12510 H 7200",
+        "id": "TUN 009 BACKUP",
         "key": "FF 35 44 78 B6 06 7C 38"
     },
     {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12656 H 9875",
-        "id": "FFBL FC KÃln",
-        "key": "19 12 BB E6 ED 20 12 1F"
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11075 V 9875",
+        "id": "ITA 491 128C12 CLEAN",
+        "key": "D4 BD D0 61 22 76 E0 78"
     },
     {
         "satellite": "Eutelsat 7C @ 7.0°E",
@@ -28,17 +28,5 @@
         "frequency": "10762 H 30000",
         "id": "NHL Service-1",
         "key": "D8 94 67 D3 92 39 82 4D"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12701 H 9875",
-        "id": "",
-        "key": "62 CC AA CA AA 26 4A 4A"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12701 H 9875",
-        "id": "",
-        "key": "57 60 81 2A CC 1A 13 45"
     }
 ]
