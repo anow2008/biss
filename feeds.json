@@ -1,5 +1,17 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11623 V 9875",
+        "id": "SUI 066 MAIN 1",
+        "key": "DC 04 42 22 DD 74 C9 1A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12679 H 7120",
+        "id": "Pitch Birmingham v West Ham",
+        "key": "7E E7 C4 29 62 92 97 8B"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "12510 H 7200",
         "id": "TUN 009 BACKUP",
@@ -52,11 +64,5 @@
         "frequency": "11164 H 9875",
         "id": "DIRTY FEED",
         "key": "44 D7 82 9D A8 10 C8 80"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12679 H 7120",
-        "id": "Pitch Birmingham v West Ham",
-        "key": "7E E7 C4 29 62 92 97 8B"
     }
 ]
