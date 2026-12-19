@@ -1,5 +1,11 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12526 H 7500",
+        "id": "F-509/ CDF ORLEAN",
+        "key": "AC DE 32 BC 1A 56 EF 5F"
+    },
+    {
         "satellite": "Eutelsat 10B @ 10.0°E",
         "frequency": "11256 H 7200",
         "id": "URC",
@@ -51,12 +57,6 @@
         "satellite": "Eutelsat 7C @ 7.0°E",
         "frequency": "10762 H 30000",
         "id": "NHL Service-2",
-        "key": "D8 94 67 D3 92 39 82 40"
-    },
-    {
-        "satellite": "Eutelsat 7C @ 7.0°E",
-        "frequency": "10762 H 30000",
-        "id": "NHL Service-1",
-        "key": "6D 89 46 7D 39 23 98 24"
+        "key": "D8 94 67 D3 92 39 82 4D"
     }
 ]
