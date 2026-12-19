@@ -1,5 +1,11 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10996 V 7500",
+        "id": "POL039 TVN24 KRK",
+        "key": "77 93 52 5C 99 08 86 27"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12602 V 7500",
         "id": "FRBEIN_ENC_02",
@@ -34,12 +40,6 @@
         "frequency": "10977 V 4800",
         "id": "POL138_A",
         "key": "AB BA 26 8B DC AE 12 9C"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12612 V 7200",
-        "id": "EGY023_Main",
-        "key": "FF 35 44 78 B6 06 7C 38"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
@@ -100,29 +100,5 @@
         "frequency": "12556 H 7200",
         "id": "E-285 MAIN",
         "key": "AA BB 20 85 26 12 19 51"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12535 H 7500",
-        "id": "F577 COUPE DE FRANCE LIMONEST",
-        "key": "AC DE 32 BC 1A 56 EF 5F"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10867 H 7200",
-        "id": "E399 MAIN",
-        "key": "C2 F5 A7 5E D1 E9 63 1D"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10857 H 7200",
-        "id": "E 073 MAIN",
-        "key": "A9 E3 C6 52 D2 F7 15 DE"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12611 V 7500",
-        "id": "OER/F504/1/COUPE DE FRANCE CHAMBLY",
-        "key": "AC DE 32 BC 1A 56 EF 5F"
     }
 ]
