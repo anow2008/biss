@@ -97,10 +97,10 @@ def ocr_key_from_image(image_url, headers):
 
     # كروبات ضيقة حوالين الصندوق الأسود (تحت يمين)، وبعدين احتياطي أوسع
     crops = [
-        img.crop((int(w * 0.66), int(h * 0.76), int(w * 0.995), int(h * 0.89))),
-        img.crop((int(w * 0.58), int(h * 0.74), w, int(h * 0.90))),
-        img.crop((int(w * 0.55), int(h * 0.70), w, int(h * 0.94))),
-        img.crop((int(w * 0.45), int(h * 0.65), w, h)),
+        img.crop((int(w * 0.62), int(h * 0.76), int(w * 0.995), int(h * 0.89))),
+        img.crop((int(w * 0.62), int(h * 0.85), int(w * 0.995), int(h * 0.99))),
+        img.crop((int(w * 0.55), int(h * 0.72), w, h)),
+        img.crop((int(w * 0.40), int(h * 0.60), w, h)),
     ]
 
     base = (
@@ -134,8 +134,16 @@ def ocr_key_from_image(image_url, headers):
 def parse_sat_data(text, image_url=None, headers=None):
   matched_str, formatted_key = extract_key_from_text(text)
 
-  # لو الشفرة مش في النص، نحاول استخراجها من الصورة
-  if not formatted_key and image_url:
+  text_low = (text or "").lower()
+  is_fta = re.search(r"\bfta\b", text_low) is not None
+  key_in_image = "inside the image" in text_low
+
+  # FTA = قناة مفتوحة مفيهاش شفرة -> نتجاهل البوست
+  if is_fta and not formatted_key:
+    return None
+
+  # نعمل OCR بس لو البوست مكتوب فيه إن الشفرة جوه الصورة
+  if not formatted_key and key_in_image and image_url:
     formatted_key, _ = ocr_key_from_image(image_url, headers or {})
 
   if not formatted_key:
