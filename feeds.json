@@ -1,173 +1,83 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11088 V 7200",
-        "id": "F560MAIN",
-        "key": "BE BA 11 78 12 EF BB BC",
+        "frequency": "11591 H 7200",
+        "id": "CC101",
+        "telegram_key": "FF 35 44 78 B6 06 7C 38",
         "source": "ocr",
-        "ocr_sample": "4 Be BA 1178 12EF BBBC",
-        "post": "live_sat_feeds/19580"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11590 H 7120",
-        "id": "Pitch WBA v Sheff United",
-        "key": "AE FE EE EE EA EE EA 7E",
-        "source": "ocr",
-        "ocr_sample": "fae 4 a\n: ee ED 7\naefEEeeeeaee\nea7eE e a a\n: eee ee\neee\nae FE0\nee ae e :\nee ee e a :\nee : ee e: ee 7 :\nea aaa cae a\nBee ",
-        "post": "live_sat_feeds/19579"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11599 H 7120",
-        "id": "Pitch PREM RUGBY - Newcastle v Bath",
-        "key": "12 34 AA F0 FF 67 89 EF",
-        "source": "ocr",
-        "ocr_sample": "1234AAF0FF6789EF",
-        "post": "live_sat_feeds/19578"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12611 V 7200",
-        "id": "E-285 MAIN",
-        "key": "BE AB BA 18 7D 12 20 26",
-        "source": "ocr",
-        "ocr_sample": "Be\nABBA187D12202658",
-        "post": "live_sat_feeds/19577"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12710 V 10000",
-        "id": "",
-        "key": "EF EE EE DE EE EE EA EE",
-        "source": "ocr",
-        "ocr_sample": "eed 4 fe eefeeee deeeee\neaeeeeeeeeaee\nAeae2Eeeeeee Be\naE eF ea0aeeeee bee\nCee eFac aee\nfee a a1 ee aeeDee\neee eee eee Fe",
-        "post": "live_sat_feeds/19576"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12698 V 10000",
-        "id": "",
-        "key": "AE EE AB EA AE EA EE EB",
-        "source": "ocr",
-        "ocr_sample": "eeee\neeeea a f BeaeFaeBa ee\nf 5 Ad ec 4 ea : ea\nEa a a 2aebaeA ee\nae a a0 aeee ee\naea : a ee a ee\nEee 8 ae ef eee eee\nee",
-        "post": "live_sat_feeds/19575"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11635 V 9875",
-        "id": "Muenchen - Bremen",
-        "key": "19 59 3F B1 99 F4 2A B7",
-        "source": "ocr",
-        "ocr_sample": "19593FB199F42AB7",
-        "post": "live_sat_feeds/19573"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11194 V 7200",
-        "id": "FRBEIN_ENC_07",
-        "key": "16 8E 41 E5 64 86 DC C6",
-        "source": "ocr",
-        "ocr_sample": "168E41E56486DCC6",
-        "post": "live_sat_feeds/19572"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11062 V 7200",
-        "id": "FRBEIN_ENC_10",
-        "key": "AE EE EE EE EE EE EE FE",
-        "source": "ocr",
-        "ocr_sample": "BaEeeeeeeeeeeee fee\nBae AE 0 ee cae Dea aa ae\neee cae a5 a a aefeee aeae eeee eeeae\nbe aaeee 5 aeaa ee aee\neae Bceeaee b",
-        "post": "live_sat_feeds/19571"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11628 H 7500",
-        "id": "INTER CLEAN FC VERSAILLES",
-        "key": "AE EA FE 2A CC D6 CC AE",
-        "source": "ocr",
-        "ocr_sample": "ae\nea\nFE2ACCD6CC ae a",
-        "post": "live_sat_feeds/19570"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "11135 H 7200",
-        "id": "MRC006A Main",
-        "key": "AE CF F3 54 47 8B 60 67",
-        "source": "ocr",
-        "ocr_sample": "ae cFF354478B6067C38 e",
-        "post": "live_sat_feeds/19569"
+        "ocr_sample": "4",
+        "post": "live_sat_feeds/19612"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "12656 H 9875",
-        "id": "FFBL Eintr.Frankfurt",
-        "key": "C1 81 2B EE 8A D1 61 8D",
+        "id": "FFBL FC KÃln",
+        "telegram_key": "19 12 BB E6 ED 20 12 1F",
         "source": "ocr",
-        "ocr_sample": "c1812BEE8AD1618DB",
-        "post": "live_sat_feeds/19568"
+        "ocr_sample": "A",
+        "post": "live_sat_feeds/19611"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11075 V 9875",
+        "id": "ITA 491 128C12 CLEAN",
+        "telegram_key": "D4 BD D0 61 22 76 E0 78",
+        "source": "ocr",
+        "ocr_sample": "F",
+        "post": "live_sat_feeds/19610"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11628 H 8460",
+        "id": "POL-040-POLSAT",
+        "telegram_key": "64 27 0D 98 72 8D 9A 99",
+        "source": "ocr",
+        "ocr_sample": "4",
+        "post": "live_sat_feeds/19608"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "telegram_key": "C7 26 18 05 93 84 81 98",
+        "source": "ocr",
+        "ocr_sample": "E",
+        "post": "live_sat_feeds/19607"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "UFC Clean",
+        "telegram_key": "77 33 25 CF 23 CA C2 AF",
+        "source": "ocr",
+        "ocr_sample": "B",
+        "post": "live_sat_feeds/19606"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "telegram_key": "D8 94 67 D3 92 39 82 4D",
+        "source": "ocr",
+        "ocr_sample": "F",
+        "post": "live_sat_feeds/19604"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12528 H 7200",
-        "id": "F512 OYONNAX main",
-        "key": "EE AE F5 12 47 4E 37 93",
+        "frequency": "12701 H 9875",
+        "id": "",
+        "telegram_key": "62 CC AA CA AA 26 4A 4A",
         "source": "ocr",
-        "ocr_sample": "be ee 3 EE ae\nF512474E3793F1BB",
-        "post": "live_sat_feeds/19567"
+        "ocr_sample": "E\nCAAA AA E5",
+        "post": "live_sat_feeds/19602"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12520 H 7200",
-        "id": "LNR UK USM/NICE",
-        "key": "F5 77 47 B3 39 93 F1 BD",
+        "frequency": "12701 H 9875",
+        "id": "",
+        "telegram_key": "57 60 81 2A CC 1A 13 45",
         "source": "ocr",
-        "ocr_sample": "e4\nd\nF57747B33993F1BD",
-        "post": "live_sat_feeds/19566"
-    },
-    {
-        "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12510 H 7200",
-        "id": "TUN 009 MAIN",
-        "key": "EE AE AE EA BB EE BE DE",
-        "source": "ocr",
-        "ocr_sample": "a eee eae\n8 2ee ae\n: aeEabbeebe dee FF\nee a F a\n: eace ae a a be:\nea a:e FAE\nae a f B2 AD eeaeeeeea 2Beaf",
-        "post": "live_sat_feeds/19565"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12602 V 7500",
-        "id": "FRBEIN_ENC_02",
-        "key": "EE EE FE 2A CC D6 CC E3",
-        "source": "ocr",
-        "ocr_sample": "eaaABeeee aeeee\nFE2AccD6cCe38aeeeeeeeee",
-        "post": "live_sat_feeds/19564"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12593 V 7500",
-        "id": "F634/STRASBOURG/PRIVATIF MAIN",
-        "key": "ED AE EA EA EE AA AE AE",
-        "source": "ocr",
-        "ocr_sample": "2Ee eee eA ae\neee eee eee\nFae aE aed AE eaea ee\n: aa aeae ecaea fe a F: c Beeeeace aaeaeee\nbee ee eB : EaAe aeaae\neaaeee",
-        "post": "live_sat_feeds/19563"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12583 V 7500",
-        "id": "F634/STRASBOURG/DIRTY MAIN",
-        "key": "EE CA EE EE AA E7 AE EE",
-        "source": "ocr",
-        "ocr_sample": "a Fee\ne E55 eee ee\neC eed\n78 eee e aCe be A\nEe Caeeee Aae7aeee\na ae ce ee eee 3\na eFC a :\nCDef",
-        "post": "live_sat_feeds/19562"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11646 H 7200",
-        "id": "LK ENC 11",
-        "key": "AE EE EE 74 FE 6B AE ED",
-        "source": "ocr",
-        "ocr_sample": "ae a Ee\ne4 af eaeeeee:\n74FE6Baeed",
-        "post": "live_sat_feeds/19561"
+        "ocr_sample": "1 0E\nCE\nCAA AA E35",
+        "post": "live_sat_feeds/19595"
     }
 ]
