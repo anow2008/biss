@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-live-feed
+  group: live-feed
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - name: Install Dependencies
         run: |
           pip install playwright
-          playwright install --with-deps chromium
+          playwright install --with-deps chrome chromium
 
       - name: Run Script
         run: python live_feed.py --debug
