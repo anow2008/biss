@@ -1,1 +1,152 @@
-[]
+[
+    {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "11247 H 7200",
+        "id": "SIGNAL INTER LYON VS NANCY COUPE DE FRANCE",
+        "key": "DB AC 02 89 21 CD EF DD"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12656 H 9875",
+        "id": "FFBL",
+        "key": "20 12 CC FE DB 14 93 82"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11623 V 9875",
+        "id": "SUI 066 MAIN 1",
+        "key": "9D 61 9C 9A EC 56 20 62"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10977 V 4800",
+        "id": "POL-033 out1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11686 H 7200",
+        "id": "GMR - Int",
+        "key": "55 87 BB 97 CA 88 33 85"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11154 H 7200",
+        "id": "TVS UE1 HD Sendeweg1",
+        "key": "6A 66 4A 1A 7A 4A 84 48"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11186 V 7200",
+        "id": "Fi16_GNVE_basket",
+        "key": "A8 99 AB EC EE D4 DA 9C"
+    },
+    {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "11256 H 7200",
+        "id": "SIGNAL INTER CAST/OM",
+        "key": "DC BA 20 B6 12 AB CD 8A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11592 H 9875",
+        "id": "GVA_Fi01_UCI_Koksijde",
+        "key": "4A 3E 12 9A A8 8E 67 9D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11062 V 7200",
+        "id": "Fi11_GNVE",
+        "key": "AB CD 20 98 12 DC BA A8"
+    },
+    {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "11258 V 7200",
+        "id": "GCR/F504/1/FTV CDF PARIS",
+        "key": "AB CD 20 98 12 DC BA A8"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 56 3F"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "UFC Clean",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "08 94 67 03 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11188 H 9875",
+        "id": "ITA 491 B5M12 CLEAN",
+        "key": "EB F0 11 EC 5B E5 A6 E6"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11176 H 9875",
+        "id": "ITA 491 B5K12 DIRTY MAIN",
+        "key": "EE 4D B7 F2 BA 58 5B 6D"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10980 H 3600",
+        "id": "F7-2 4.5MH",
+        "key": "20 25 AE F3 EA 52 02 3E"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11695 H 7200",
+        "id": "ILT20 M leage",
+        "key": "AB 83 99 C7 28 78 37 D7"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11067 H 7200",
+        "id": "IMG 2 EU",
+        "key": "72 4C 9D 5B B4 35 57 40"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11677 H 7200",
+        "id": "F419_INTER",
+        "key": "AB CD 20 98 12 FE DC EC"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11051 H 4938",
+        "id": "EBU 3 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11045 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11039 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    }
+]
