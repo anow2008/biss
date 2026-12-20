@@ -1,4 +1,26 @@
 {
+  "live_sat_feeds/19765": {
+    "fp": "c01f06f8b7a00e08e6a0be26a88a757b9602a5ad",
+    "record": null
+  },
+  "live_sat_feeds/19764": {
+    "fp": "fc22527a97bbd66768542d349bbc264c69cac697",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11061 V 7200",
+      "id": "Fi11_GNVE",
+      "key": "48 58 C7 67 4B 27 65 D7"
+    }
+  },
+  "live_sat_feeds/19763": {
+    "fp": "47f7b169b6f32127c68347409b1a7ad63b5a1a60",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "12611 V 7200",
+      "id": "E-285 MAIN",
+      "key": "AB BA 20 85 12 20 26 58"
+    }
+  },
   "live_sat_feeds/19762": {
     "fp": "365b641a5daeaa9d082d96afd35f3059e5b7a08a",
     "record": {
@@ -9,7 +31,7 @@
     }
   },
   "live_sat_feeds/19761": {
-    "fp": "b7a324deb9680db4854c9c6a046db60eeea0aa18",
+    "fp": "a6162343799a5888957348b146d7b7b80031fa27",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11070 V 7200",
@@ -18,7 +40,7 @@
     }
   },
   "live_sat_feeds/19760": {
-    "fp": "82be58fcb43585c9a19b92bb2546d67e14958421",
+    "fp": "45fc73cc6f8dcb193b109f9aba6eef18b3a9f306",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "12537 H 7200",
@@ -27,7 +49,7 @@
     }
   },
   "live_sat_feeds/19759": {
-    "fp": "b87f4293de4603abd8811043214cb90e1f9115eb",
+    "fp": "b372613706982082bd423bb228b905165026df9f",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "10810 H 7200",
@@ -36,15 +58,15 @@
     }
   },
   "live_sat_feeds/19758": {
-    "fp": "7909e3a63fa0eb0cb77f83eaf2019736031a07db",
+    "fp": "240fb5e1d2cb2d927ddb5790e47e14861de89195",
     "record": null
   },
   "live_sat_feeds/19757": {
-    "fp": "19742530a5edb0bd4f49e38ac22cbc30121d99c9",
+    "fp": "c1012ef76933f80a16866124c46a75919faedf04",
     "record": null
   },
   "live_sat_feeds/19756": {
-    "fp": "5d6b142180025133e0a029e794ce225281201ff6",
+    "fp": "3700b20486e05a19548ad3a7b5464494bcbbef82",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "10822 V 9700",
@@ -53,7 +75,7 @@
     }
   },
   "live_sat_feeds/19755": {
-    "fp": "2e501ade93fca7a31afbc9f1770551e5d35ad8dd",
+    "fp": "c657b7e03055ff533752120f1c7d8c65b08c3da2",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "12544 H 7200",
@@ -66,7 +88,7 @@
     "record": null
   },
   "live_sat_feeds/19753": {
-    "fp": "da3ab62e4a9e24896dfa67d227950847eff88048",
+    "fp": "69e9579be81e3c057871a1bf810fa6abff507270",
     "record": {
       "satellite": "Hellas Sat 3/4 @ 39.0°E",
       "frequency": "11460 H 10000",
@@ -75,7 +97,7 @@
     }
   },
   "live_sat_feeds/19752": {
-    "fp": "d03909e4b972975d00b2c50cbe7e49c04c867af2",
+    "fp": "a3cda1f668e23339caf997ad39c81c97dccfd8fc",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11059 H 7200",
@@ -84,7 +106,7 @@
     }
   },
   "live_sat_feeds/19751": {
-    "fp": "1b86bbb2cf2f1534041dc60a63aaae6c78506ef5",
+    "fp": "6602721e32a2dde18e74c38f71ea905439ef2cf3",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11194 V 7500",
@@ -93,7 +115,7 @@
     }
   },
   "live_sat_feeds/19750": {
-    "fp": "e6eae82c2d5ee3da2d7012011b00a00c23bcd2d0",
+    "fp": "2dc5f9e36e38f2a64f38983eb434fe02d1c118f9",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11088 V 7200",
@@ -102,7 +124,7 @@
     }
   },
   "live_sat_feeds/19749": {
-    "fp": "2fcebeff812fd92e06b42f8138e90d1a1ca03152",
+    "fp": "498fd62f63e3dd1652abdd68d5fa90ffa84d0429",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11203 V 7500",
@@ -120,7 +142,7 @@
     }
   },
   "live_sat_feeds/19747": {
-    "fp": "83e904c9ca91f89b4118594ffc5469eb67f5c1c5",
+    "fp": "32d70c40f193cf6f5182d36c45960d12eb671abd",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "12644 H 9875",
@@ -129,11 +151,11 @@
     }
   },
   "live_sat_feeds/19746": {
-    "fp": "b75e98cd9cec037e4cddba75550790764f3c0590",
+    "fp": "3e7d1edd83af5ad76c373d32b42268055d4c630d",
     "record": null
   },
   "live_sat_feeds/19745": {
-    "fp": "7410e6aa6a2bc15c2af7c0009c119c05633dfac3",
+    "fp": "a63c6c7af8f5a4f482546eedfe76599ea75ecaa5",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11638 H 7200",
@@ -151,7 +173,7 @@
     }
   },
   "live_sat_feeds/19743": {
-    "fp": "6498a3953d7ec12bce6e91be3401ff089d9565cd",
+    "fp": "d3dd4f81fb536a1577417507641dcf445d9685b7",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "12583 V 7500",
@@ -160,7 +182,7 @@
     }
   },
   "live_sat_feeds/19742": {
-    "fp": "dcfb84596ee3ba4f841d42d2c91587220992b05d",
+    "fp": "2ba079e764913553597962dc9ffb97464c97da0a",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "12593 V 7500",
@@ -169,7 +191,7 @@
     }
   },
   "live_sat_feeds/19741": {
-    "fp": "30dda16878fdf3d08710f53608170bdaf8059ba0",
+    "fp": "f4c58c3168702977fc1f53a5e80394052c5e3ce9",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "12602 V 7500",
@@ -200,7 +222,7 @@
     "record": null
   },
   "live_sat_feeds/19737": {
-    "fp": "57ffbc3bad60ca1a1e284c4e22117da023844c65",
+    "fp": "b58b2f5c8f233acd3e768e04b52f7e13dc1d3fab",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11646 H 7200",
@@ -213,7 +235,7 @@
     "record": null
   },
   "live_sat_feeds/19735": {
-    "fp": "74c392bebf6b189cd50fe9d600b4b678762f250a",
+    "fp": "2929dbd7976e7ed61ac7a909e78bb435931f5394",
     "record": {
       "satellite": "Eutelsat 3B  Rascom QAF 1R @ 3.1°E",
       "frequency": "10960 H 7500",
@@ -226,7 +248,7 @@
     "record": null
   },
   "live_sat_feeds/19733": {
-    "fp": "b92222393f8432eaad0c3046b6c51d3b06d78c11",
+    "fp": "eeb1e249225bcb55b921facf794a2ea10b7d95c5",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "12529 H 7200",
@@ -244,7 +266,7 @@
     }
   },
   "live_sat_feeds/19731": {
-    "fp": "ad723a7b17a77a1e2565faddae5a3718cb4abd1d",
+    "fp": "c19d4b5015f3b9e74d907c3a3e1d099a8b01d0e2",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11212 V 7200",
@@ -253,16 +275,16 @@
     }
   },
   "live_sat_feeds/19730": {
-    "fp": "3e30ddb1b7ad4cb5cc4070d32937b4a1212ee0da",
+    "fp": "3b31bdf7701e5a519173f5f6c8929ab02f15b034",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "12611 V 7200",
-      "id": "E 095 MAIN",
-      "key": "CA CA 20 B4 20 CA CA B4"
+      "id": "E-285 MAIN",
+      "key": "AB BA 20 85 12 20 26 58"
     }
   },
   "live_sat_feeds/19729": {
-    "fp": "31431fe8aa16d09dd981d78d0198fd642c1285cd",
+    "fp": "8ac5d0e5501353bba3f7468508cae9995d1f1735",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11080 V 7200",
@@ -271,7 +293,7 @@
     }
   },
   "live_sat_feeds/19728": {
-    "fp": "c8af16213563d1e357577f45e25ffad4877d2e1f",
+    "fp": "aa375410d2cb8b11f613c4cdc1cce780f6780fa0",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "12632 H 9875",
@@ -289,10 +311,10 @@
     }
   },
   "live_sat_feeds/19726": {
-    "fp": "67e2af34cbdd7cef303f230fc8d787a341477a31",
+    "fp": "8e708777ed7317a7387c577433bb2b9fdb06d234",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
-      "frequency": "11629 H 8460",
+      "frequency": "11628 H 8460",
       "id": "POL-040-POLSAT",
       "key": "64 27 0D 98 72 8D 9A 99"
     }
@@ -311,7 +333,7 @@
     "record": null
   },
   "live_sat_feeds/19723": {
-    "fp": "d0a57ae5dc9a337471237a4f99a1ebf783899347",
+    "fp": "281d5d28a905deb8b135759662617c3dbf0f9397",
     "record": null
   },
   "live_sat_feeds/19722": {
@@ -324,11 +346,11 @@
     }
   },
   "live_sat_feeds/19721": {
-    "fp": "80bcba00cd9efa3e6acfe96710f4c9644c9b8f78",
+    "fp": "59e53fe23330140bb331058afe77b0729f7b6486",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "12655 H 9875",
-      "id": "FFBL Leipzig",
+      "id": "FFBL Mainz",
       "key": "20 12 CC FE DB 14 93 82"
     }
   },
@@ -369,14 +391,14 @@
     }
   },
   "live_sat_feeds/19716": {
-    "fp": "dda69095a449c7750cc6997cd2107382cb84d0a8",
+    "fp": "eb011ab75b5730e0c58f54c764fab65f86a318c1",
     "record": null
   },
   "live_sat_feeds/19715": {
-    "fp": "d71bd5435abc0d8870798da565e01e71b66df4cd",
+    "fp": "e7fae86840d29153c7ed305d7f48fa7f3776f07b",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
-      "frequency": "11186 V 7200",
+      "frequency": "11185 V 7200",
       "id": "Fi01_ACB",
       "key": "A8 99 AB EC EE D4 DA 9C"
     }
@@ -401,15 +423,6 @@
       "frequency": "11591 H 9875",
       "id": "GVA_Fi01_UCI_Koksijde",
       "key": "4A 3E 12 9A A8 8E 67 9D"
-    }
-  },
-  "live_sat_feeds/19711": {
-    "fp": "0032c15d5d78ecf12c5cb0a6423da7b8bfe02700",
-    "record": {
-      "satellite": "Hotbird 13F/13G @ 13.0°E",
-      "frequency": "11062 V 7200",
-      "id": "Fi11_GNVE",
-      "key": "AB CD 20 98 12 DC BA A8"
     }
   },
   "live_sat_feeds/19710": {
@@ -440,7 +453,7 @@
     }
   },
   "live_sat_feeds/19707": {
-    "fp": "880c9249969c2954db320808b264cdb3ae87b049",
+    "fp": "915246a8ab4edbd0a3345bdc1fffa8e96971bd70",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -449,7 +462,7 @@
     }
   },
   "live_sat_feeds/19706": {
-    "fp": "0180070a0a9025440e060a8af473000a258a2357",
+    "fp": "789f34d249711519b521ad7a3a18689a6bbe7304",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -458,7 +471,7 @@
     }
   },
   "live_sat_feeds/19705": {
-    "fp": "b22d83ef3941df9fd620af2ffd6eb5a541d4c54c",
+    "fp": "f1195551162d617dbb51194a24c93a4d1e922a78",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -467,7 +480,7 @@
     }
   },
   "live_sat_feeds/19704": {
-    "fp": "f907b7f896e77f96e2eb0e24ba5e516f1863cf89",
+    "fp": "3b2f4f31efde4ece857994cf00ac8af1b9af161f",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -476,43 +489,43 @@
     }
   },
   "live_sat_feeds/19703": {
-    "fp": "28f611dbae26ba065f164e06b51b4ef3f4ab21d7",
+    "fp": "5547f18abe66e4317cb70ffa2a036a80a217d5b2",
     "record": null
   },
   "live_sat_feeds/19702": {
-    "fp": "e3180b7a24048e3a6ed45dd552f0e3d70c19c6ed",
+    "fp": "aa94271bd8263f5293772ab2b12cfab2b1a969d1",
     "record": null
   },
   "live_sat_feeds/19701": {
-    "fp": "c7a4cf185c9cdbc0179f144f760000a38a5a246c",
+    "fp": "66338c8aa3dd2e70dddbbddbe2c91f6a69fdda42",
     "record": null
   },
   "live_sat_feeds/19700": {
-    "fp": "63c67f22a30d098e0a5ce2e2b3dbb77e1aac15b5",
+    "fp": "6dc3c84c2423a2b1a9b665839a6a878900738a57",
     "record": null
   },
   "live_sat_feeds/19699": {
-    "fp": "453c628a90d5b909dcafe14c1780a7cac87bc214",
+    "fp": "ed3fc8ce978fe8adf2d204b2d24ed93eaa559c21",
     "record": null
   },
   "live_sat_feeds/19698": {
-    "fp": "57fd3b1003ef4960ad49e02ef8eeb0d3a7173985",
+    "fp": "ed5c5f1a505c42fff212fbf0d02a8a97b41bdd5c",
     "record": null
   },
   "live_sat_feeds/19697": {
-    "fp": "0b5fe3a25e0e10b4a1b8377a1a3940d33c1c429a",
+    "fp": "d3508f479a9aa606d23780ef859d3e91c2d6cf2a",
     "record": null
   },
   "live_sat_feeds/19696": {
-    "fp": "551421f52fb7fc9824e361dee3a16f42c7b7c020",
+    "fp": "13b86fde708ed17e3f2f1ffa7109cb0c88089987",
     "record": null
   },
   "live_sat_feeds/19695": {
-    "fp": "e87e557624be5a755abdf616e0820c0fb802653c",
+    "fp": "1ef30250ebfe8bb2c98d632975935b14c138df66",
     "record": null
   },
   "live_sat_feeds/19694": {
-    "fp": "ee9c5db5f0a0e134ec6d0f95664627e7a959d3ad",
+    "fp": "3da07798b8e540c128c7aca3918586ad622f97a3",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "11188 H 9875",
@@ -521,11 +534,11 @@
     }
   },
   "live_sat_feeds/19693": {
-    "fp": "319be6d3881403cb421ef2215fed373ea5f54734",
+    "fp": "423240ad20ad5f0c24b1c54589a25b51b2a21379",
     "record": null
   },
   "live_sat_feeds/19692": {
-    "fp": "e05e5f47f03a2c3ab15da6b926e98b95e728f2c3",
+    "fp": "ac09f257ad16d9fa28776f3bc2539226756071d3",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "11176 H 9875",
@@ -534,11 +547,11 @@
     }
   },
   "live_sat_feeds/19691": {
-    "fp": "4bb2e28a3eb509c56b46d3f6477578db7e3c02a6",
+    "fp": "a8113fea43bdd222e1a716def6d7baebbd3994d0",
     "record": null
   },
   "live_sat_feeds/19690": {
-    "fp": "6b304ec6f79d302237a53d980fb750c8616b2eb5",
+    "fp": "9b89e39dfbd01ca8a3f0f6fa4aba5ced2d1521b0",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "10980 H 3600",
@@ -547,15 +560,15 @@
     }
   },
   "live_sat_feeds/19689": {
-    "fp": "9fb9f4e3d13cc581aebacb25b13f0c02179911ec",
+    "fp": "235e858d274db0b42b67ea865330939672175654",
     "record": null
   },
   "live_sat_feeds/19688": {
-    "fp": "f26cd303b687ffc49208640cac453eaadd7564dd",
+    "fp": "22ee715cdc6827d38692042d2d1c6247fde19261",
     "record": null
   },
   "live_sat_feeds/19687": {
-    "fp": "f17d030515df619f55601a5f971bb7a2f2324f57",
+    "fp": "41435bddff56dc2a611f81ee2e33f3cb762fb491",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "12526 H 7200",
@@ -564,7 +577,7 @@
     }
   },
   "live_sat_feeds/19686": {
-    "fp": "ec7c3ed04f9f2904835e524e0976ecb6bb5a7657",
+    "fp": "f82e3678ceaec4b5397da9dda97a0f9e669a538e",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11695 H 7200",
@@ -573,7 +586,7 @@
     }
   },
   "live_sat_feeds/19685": {
-    "fp": "2cfc1806006f7c7ce3579feebf1ebd6781eb6fdf",
+    "fp": "50bad956f42bfa80d0b23161a7d975f92801f8d4",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11068 H 7200",
@@ -582,7 +595,7 @@
     }
   },
   "live_sat_feeds/19684": {
-    "fp": "d4334188284f20f5255ccd81e05d073a3fc65c56",
+    "fp": "f0fa325db360be4185eba40b39b1b12257bdc317",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11677 H 7200",
@@ -591,19 +604,19 @@
     }
   },
   "live_sat_feeds/19683": {
-    "fp": "35c76825edba3d30888d83e0957052474ed8055b",
+    "fp": "801192dfeddee1ce269e679e725abbba17fae0e8",
     "record": null
   },
   "live_sat_feeds/19682": {
-    "fp": "e8e4d985307bb0129f742ae060df1da0a55e9c8e",
+    "fp": "387c79b8f2a26d1319566b9b50c06c11cc92e9ba",
     "record": null
   },
   "live_sat_feeds/19681": {
-    "fp": "0f0f995574296116d1bf463dd24baba8cf948da5",
+    "fp": "481c65fccae13270c5f424a53e2ddc33dd410d64",
     "record": null
   },
   "live_sat_feeds/19680": {
-    "fp": "4ecada4f81ca6591947586de74727e7c8f664566",
+    "fp": "761cddb190b459ee9371036073754cca7f8582c6",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11051 H 4938",
@@ -612,7 +625,7 @@
     }
   },
   "live_sat_feeds/19679": {
-    "fp": "4905abd31501b63ad7d6f7a47404113cfa1e9a14",
+    "fp": "d3129ccf6de06f711127bd14af152d22aa5eca12",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11045 H 4938",
@@ -621,7 +634,7 @@
     }
   },
   "live_sat_feeds/19678": {
-    "fp": "2c10a828ee03c515a6048ef23061125f0e5b291a",
+    "fp": "c419081da53116c5cb7bb26fda94bd5ac1f71545",
     "record": {
       "satellite": "Hotbird 13F/13G @ 13.0°E",
       "frequency": "11039 H 4938",

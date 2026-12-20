@@ -1,6 +1,18 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11061 V 7200",
+        "id": "Fi11_GNVE",
+        "key": "48 58 C7 67 4B 27 65 D7"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12611 V 7200",
+        "id": "E-285 MAIN",
+        "key": "AB BA 20 85 12 20 26 58"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11058 H 7200",
         "id": "IMG 1 EU",
         "key": "72 4C 9D 5B B4 35 58 41"
@@ -139,12 +151,6 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "12611 V 7200",
-        "id": "E 095 MAIN",
-        "key": "CA CA 20 B4 20 CA CA B4"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11080 V 7200",
         "id": "Fi13_GNVE",
         "key": "DB AC 02 89 21 CD EF DD"
@@ -157,7 +163,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11629 H 8460",
+        "frequency": "11628 H 8460",
         "id": "POL-040-POLSAT",
         "key": "64 27 0D 98 72 8D 9A 99"
     },
@@ -176,7 +182,7 @@
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "12655 H 9875",
-        "id": "FFBL Leipzig",
+        "id": "FFBL Mainz",
         "key": "20 12 CC FE DB 14 93 82"
     },
     {
@@ -205,7 +211,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11186 V 7200",
+        "frequency": "11185 V 7200",
         "id": "Fi01_ACB",
         "key": "A8 99 AB EC EE D4 DA 9C"
     },
@@ -220,12 +226,6 @@
         "frequency": "11591 H 9875",
         "id": "GVA_Fi01_UCI_Koksijde",
         "key": "4A 3E 12 9A A8 8E 67 9D"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11062 V 7200",
-        "id": "Fi11_GNVE",
-        "key": "AB CD 20 98 12 DC BA A8"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
