@@ -1,6 +1,30 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "IMG 1 EU",
+        "key": "72 4C 9D 5B B4 35 58 41"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11070 V 7200",
+        "id": "Fi14_GNVE",
+        "key": "E2 2C 15 23 C5 77 66 A2"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12537 H 7200",
+        "id": "ITA 452 MAIN F1E9",
+        "key": "B2 60 7E 90 F3 33 A8 CE"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10810 H 7200",
+        "id": "ARIS VS AEK",
+        "key": "AD 90 CA 07 8A 5F EA D3"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "10822 V 9700",
         "id": "POL-142 Main",
         "key": "A8 A1 52 9B 95 6B B3 B3"
@@ -91,7 +115,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11647 H 7200",
+        "frequency": "11646 H 7200",
         "id": "Fi20_GNVE",
         "key": "E2 2C 15 23 C5 77 66 A2"
     },
@@ -133,7 +157,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11628 H 8460",
+        "frequency": "11629 H 8460",
         "id": "POL-040-POLSAT",
         "key": "64 27 0D 98 72 8D 9A 99"
     },
@@ -182,7 +206,7 @@
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11186 V 7200",
-        "id": "Fi16_GNVE_basket",
+        "id": "Fi01_ACB",
         "key": "A8 99 AB EC EE D4 DA 9C"
     },
     {
@@ -256,6 +280,12 @@
         "frequency": "10980 H 3600",
         "id": "F7-2 4.5MH",
         "key": "20 25 AE F3 EA 52 02 3E"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12526 H 7200",
+        "id": "E-73",
+        "key": "20 12 AA DC BB 20 26 01"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
