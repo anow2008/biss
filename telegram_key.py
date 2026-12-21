@@ -139,7 +139,10 @@ def ocr_key_from_image(image_url, headers):
     for crop in crops:
       for variant in preprocess_variants(crop):
         for cfg in configs:
-          text = pytesseract.image_to_string(variant, config=cfg)
+          try:
+            text = pytesseract.image_to_string(variant, config=cfg)
+          except Exception:
+            continue  # محاولة واحدة فشلت -> نكمل باللي بعدها
           if not best_raw and text.strip():
             best_raw = text.strip()
           valid = find_valid_keys(text)
@@ -149,7 +152,8 @@ def ocr_key_from_image(image_url, headers):
 
     # مفيش شفرة checksum بتاعها صح -> نرجع None بدل ما نكتب شفرة غلط
     return None, best_raw
-  except Exception:
+  except Exception as e:
+    print(f"OCR error: {type(e).__name__}: {e}")
     return None, None
 
 
@@ -331,6 +335,8 @@ def run_scraper(channel="live_sat_feeds", max_pages=40, delay=1.0, days=1):
         new_cache[data_post] = cached
       else:
         data = parse_sat_data(content, image_url=image_url, headers=headers)
+        if data is None and needs_ocr(content, image_url):
+          print(f"⚠️ OCR failed for {data_post}, will retry next run")
         # لو الـ OCR فشل ما نحفظش النتيجة عشان نجرب تاني في التشغيلة الجاية
         if data is not None or not needs_ocr(content, image_url):
           new_cache[data_post] = {"fp": fp, "record": data}
