@@ -1,5 +1,11 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12655 H 9875",
+        "id": "FFBL Wolfsburg",
+        "key": "21 12 AB DE FE 07 12 17"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11059 H 7200",
         "id": "IMG 1 EU",

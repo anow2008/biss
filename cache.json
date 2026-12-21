@@ -1,4 +1,13 @@
 {
+  "live_sat_feeds/19797": {
+    "fp": "832062409a199d328508ff8249f778170ee16811",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "12655 H 9875",
+      "id": "FFBL Wolfsburg",
+      "key": "21 12 AB DE FE 07 12 17"
+    }
+  },
   "live_sat_feeds/19796": {
     "fp": "17da03b87eae505c1f4f1f2af222d9492e7005cd",
     "record": {
@@ -76,7 +85,7 @@
     }
   },
   "live_sat_feeds/19782": {
-    "fp": "ab1fb1fa1c7d4b0f8220d1aa9b9a900127b292b9",
+    "fp": "f31c502b90e11bf74a9279062fef89afc5ba4d8e",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -85,7 +94,7 @@
     }
   },
   "live_sat_feeds/19781": {
-    "fp": "060870db2c519f9285e92f1b20c5a5421991b46c",
+    "fp": "3203923f12885e17eddb836d37e92a990305bd0a",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -94,7 +103,7 @@
     }
   },
   "live_sat_feeds/19780": {
-    "fp": "3bac8b41c43f4d55e8aa6be33c16d0a4d0a218d0",
+    "fp": "c5a5a76615ada72289defe92ee98543d287307c1",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
@@ -103,7 +112,7 @@
     }
   },
   "live_sat_feeds/19779": {
-    "fp": "a9e5cbfaa6b6fb143ea4c8b7ad74c3a7098e57e7",
+    "fp": "dd9cbc803467195acfcd95a79bec81c300a61c31",
     "record": {
       "satellite": "Eutelsat 7C @ 7.0°E",
       "frequency": "10762 H 30000",
