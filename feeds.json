@@ -1,7 +1,13 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10801 H 7200",
+        "id": "E-95 Main",
+        "key": "20 26 D3 19 4A 12 37 93"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12656 H 9875",
+        "frequency": "12655 H 9875",
         "id": "FFBL Wolfsburg",
         "key": "21 12 AB DE FE 07 12 17"
     },
