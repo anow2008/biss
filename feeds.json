@@ -1,5 +1,53 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10830 V 7200",
+        "id": "BEL-095 BCL STBY_A",
+        "key": "11 BB 55 21 FF 66 DD 42"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10976 V 4800",
+        "id": "pol-053_enc2",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12680 H 7200",
+        "id": "LAT-002m",
+        "key": "BA 23 DE BB 81 CD 72 C0"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12689 H 7200",
+        "id": "LTU-005 main",
+        "key": "BA 23 DE BB 81 CD 72 C0"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11074 V 9875",
+        "id": "ITA 560 CLEAN FEED COURCHEVEL",
+        "key": "74 CA 52 90 1C A7 92 55"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11062 V 9875",
+        "id": "ITA 560 COURCHEVEL DIRTY FEED",
+        "key": "74 89 FB F8 41 E1 5B 7D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11109 H 7200",
+        "id": "BCL NANTERRE",
+        "key": "22 22 F4 38 F5 20 26 3B"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12706 H 7200",
+        "id": "TUR122A",
+        "key": "4E 5B 29 D2 6D D1 9A D8"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "10996 V 7500",
         "id": "POL047 TVN WAW",
@@ -37,8 +85,8 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11058 H 7200",
-        "id": "IMG 1 EU",
+        "frequency": "11059 H 7200",
+        "id": "Hapoel-PartizanBUL006 Main",
         "key": "F4 4F 8D D0 DF BB 9A 34"
     },
     {
