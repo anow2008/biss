@@ -1,5 +1,11 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10996 V 7500",
+        "id": "POL047 TVN WAW",
+        "key": "77 93 52 5C 99 08 86 27"
+    },
+    {
         "satellite": "Eutelsat 7C @ 7.0°E",
         "frequency": "10762 H 30000",
         "id": "ESPN EMEA Service-6",
@@ -31,25 +37,25 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11059 H 7200",
+        "frequency": "11058 H 7200",
         "id": "IMG 1 EU",
         "key": "F4 4F 8D D0 DF BB 9A 34"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11052 H 4938",
+        "frequency": "11051 H 4938",
         "id": "EBU 3 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11046 H 4938",
+        "frequency": "11045 H 4938",
         "id": "EBU 2 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11040 H 4938",
+        "frequency": "11039 H 4938",
         "id": "EBU 1 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     }
