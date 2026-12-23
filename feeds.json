@@ -1,6 +1,78 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10840 H 7200",
+        "id": "BB Ulm",
+        "key": "12 23 20 55 26 EC CE E0"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10830 V 7200",
+        "id": "OLYMPIAKOS VS AEK M",
+        "key": "B6 7C 31 63 9C FE A8 42"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11091 H 7200",
+        "id": "D366_RTL_DIGI_Path2",
+        "key": "20 26 23 69 12 23 AC E1"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11082 H 7200",
+        "id": "F-509/BCL CHOLET",
+        "key": "A7 B7 C3 21 D4 20 26 1A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10819 H 7200",
+        "id": "E-228 Main",
+        "key": "56 12 EE 56 AA 20 26 F0"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12583 V 7200",
+        "id": "E-95 Main",
+        "key": "AB 23 12 E0 20 26 BA 00"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10867 H 7200",
+        "id": "F419_MAIN",
+        "key": "23 12 AD E2 AB 20 26 F1"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11199 V 9875",
+        "id": "ITA 491 134c12 CLEAN",
+        "key": "BD DA C0 57 A4 3B 59 38"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11187 V 9875",
+        "id": "ITA 491 134a12 DIRTY MAIN",
+        "key": "81 13 86 1A 12 04 7D 93"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11190 H 7200",
+        "id": "Cubic073-A",
+        "key": "0B 64 EE 5D 54 D7 C1 EC"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12706 H 7200",
+        "id": "TUR122A",
+        "key": "4E 5B 29 D2 6D D1 9A D8"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11143 H 4938",
+        "id": "HUN-013 Line 1",
+        "key": "65 B5 6C 86 66 C7 40 6D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "10810 H 7200",
         "id": "POL-90a",
         "key": "55 AA C1 C0 23 56 AB 24"
