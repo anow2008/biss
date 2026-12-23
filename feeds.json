@@ -1,7 +1,31 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12556 H 7200",
+        "id": "E 095 MAIN",
+        "key": "BC 20 26 02 12 23 CB 00"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12547 H 7200",
+        "id": "E-229 Main",
+        "key": "AB 11 DC 98 57 EF 19 5F"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "10840 H 7200",
+        "frequency": "10821 V 7200",
+        "id": "CZE-012-BCL_Pardubice-Regginana_Main",
+        "key": "51 DA 20 4B 26 13 12 4B"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11100 H 7200",
+        "id": "A1Pro Via1",
+        "key": "23 15 E7 1F C3 20 26 09"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10839 H 7200",
         "id": "BB Ulm",
         "key": "12 23 20 55 26 EC CE E0"
     },
