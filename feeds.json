@@ -1,5 +1,17 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10810 H 7200",
+        "id": "Adhoc Enc 2.1",
+        "key": "EF 56 F3 38 2F 20 27 76"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11181 H 7500",
+        "id": "Main",
+        "key": "AB BA 20 85 25 20 26 6B"
+    },
+    {
         "satellite": "Eutelsat 7C @ 7.0°E",
         "frequency": "10762 H 30000",
         "id": "ESPN EMEA Service-6",
