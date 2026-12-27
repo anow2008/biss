@@ -1,1 +1,199 @@
-{}
+{
+  "live_sat_feeds/20015": {
+    "fp": "73405f3166f43c4810bb09dd1c6a7a878678e5e1",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "12611 V 7200",
+      "id": "E-73",
+      "key": "20 12 AA DC BB 20 26 01"
+    }
+  },
+  "live_sat_feeds/20014": {
+    "fp": "6e33263ccfbbaef9ed7e25e00c50cf0a2caddc98",
+    "record": {
+      "satellite": "Eutelsat 10B @ 10.0°E",
+      "frequency": "11246 H 7200",
+      "id": "URC",
+      "key": "1E 83 F2 93 CA 53 9D BA"
+    }
+  },
+  "live_sat_feeds/20013": {
+    "fp": "daa43c0dae0e919c2f8fc74e18888e3f4b716c2a",
+    "record": null
+  },
+  "live_sat_feeds/20012": {
+    "fp": "a3c1b073943b70b1f1a62b332fd505e981d5c644",
+    "record": null
+  },
+  "live_sat_feeds/20011": {
+    "fp": "f310df87d96ec2447369ace9dc5387b4bd4cc991",
+    "record": null
+  },
+  "live_sat_feeds/20010": {
+    "fp": "64ee16ed036636ce5cb1283fceb1fc592c46f514",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "11190 H 7200",
+      "id": "TUR-041 MAIN",
+      "key": "6B 74 D2 B1 F5 10 6A 6F"
+    }
+  },
+  "live_sat_feeds/20009": {
+    "fp": "6e2d174b6cfa4cbdeed0cdecf42a2d6afb8acfb3",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "10986 V 9600",
+      "id": "POL-056 ENC 2",
+      "key": "AB BA 26 8B DC AE 12 9C"
+    }
+  },
+  "live_sat_feeds/20008": {
+    "fp": "41ff935b129376098382a68deb3f9dd5881208d6",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "12555 H 7200",
+      "id": "E-228 Backup",
+      "key": "AA BB 20 85 26 12 27 5F"
+    }
+  },
+  "live_sat_feeds/20007": {
+    "fp": "8b1b4c29a5667bb187e6abc01f2636b7967a6b69",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11609 V 7200",
+      "id": "Fi01_ACB",
+      "key": "C5 95 7E D8 62 67 E6 AF"
+    }
+  },
+  "live_sat_feeds/20006": {
+    "fp": "daf2fcd48ba2b2c3eeac6d4f49d1f9e96dd5c555",
+    "record": null
+  },
+  "live_sat_feeds/20005": {
+    "fp": "feeca4645e228eba6c674b06a52817f8a566916c",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11063 V 9875",
+      "id": "2Sat HOL89 Main",
+      "key": "AA F5 8D 2C 28 A9 36 07"
+    }
+  },
+  "live_sat_feeds/20004": {
+    "fp": "93ac66f6bf05d061a803193938896cc1966c46be",
+    "record": null
+  },
+  "live_sat_feeds/20003": {
+    "fp": "88a63a9785bc4fbc6ef7e0104d6214cf0f58e083",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "11125 H 4938",
+      "id": "MTVA SNG HUNGARY",
+      "key": "65 B5 6C 86 66 C7 40 6D"
+    }
+  },
+  "live_sat_feeds/20002": {
+    "fp": "b0a74faf94dabc4e452222bb9a5a0310b88afe04",
+    "record": null
+  },
+  "live_sat_feeds/20001": {
+    "fp": "886f0c9413454b4604dab5a55492ede11e4f2899",
+    "record": null
+  },
+  "live_sat_feeds/20000": {
+    "fp": "397c8e5786cda33cb84a27c1c7e5ebc41d32e267",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "12546 H 7200",
+      "id": "LIGA FUTURES MAIN",
+      "key": "20 26 FC 42 30 12 27 69"
+    }
+  },
+  "live_sat_feeds/19999": {
+    "fp": "e42bf7d718d34bc09b3a53915ad2af57c4fa5385",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "ESPN EMEA Service-6",
+      "key": "C7 26 18 05 93 84 81 98"
+    }
+  },
+  "live_sat_feeds/19998": {
+    "fp": "056e94d5cf27b5104a75dd426e764668a0a3b1b5",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "UFC Clean",
+      "key": "77 33 25 CF 23 CA C2 AF"
+    }
+  },
+  "live_sat_feeds/19997": {
+    "fp": "84a6de69c20cf7280a78349c1c88c92ea491ab1b",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "NHL Service-2",
+      "key": "D8 94 67 D3 92 39 82 4D"
+    }
+  },
+  "live_sat_feeds/19996": {
+    "fp": "9a4ab470e954afd62ccf854e3784f5c4324dc3e6",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "NHL Service-1",
+      "key": "D8 94 67 D3 92 39 82 4D"
+    }
+  },
+  "live_sat_feeds/19995": {
+    "fp": "b9fa4be8a9b48d580a436569780145ec02040eb2",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11068 H 7200",
+      "id": "IMG 2 EU",
+      "key": "CE F5 FA BD F2 99 4B D6"
+    }
+  },
+  "live_sat_feeds/19994": {
+    "fp": "39ac85053a445336694da2624c7181425b18a133",
+    "record": null
+  },
+  "live_sat_feeds/19993": {
+    "fp": "8a5856760d4628e93d137f82af1aa75b689bc280",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11051 H 4938",
+      "id": "EBU 3 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/19992": {
+    "fp": "2b3f31b76dda44aeb307a89167f5237da6af6da5",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11045 H 4938",
+      "id": "EBU 2 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/19991": {
+    "fp": "85f60b259b1dc1292e94ee54a1e5b0ed8fe18b1d",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11039 H 4938",
+      "id": "EBU 1 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/19990": {
+    "fp": "9263de9df4916516d0b5c48c01d9331e009a5ae6",
+    "record": null
+  },
+  "live_sat_feeds/19989": {
+    "fp": "7e9989d1fbc019fefe31f341f3f1e79fce8fbb50",
+    "record": null
+  },
+  "live_sat_feeds/19988": {
+    "fp": "519fb0f0e3b20f7c3d87cd67dd73810a71c1de33",
+    "record": null
+  }
+}
