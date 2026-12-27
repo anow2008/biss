@@ -1,5 +1,59 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10996 V 7500",
+        "id": "POL037 TVN24 BIA",
+        "key": "77 93 52 5C 99 08 86 27"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10977 V 4800",
+        "id": "POL-78 ENC 2",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10965 V 4800",
+        "id": "POL-78 ENC 1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11140 H 30000",
+        "id": "SAU-032 MAIN",
+        "key": "99 18 6B 1C AB 75 F8 18"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11642 H 30000",
+        "id": "SAU-033 MAIN",
+        "key": "E6 4F 01 36 A3 6B 83 91"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11083 H 9700",
+        "id": "",
+        "key": "D1 22 7E 71 05 FF 46 4A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11188 V 9875",
+        "id": "Sui-067 Oberstdorf Bkp",
+        "key": "FF AD D1 7D 00 6E 83 F1"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11590 H 7120",
+        "id": "PREM RUGBY - Exeter v Saracens",
+        "key": "11 33 CC 10 22 00 11 33"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12611 V 7200",
+        "id": "E-073 International Feed",
+        "key": "CA CA 20 B4 20 CA CA B4"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12611 V 7200",
         "id": "E-73",
@@ -49,7 +103,7 @@
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12546 H 7200",
+        "frequency": "12547 H 7200",
         "id": "LIGA FUTURES MAIN",
         "key": "20 26 FC 42 30 12 27 69"
     },
