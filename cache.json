@@ -1,1 +1,67 @@
-{}
+{
+  "live_sat_feeds/20035": {
+    "fp": "e426f71a8867b7bc96b9d093aa2dc2585ce8bcd0",
+    "record": null
+  },
+  "live_sat_feeds/20034": {
+    "fp": "7d4aa65e473b65912dc6fe7a044a3529330ccbf7",
+    "record": null
+  },
+  "live_sat_feeds/20033": {
+    "fp": "5ab8a089f78717d9fae9afd2f5050bc37ff08021",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11188 V 9875",
+      "id": "Sui-067 Oberstdorf Main",
+      "key": "D0 41 2D 3E B8 CB CD 50"
+    }
+  },
+  "live_sat_feeds/20032": {
+    "fp": "c53ef7edf7aeb5ae7eda2b58d9072cd495b49115",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11068 H 7200",
+      "id": "IMG 2 EU",
+      "key": "CE F5 FA BD F2 99 4B D6"
+    }
+  },
+  "live_sat_feeds/20031": {
+    "fp": "30d29c5def01c89ba247dfbb983313e58231bbce",
+    "record": null
+  },
+  "live_sat_feeds/20030": {
+    "fp": "c6e8175795676d4cb7f2d7eee2e8020bfc91d65d",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11051 H 4938",
+      "id": "EBU 3 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/20029": {
+    "fp": "35ba2b3d0d98c26c442ac41fe772d576219727ab",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11045 H 4938",
+      "id": "EBU 2 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/20028": {
+    "fp": "1eee404d026539e6a26d2f5b43851ea00d4a21a7",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11039 H 4938",
+      "id": "EBU 1 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/20027": {
+    "fp": "252a511b5bbabfeeafee43ff829dbf50aa9259d5",
+    "record": null
+  },
+  "live_sat_feeds/20026": {
+    "fp": "d9801467eada94f4560e69cdf5d7bcd6fe4958a9",
+    "record": null
+  }
+}
