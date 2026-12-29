@@ -1,5 +1,41 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12707 H 7200",
+        "id": "TKS.TRT.M17 - A",
+        "key": "4E 5B 29 D2 6D D1 9A D8"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11083 H 9700",
+        "id": "",
+        "key": "E0 5F F4 33 6D 12 29 A8"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11591 H 7200",
+        "id": "ita390",
+        "key": "E9 9F FB 83 AD 12 29 E8"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12563 H 4800",
+        "id": "E397 EUT MAIN",
+        "key": "CD BA 43 CA 21 AB DC A8"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11188 V 9875",
+        "id": "Sui-067 Oberstdorf Main",
+        "key": "99 0A AC 4F 9C B5 96 E7"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10965 V 4800",
+        "id": "POL-25 ENC1",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "12546 H 7200",
         "id": "OVERON 59",
@@ -49,7 +85,7 @@
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "10985 V 9600",
+        "frequency": "10986 V 9600",
         "id": "POL 076",
         "key": "AB BA 26 8B DC AE 12 9C"
     },
@@ -61,7 +97,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11067 H 7200",
+        "frequency": "11068 H 7200",
         "id": "IMG 2 EU",
         "key": "CE F5 FA BD F2 99 4B D6"
     },
