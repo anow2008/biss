@@ -1,21 +1,63 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11590 H 7120",
+        "id": "Pitch - EFL - Wrexham v Blackburn Rovers",
+        "key": "88 22 CE 78 33 42 19 8E"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10839 H 7200",
+        "id": "BB Rostock-Tortona",
+        "key": "12 29 20 5B 26 EC CE E0"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11102 H 7200",
+        "id": "D366_RTL_DIGI_Path1",
+        "key": "20 26 AB F1 AB 29 12 E6"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11062 V 7200",
+        "id": "E115 G65 Via 1",
+        "key": "13 11 AA CE CC 20 23 0F"
+    },
+    {
+        "satellite": "Eutelsat 10B @ 10.0°E",
+        "frequency": "11305 V 7200",
+        "id": "E 095 MAIN",
+        "key": "BC 20 26 02 12 29 CB 06"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11591 H 7120",
+        "id": "Pitch - EFL - Wrexham v Blackburn Rovers",
+        "key": "88 22 CE 78 33 42 19 8E"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12509 H 4938",
+        "id": "MNE-001 main",
+        "key": "6D 60 0B D8 40 02 78 BA"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11058 H 7200",
+        "id": "Hapoel-MaccabiBUL006 Main",
+        "key": "84 42 D5 9B 18 54 AE 1A"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "12583 V 7200",
+        "id": "F489 MAIN",
+        "key": "29 12 AC E7 CB 20 26 11"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "12707 H 7200",
         "id": "TKS.TRT.M17 - A",
         "key": "4E 5B 29 D2 6D D1 9A D8"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11083 H 9700",
-        "id": "",
-        "key": "E0 5F F4 33 6D 12 29 A8"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11591 H 7200",
-        "id": "ita390",
-        "key": "E9 9F FB 83 AD 12 29 E8"
     },
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
@@ -25,7 +67,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11188 V 9875",
+        "frequency": "11187 V 9875",
         "id": "Sui-067 Oberstdorf Main",
         "key": "99 0A AC 4F 9C B5 96 E7"
     },
