@@ -1,7 +1,7 @@
 [
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
-        "frequency": "12547 H 7200",
+        "frequency": "12546 H 7200",
         "id": "OVERON 59",
         "key": "20 26 FC 42 30 12 29 6B"
     },
@@ -55,19 +55,19 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11059 H 7200",
+        "frequency": "11058 H 7200",
         "id": "IMG 1 EU",
         "key": "12 3C AA F8 14 22 A3 D9"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11068 H 7200",
+        "frequency": "11067 H 7200",
         "id": "IMG 2 EU",
         "key": "CE F5 FA BD F2 99 4B D6"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11052 H 4938",
+        "frequency": "11051 H 4938",
         "id": "EBU 3 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     },
@@ -79,7 +79,7 @@
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11040 H 4938",
+        "frequency": "11039 H 4938",
         "id": "EBU 1 ENC",
         "key": "74 86 84 7E B1 7F D2 02"
     }
