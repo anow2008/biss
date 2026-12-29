@@ -1,1 +1,86 @@
-[]
+[
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12547 H 7200",
+        "id": "OVERON 59",
+        "key": "20 26 FC 42 30 12 29 6B"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11063 V 9875",
+        "id": "F419_MAIN",
+        "key": "B6 81 CC 03 13 F6 58 61"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11087 V 9875",
+        "id": "ITA 491 128E12 CLEAN",
+        "key": "4C DF 9F CA 51 99 56 40"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11075 V 9875",
+        "id": "ITA 491 128C12 DIRTY MAIN",
+        "key": "E3 FB 9A 78 2D 5F D7 63"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "C7 26 18 05 93 84 81 98"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "UFC Clean",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "key": "D8 94 67 D3 92 39 82 4D"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "10985 V 9600",
+        "id": "POL 076",
+        "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11059 H 7200",
+        "id": "IMG 1 EU",
+        "key": "12 3C AA F8 14 22 A3 D9"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11068 H 7200",
+        "id": "IMG 2 EU",
+        "key": "CE F5 FA BD F2 99 4B D6"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11052 H 4938",
+        "id": "EBU 3 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11045 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11040 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    }
+]

@@ -1,1 +1,144 @@
-{}
+{
+  "live_sat_feeds/20071": {
+    "fp": "eabfff94b2c13acf803e9569114e3bc394413c60",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "12547 H 7200",
+      "id": "OVERON 59",
+      "key": "20 26 FC 42 30 12 29 6B"
+    }
+  },
+  "live_sat_feeds/20070": {
+    "fp": "94ded74dd76b8f558c9a2052be4aaa9ca1ab3b12",
+    "record": null
+  },
+  "live_sat_feeds/20069": {
+    "fp": "faf8ac0697060ac4eb5ec7b12fcddbdb095f139e",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11063 V 9875",
+      "id": "F419_MAIN",
+      "key": "B6 81 CC 03 13 F6 58 61"
+    }
+  },
+  "live_sat_feeds/20068": {
+    "fp": "e1ae664955b722535111d7c242f6eeeb6d83c701",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11087 V 9875",
+      "id": "ITA 491 128E12 CLEAN",
+      "key": "4C DF 9F CA 51 99 56 40"
+    }
+  },
+  "live_sat_feeds/20067": {
+    "fp": "1ab13c80cfa7aa0392cfd4d3d21cfb8eb7968e48",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11075 V 9875",
+      "id": "ITA 491 128C12 DIRTY MAIN",
+      "key": "E3 FB 9A 78 2D 5F D7 63"
+    }
+  },
+  "live_sat_feeds/20066": {
+    "fp": "00c1227cc7b9f50db340842e9cba59607f96b9bf",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "ESPN EMEA Service-6",
+      "key": "C7 26 18 05 93 84 81 98"
+    }
+  },
+  "live_sat_feeds/20065": {
+    "fp": "1d639b97299016ec365f06dc8d3acd07095dbb56",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "UFC Clean",
+      "key": "77 33 25 CF 23 CA C2 AF"
+    }
+  },
+  "live_sat_feeds/20064": {
+    "fp": "9b397ae0fc4c4bba1b21233804f821de9848eb57",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "NHL Service-2",
+      "key": "D8 94 67 D3 92 39 82 4D"
+    }
+  },
+  "live_sat_feeds/20063": {
+    "fp": "358cc6a14bb1de4631bca749e9e97209252051ed",
+    "record": {
+      "satellite": "Eutelsat 7C @ 7.0°E",
+      "frequency": "10762 H 30000",
+      "id": "NHL Service-1",
+      "key": "D8 94 67 D3 92 39 82 4D"
+    }
+  },
+  "live_sat_feeds/20062": {
+    "fp": "eb55b9314052da9c819abb3df540bd5dc623f125",
+    "record": {
+      "satellite": "Eutelsat 16D @ 16.0°E",
+      "frequency": "10985 V 9600",
+      "id": "POL 076",
+      "key": "AB BA 26 8B DC AE 12 9C"
+    }
+  },
+  "live_sat_feeds/20061": {
+    "fp": "b258add2ab68c272911be2fdb05721d96a8f6e86",
+    "record": null
+  },
+  "live_sat_feeds/20060": {
+    "fp": "d8e39a7a934d4ab024dba94e3648612b144fbc66",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11059 H 7200",
+      "id": "IMG 1 EU",
+      "key": "12 3C AA F8 14 22 A3 D9"
+    }
+  },
+  "live_sat_feeds/20059": {
+    "fp": "ce26c6bd7bb97020911d03e4eb727bbe2f48a563",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11068 H 7200",
+      "id": "IMG 2 EU",
+      "key": "CE F5 FA BD F2 99 4B D6"
+    }
+  },
+  "live_sat_feeds/20058": {
+    "fp": "34520bc770c6e4533f5374999c5b088d1635ba9c",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11052 H 4938",
+      "id": "EBU 3 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/20057": {
+    "fp": "986eff89a69a24f67d4a5bf76b146ea5745d4e06",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11045 H 4938",
+      "id": "EBU 2 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/20056": {
+    "fp": "3918bc9b5add25bc5fb58bb7c63dba15d925f7ab",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11040 H 4938",
+      "id": "EBU 1 ENC",
+      "key": "74 86 84 7E B1 7F D2 02"
+    }
+  },
+  "live_sat_feeds/20055": {
+    "fp": "d1100ad2993abcffba567f179bd37e7832c75b8b",
+    "record": null
+  },
+  "live_sat_feeds/20054": {
+    "fp": "94ee56ee4f325742b7eb7fd71b67ceb8ffde2105",
+    "record": null
+  }
+}
