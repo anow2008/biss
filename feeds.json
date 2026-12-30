@@ -1,5 +1,11 @@
 [
     {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11189 H 7200",
+        "id": "E-228 Main",
+        "key": "AA AA 30 84 12 BB BB 88"
+    },
+    {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11062 V 7200",
         "id": "Fi13_GNVE",
