@@ -1,6 +1,24 @@
 [
     {
         "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11163 H 7200",
+        "id": "E-447 MAIN",
+        "key": "C2 A5 C1 28 34 58 A1 2D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11651 H 14400",
+        "id": "NYC AUT34 main",
+        "key": "98 B7 AB FA AF BA 54 BD"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10839 V 7200",
+        "id": "UKI-1852 C2",
+        "key": "12 34 56 9C 78 91 23 2C"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "11185 H 14400",
         "id": "GVA_Fi07",
         "key": "98 B7 AB FA AF BA 54 BD"
@@ -16,12 +34,6 @@
         "frequency": "11083 H 9700",
         "id": "",
         "key": "FF 46 D1 16 23 1E 05 46"
-    },
-    {
-        "satellite": "Hotbird 13F/13G @ 13.0°E",
-        "frequency": "11063 V 9875",
-        "id": "Sui-067 Garmish_MAIN",
-        "key": "43 B7 F1 EB 25 50 E2 57"
     },
     {
         "satellite": "Eutelsat 7C @ 7.0°E",
@@ -52,6 +64,12 @@
         "frequency": "10986 V 9600",
         "id": "POL 076",
         "key": "AB BA 26 8B DC AE 12 9C"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "12546 H 7200",
+        "id": "E397 EUT MAIN",
+        "key": "ED DA 23 EA 24 BA CA A8"
     },
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
