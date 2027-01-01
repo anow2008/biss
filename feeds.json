@@ -1,6 +1,108 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11628 H 7120",
+        "id": "Pitch - EFL - Accrington Stanley v Shrewsbury",
+        "key": "64 F6 09 63 DE 32 74 84"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11599 H 7120",
+        "id": "Pitch - EFL - Wrexham v Bolton",
+        "key": "BA C3 99 16 90 DE 22 90"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11063 V 9875",
+        "id": "Sui-067 Garmish_MAIN",
+        "key": "EC 97 6A ED 3D 97 1A EE"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "ESPN EMEA Service-6",
+        "key": "D7 72 41 8A 64 55 63 1C"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-2",
+        "key": "E2 76 19 71 53 86 27 00"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "NHL Service-1",
+        "key": "E2 76 19 71 53 86 27 00"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10848 V 7200",
+        "id": "UKI-1852-C3",
+        "key": "12 34 56 9C 78 91 23 2C"
+    },
+    {
+        "satellite": "Eutelsat 7C @ 7.0°E",
+        "frequency": "10762 H 30000",
+        "id": "UFC Clean",
+        "key": "77 33 25 CF 23 CA C2 AF"
+    },
+    {
+        "satellite": "Eutelsat 16D @ 16.0°E",
+        "frequency": "11185 H 14400",
+        "id": "GVA_Fi07",
+        "key": "98 B7 AB FA AF BA 54 BD"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10830 V 7200",
+        "id": "UKI-1852 C1",
+        "key": "12 34 56 9C 78 91 23 2C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "10839 V 7200",
+        "id": "UKI-1852 C2",
+        "key": "12 34 56 9C 78 91 23 2C"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11591 H 7120",
+        "id": "PITCH - EFL - Milwall v Wolverhampton",
+        "key": "4F 32 AD 2E D2 45 26 3D"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11652 H 14400",
+        "id": "NYC AUT34 main",
+        "key": "98 B7 AB FA AF BA 54 BD"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11068 H 7200",
+        "id": "IMG 2 EU",
+        "key": "CE F5 FA BD F2 99 4B D6"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11051 H 4938",
+        "id": "EBU 3 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11045 H 4938",
+        "id": "EBU 2 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11039 H 4938",
+        "id": "EBU 1 ENC",
+        "key": "74 86 84 7E B1 7F D2 02"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11195 V 7200",
         "id": "ANA",
         "key": "14 52 BC 22 DA D5 C2 71"
