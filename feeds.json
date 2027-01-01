@@ -1,5 +1,11 @@
 [
     {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11195 V 7200",
+        "id": "ANA",
+        "key": "14 52 BC 22 DA D5 C2 71"
+    },
+    {
         "satellite": "Eutelsat 16D @ 16.0°E",
         "frequency": "10996 V 7500",
         "id": "POL086 TVN24 WAW",

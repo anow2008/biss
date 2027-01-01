@@ -1,6 +1,19 @@
 {
+  "live_sat_feeds/20185": {
+    "fp": "7bb459aa1fb9e2b8c092c368e449190a19c7befe",
+    "record": null
+  },
+  "live_sat_feeds/20184": {
+    "fp": "8c8435fe300026922bce3ca6d0e4ba73e14c800f",
+    "record": {
+      "satellite": "Hotbird 13F/13G @ 13.0°E",
+      "frequency": "11195 V 7200",
+      "id": "ANA",
+      "key": "14 52 BC 22 DA D5 C2 71"
+    }
+  },
   "live_sat_feeds/20183": {
-    "fp": "176c98917a73d046133d42d2fc44e92f92530b6d",
+    "fp": "e11826641466e7e816b5cad4bfab701e3233b929",
     "record": {
       "satellite": "Eutelsat 16D @ 16.0°E",
       "frequency": "10996 V 7500",
@@ -9,7 +22,7 @@
     }
   },
   "live_sat_feeds/20182": {
-    "fp": "2308038896a386b62f37891267fa1c58baff9c0d",
+    "fp": "074a5dd38d3a058adbc2a226ca97081fd0b127aa",
     "record": null
   }
 }
