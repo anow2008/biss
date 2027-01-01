@@ -1,6 +1,12 @@
 [
     {
         "satellite": "Hotbird 13F/13G @ 13.0°E",
+        "frequency": "11591 H 7120",
+        "id": "Pitch - EFL - Burnley v Sheffield Utd",
+        "key": "19 9A 56 09 7A 9F ED 06"
+    },
+    {
+        "satellite": "Hotbird 13F/13G @ 13.0°E",
         "frequency": "11628 H 7120",
         "id": "Pitch - EFL - Accrington Stanley v Shrewsbury",
         "key": "64 F6 09 63 DE 32 74 84"
